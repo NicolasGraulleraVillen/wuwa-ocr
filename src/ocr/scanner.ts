@@ -2,7 +2,8 @@
 //
 // 1. Sube la cuadrícula hasta arriba del todo con la rueda.
 // 2. Hace clic en cada celda en orden (6 columnas), espera a que el panel de
-//    detalle se estabilice y lo lee.
+//    detalle cambie y se estabilice y lo captura. Cada captura se lee mientras
+//    ya se hace clic en la siguiente celda.
 // 3. Cuando la siguiente fila no está a la vista, baja con la rueda y mide
 //    cuánto se ha movido el contenido para seguir sabiendo dónde está cada fila.
 // 4. Para en el primer echo que no está a +25 (no se importa), al final de la
@@ -67,10 +68,12 @@ export interface ScanOptions {
   limit?: number;
   /** Muescas de rueda por desplazamiento */
   scrollNotches?: number;
-  /** Espera tras un clic antes de leer (ms) */
+  /** Espera tras un clic antes de la primera captura (ms) */
   clickDelayMs?: number;
   /** Espera entre capturas al comprobar que la pantalla está quieta (ms) */
   settleMs?: number;
+  /** Lo mismo, para el panel de detalle tras un clic (ms) */
+  detailSettleMs?: number;
   /**
    * Cancelar si el usuario mueve el ratón más de esta distancia (px). Desactivado
    * por defecto: algunos juegos recolocan el cursor solos y lo cancelaban al empezar.
@@ -107,8 +110,9 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     signal,
     limit = 3000,
     scrollNotches = 2,
-    clickDelayMs = 150,
+    clickDelayMs = 60,
     settleMs = 120,
+    detailSettleMs = 60,
     cursorTolerance = Infinity,
   } = opts;
   const log = (t: string) => opts.log?.(t);
@@ -178,7 +182,58 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     }
     return { width: w, height: h, data };
   };
+  /**
+   * Captura tras un clic: el panel tiene que haber cambiado y estar quieto. Si sigue
+   * igual que antes un buen rato, se devuelve tal cual (el clic no llegó o no hay más).
+   */
+  const afterClick = async (before: RgbaImage | null): Promise<RgbaImage> => {
+    let prev = await driver.capture();
+    for (let i = 0; i < 16; i++) {
+      await check();
+      await driver.sleep(detailSettleMs);
+      const cur = await driver.capture();
+      const zone = detailZone(cur);
+      const still = meanAbsDiff(detailZone(prev), zone) < 1.5;
+      const changed = !before || meanAbsDiff(before, zone) >= 1;
+      if (still && (changed || i >= 6)) return cur;
+      prev = cur;
+    }
+    return prev;
+  };
   const gridZone = (img: RgbaImage) => cropRel(img, { x: 0.09, y: GRID.visibleTop, w: 0.54, h: GRID.visibleBottom - GRID.visibleTop });
+
+  let doubtCaptures = 0;
+  /** Lectura en marcha del último echo capturado. */
+  let pending: { read: Promise<OcrEcho>; img: RgbaImage; index: number } | null = null;
+  const stop = (reason: StopReason, extra: Partial<ScanResult> = {}): ScanResult => ({ echoes, stopReason: reason, message: MESSAGES[reason], ...extra });
+  /** Espera la lectura pendiente y la apunta. Devuelve el resultado final si hay que parar en ella. */
+  const collect = async (): Promise<ScanResult | null> => {
+    if (!pending) return null;
+    const { read, img, index } = pending;
+    pending = null;
+    const echo = await read;
+    log(`Echo ${index + 1}: ${echo.name} +${echo.level} coste ${echo.cost}${echo.issues.length ? ` (dudas: ${echo.issues.join(" ")})` : ""}`);
+    if (index === 0 && echo.level === null && echo.cost === null) {
+      // Ni nivel ni coste: lo que hay delante no es el panel de un echo.
+      opts.onCapture?.("primer-echo-ilegible", img);
+      return stop("error", {
+        message: "No se reconoce el panel del echo tras el primer clic. Comprueba que el juego está en la pantalla de Echoes, a pantalla completa o sin bordes y en 16:9.",
+      });
+    }
+    if (echo.issues.length && doubtCaptures < 15) {
+      // Guardar algunas capturas de echoes dudosos para poder mejorar el OCR.
+      doubtCaptures++;
+      opts.onCapture?.(`dudoso-${index + 1}`, img);
+    }
+    if (echo.level !== 25 && !opts.includeLowLevel) {
+      opts.onCapture?.("parada", img);
+      if (echo.level === null) echo.issues.push("No se pudo leer el nivel; se trata como no +25.");
+      return stop("not-max-level", { stopEcho: echo });
+    }
+    echoes.push(echo);
+    opts.onEcho?.(echo, index);
+    return null;
+  };
 
   try {
     // Descartar pulsaciones de Esc/F8 anteriores al inicio.
@@ -200,7 +255,6 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     // 2-3. Recorrer celdas.
     let offset = 0;
     let lastDetail: RgbaImage | null = null;
-    let doubtCaptures = 0;
     for (let index = 0; index < limit; index++) {
       const g = geometryFor(img);
       let p = cellPoint(index, offset, g);
@@ -211,7 +265,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
         log(`Bajando: desplazamiento medido ${shift.toFixed(1)} px (acumulado ${(offset + shift).toFixed(1)})`);
         img = after;
         if (shift < 2) {
-          return { echoes, stopReason: "end-of-list", message: MESSAGES["end-of-list"] };
+          return (await collect()) ?? stop("end-of-list");
         }
         offset += shift;
         p = cellPoint(index, offset, g);
@@ -220,7 +274,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
       opts.onStatus?.(`Leyendo echo ${index + 1}…`);
       await click(p.x, p.y);
       await driver.sleep(clickDelayMs);
-      img = await settled(detailZone);
+      img = await afterClick(lastDetail);
       const unchanged = () => lastDetail !== null && meanAbsDiff(lastDetail, detailZone(img)) < 1;
       if (index > 0 && unchanged()) {
         // El panel no cambió: o el clic no llegó, o cayó en una celda vacía. Se reintenta una vez.
@@ -231,6 +285,8 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
         img = await settled(detailZone);
         if (unchanged()) {
           opts.onCapture?.("clic-sin-efecto", img);
+          const stopped = await collect();
+          if (stopped) return stopped;
           if (index === 1) {
             return {
               echoes,
@@ -239,39 +295,30 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
               message: "Los clics no llegan al juego: el echo seleccionado no cambia. Comprueba que el juego no se ejecuta como administrador y que está en la pantalla de Echoes.",
             };
           }
-          return { echoes, stopReason: "end-of-list", message: MESSAGES["end-of-list"] };
+          return stop("end-of-list");
         }
       }
       lastDetail = detailZone(img);
 
       await check();
-      const echo = await opts.recognize(img);
-      log(`Echo ${index + 1}: ${echo.name} +${echo.level} coste ${echo.cost}${echo.issues.length ? ` (dudas: ${echo.issues.join(" ")})` : ""}`);
-      if (index === 0 && echo.level === null && echo.cost === null) {
-        // Ni nivel ni coste: lo que hay delante no es el panel de un echo.
-        opts.onCapture?.("primer-echo-ilegible", img);
-        return {
-          echoes,
-          stopReason: "error",
-          message: "No se reconoce el panel del echo tras el primer clic. Comprueba que el juego está en la pantalla de Echoes, a pantalla completa o sin bordes y en 16:9.",
-        };
+      const stopped = await collect();
+      if (stopped) return stopped;
+      const read = opts.recognize(img);
+      read.catch(() => undefined); // el error se recoge al esperar la lectura
+      pending = { read, img, index };
+      // El primero se espera: confirma que delante está el panel de un echo.
+      if (index === 0) {
+        const first = await collect();
+        if (first) return first;
       }
-      if (echo.issues.length && doubtCaptures < 15) {
-        // Guardar algunas capturas de echoes dudosos para poder mejorar el OCR.
-        doubtCaptures++;
-        opts.onCapture?.(`dudoso-${index + 1}`, img);
-      }
-      if (echo.level !== 25 && !opts.includeLowLevel) {
-        opts.onCapture?.("parada", img);
-        if (echo.level === null) echo.issues.push("No se pudo leer el nivel; se trata como no +25.");
-        return { echoes, stopReason: "not-max-level", message: MESSAGES["not-max-level"], stopEcho: echo };
-      }
-      echoes.push(echo);
-      opts.onEcho?.(echo, index);
     }
-    return { echoes, stopReason: "limit", message: MESSAGES.limit };
+    return (await collect()) ?? stop("limit");
   } catch (e) {
-    if (e instanceof Cancelled) return { echoes, stopReason: e.reason, message: MESSAGES[e.reason] + e.detail };
+    if (e instanceof Cancelled) {
+      // El último echo ya estaba capturado: se termina de leer.
+      const stopped = await collect().catch(() => null);
+      return stopped ?? stop(e.reason, { message: MESSAGES[e.reason] + e.detail });
+    }
     log(`Error: ${(e as Error).stack ?? e}`);
     return { echoes, stopReason: "error", message: `${MESSAGES.error} ${(e as Error).message}` };
   }

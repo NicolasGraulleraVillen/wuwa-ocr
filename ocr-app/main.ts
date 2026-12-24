@@ -104,6 +104,8 @@ try {
 
 let n = 0;
 let doubtful = 0;
+let firstAt = 0;
+let lastAt = 0;
 const result = await importEchoesFromGame({
   signal: ctrl.signal,
   engine,
@@ -112,6 +114,8 @@ const result = await importEchoesFromGame({
   onStatus: (t) => console.log(dim(t)),
   onEcho: (e, i) => {
     n = i + 1;
+    lastAt = Date.now();
+    firstAt ||= lastAt;
     if (e.doubtful) doubtful++;
     const line = `${String(n).padStart(4)}. ${e.name} +${e.level}`;
     console.log(e.doubtful ? yellow(`${line}  ⚠ ${e.issues.join(" ")}`) : line);
@@ -133,6 +137,8 @@ if (result.stopReason === "error") {
   console.log(green(result.message ?? "Terminado."));
   if (result.stopEcho) console.log(dim(`Se paró en: ${result.stopEcho.name} +${result.stopEcho.level} (no se importa).`));
 }
+
+if (n > 1) console.log(dim(`Velocidad: ${((lastAt - firstAt) / 1000 / (n - 1)).toFixed(2)} s por echo.`));
 
 if (result.imported.length) {
   mkdirSync(outDir, { recursive: true });

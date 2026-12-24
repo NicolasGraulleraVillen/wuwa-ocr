@@ -15,8 +15,25 @@ describe("scanEchoes", () => {
     expect(r.echoes.map((e) => e.name)).toEqual(levels.slice(0, 40).map((_, i) => `echo ${i}`));
     expect(r.stopEcho?.name).toBe("echo 40");
     expect(r.stopEcho?.level).toBe(20);
-    // Cada clic cae en la celda siguiente, sin saltos ni repeticiones
-    expect(game.clickedCells).toEqual(levels.slice(0, 41).map((_, i) => i));
+    // Cada clic cae en la celda siguiente, sin saltos ni repeticiones. Hay uno de más:
+    // el echo que no está a +25 se lee mientras ya se pulsa el siguiente.
+    expect(game.clickedCells).toEqual(levels.slice(0, 42).map((_, i) => i));
+  });
+
+  it("lee cada echo mientras ya hace clic en el siguiente", async () => {
+    const game = new FakeGame({ levels: [25, 25, 25, 25, 5] });
+    const clicksWhenRead: number[] = [];
+    const r = await run(game, {
+      recognize: async (img) => {
+        const echo = game.recognizeSelected(img);
+        await new Promise((done) => setTimeout(done, 5));
+        clicksWhenRead.push(game.clicks.length);
+        return echo;
+      },
+    });
+    expect(clicksWhenRead.slice(1, 4)).toEqual([3, 4, 5]);
+    expect(r.echoes.map((e) => e.name)).toEqual(["echo 0", "echo 1", "echo 2", "echo 3"]);
+    expect(r.stopEcho?.name).toBe("echo 4");
   });
 
   it("con includeLowLevel no para en el primer no +25: recorre toda la lista (O3)", async () => {

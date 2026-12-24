@@ -203,11 +203,11 @@ export function pairStatRows(valueRows: Band[], labelRows: Band[], continuationM
 }
 
 export async function readEchoPanel(img: RgbaImage, engine: TextEngine, lang: GameLang = "es"): Promise<RawEchoReading> {
-  const name = await engine.readLine(cropRel(img, DETAIL.name), "gold");
-
+  // Todas las líneas se piden a la vez: el motor las reparte entre sus workers.
+  const nameRead = engine.readLine(cropRel(img, DETAIL.name), "gold");
   const { level: levelImg, icon } = splitLevelAndSet(img);
-  const rawLevel = levelImg ? await engine.readLine(levelImg, "short") : "";
-  const rawCost = await engine.readLine(cropRel(img, DETAIL.cost), "short");
+  const levelRead = levelImg ? engine.readLine(levelImg, "short") : Promise.resolve("");
+  const costRead = engine.readLine(cropRel(img, DETAIL.cost), "short");
 
   const labelsImg = cropRel(img, DETAIL.statLabels);
   const valuesImg = cropRel(img, DETAIL.statValues);
@@ -215,11 +215,18 @@ export async function readEchoPanel(img: RgbaImage, engine: TextEngine, lang: Ga
   const rowOpts = { minLum: 170, minCount: 2, maxGap: Math.round(4 * scale), minHeight: Math.round(12 * scale) };
   const pairs = pairStatRows(rowBands(valuesImg, rowOpts), rowBands(labelsImg, rowOpts), Math.round(20 * scale));
 
+  const statReads = Promise.all(
+    pairs.map((p) =>
+      Promise.all([
+        engine.readLine(sub(valuesImg, p.value, "y"), "number"),
+        Promise.all(p.labels.map((lb) => engine.readLine(sub(labelsImg, lb, "y"), "text"))),
+      ]),
+    ),
+  );
+  const [name, rawLevel, rawCost, stats] = await Promise.all([nameRead, levelRead, costRead, statReads]);
+
   const lines: StatLine[] = [];
-  for (const p of pairs) {
-    const rawValue = await engine.readLine(sub(valuesImg, p.value, "y"), "number");
-    const parts: string[] = [];
-    for (const lb of p.labels) parts.push(await engine.readLine(sub(labelsImg, lb, "y"), "text"));
+  for (const [rawValue, parts] of stats) {
     const rawLabel = parts.join(" ");
     // El título "Habilidad de Eco" a veces cae dentro de la zona (su línea decorativa
     // llega a la columna de valores): ahí se acaban las estadísticas.
