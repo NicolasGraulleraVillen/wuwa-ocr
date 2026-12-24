@@ -65,7 +65,7 @@ export function snapName(raw: string, known: string[] | undefined, prefer?: (nam
         if (i === 0 && j === words.length) continue;
         const part = words.slice(i, j).join(" ");
         // Solo tramos de longitud parecida al nombre, para no aceptar cualquier palabra suelta.
-        if (normalize(part).length >= Math.max(4, nk * 0.8)) score = Math.max(score, similarity(part, k));
+        if (normalize(part).length >= Math.max(Math.min(4, nk), nk * 0.8)) score = Math.max(score, similarity(part, k));
       }
     }
     const better = !best || score > best.score + 1e-9 || (Math.abs(score - best.score) <= 1e-9 && prefer && !prefer(best.item) && prefer(k));

@@ -1,3 +1,4 @@
+import { snapName } from "../../src/ocr/recognize.ts";
 // Nombre del echo con ayuda del coste leído (fallo visto en la importación real del usuario).
 import { describe, expect, it } from "vitest";
 import { pickEchoName } from "../../src/ocr/recognize.ts";
@@ -28,5 +29,11 @@ describe("nombre del echo según el coste", () => {
   });
   it("sin coste leído se usa la lista completa", () => {
     expect(pickEchoName("Polilla de Vacio", null, { knownEchoNames, echoCatalog })).toBe("Polilla de Vacío");
+  });
+});
+
+describe("nombres muy cortos", () => {
+  it("«Jué» se reconoce aunque el arte añada letras al final", () => {
+    expect(snapName("Jue py", ["Jué", "Jefemico"])).toBe("Jué");
   });
 });
