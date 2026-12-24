@@ -1,0 +1,170 @@
+{
+  "_meta": {
+    "description": "Valores esperados (transcritos a mano) de cada captura de muestra, para medir la precisión del OCR (criterio A5).",
+    "language": "es",
+    "note": "Las capturas no son exactamente 1920x1080 (recortes de 1913x1076 a 1919x1079): el OCR debe usar coordenadas relativas o anclas, no píxeles fijos.",
+    "set": "Nombre del set según el icono, comprobado a ojo contra samples/sets/filter_*.png."
+  },
+  "samples": [
+    {
+      "file": "echo_cost4_pabellon_25.png",
+      "name": "Pabellón de los Mil Títeres",
+      "level": 25,
+      "cost": 4,
+      "set": "Canción de trazaplumas",
+      "main": {
+        "stat": "CRIT_DAMAGE",
+        "value": 0.44
+      },
+      "secondary": {
+        "stat": "ATK",
+        "value": 150
+      },
+      "subs": [
+        {
+          "stat": "ATK_PERCENT",
+          "value": 0.079
+        },
+        {
+          "stat": "BASIC_ATTACK_DMG_BONUS",
+          "value": 0.079
+        },
+        {
+          "stat": "RESONANCE_SKILL_DMG_BONUS",
+          "value": 0.079
+        },
+        {
+          "stat": "DEF",
+          "value": 60
+        },
+        {
+          "stat": "CRIT_RATE",
+          "value": 0.063
+        }
+      ],
+      "equippedBy": "Suisui",
+      "import": true
+    },
+    {
+      "file": "echo_cost3_polilla_25.png",
+      "name": "Polilla de Vacío",
+      "level": 25,
+      "cost": 3,
+      "set": "Carrete de recuerdos empalmados",
+      "main": {
+        "stat": "ELEMENTAL_DMG",
+        "element": "SPECTRO",
+        "value": 0.3
+      },
+      "secondary": {
+        "stat": "ATK",
+        "value": 100
+      },
+      "subs": [
+        {
+          "stat": "ENERGY_REGEN",
+          "value": 0.076
+        },
+        {
+          "stat": "CRIT_DAMAGE",
+          "value": 0.15
+        },
+        {
+          "stat": "HEAVY_ATTACK_DMG_BONUS",
+          "value": 0.079
+        },
+        {
+          "stat": "CRIT_RATE",
+          "value": 0.063
+        },
+        {
+          "stat": "DEF_PERCENT",
+          "value": 0.128
+        }
+      ],
+      "equippedBy": "Lucy",
+      "import": true
+    },
+    {
+      "file": "echo_cost1_junroca_25.png",
+      "name": "Junroca Fisión",
+      "level": 25,
+      "cost": 1,
+      "set": "Rejuvenecedor brillante",
+      "main": {
+        "stat": "HP_PERCENT",
+        "value": 0.228
+      },
+      "secondary": {
+        "stat": "HP",
+        "value": 2280
+      },
+      "subs": [
+        {
+          "stat": "BASIC_ATTACK_DMG_BONUS",
+          "value": 0.064
+        },
+        {
+          "stat": "ENERGY_REGEN",
+          "value": 0.092
+        },
+        {
+          "stat": "CRIT_DAMAGE",
+          "value": 0.15
+        },
+        {
+          "stat": "DEF",
+          "value": 70
+        },
+        {
+          "stat": "RESONANCE_LIBERATION_DMG_BONUS",
+          "value": 0.086
+        }
+      ],
+      "equippedBy": "Guardacostas",
+      "import": true
+    },
+    {
+      "file": "echo_cost4_pabellon_05.png",
+      "name": "Pabellón de los Mil Títeres",
+      "level": 5,
+      "cost": 4,
+      "set": "Canción de trazaplumas",
+      "main": {
+        "stat": "CRIT_RATE",
+        "value": 0.079
+      },
+      "secondary": {
+        "stat": "ATK",
+        "value": 54
+      },
+      "subs": [
+        {
+          "stat": "HEAVY_ATTACK_DMG_BONUS",
+          "value": 0.094
+        }
+      ],
+      "equippedBy": null,
+      "import": false,
+      "_comment": "Primer echo que no está a +25: el OCR debe parar aquí y no importarlo (A3)."
+    },
+    {
+      "file": "echo_cost4_suhsin_00.png",
+      "name": "Reminiscencia: Suhsin, la Inevitable",
+      "level": 0,
+      "cost": 4,
+      "set": "Corazón de vigilancia jurada",
+      "main": {
+        "stat": "CRIT_RATE",
+        "value": 0.044
+      },
+      "secondary": {
+        "stat": "ATK",
+        "value": 30
+      },
+      "subs": [],
+      "equippedBy": null,
+      "import": false
+    }
+  ]
+}

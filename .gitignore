@@ -1,0 +1,4 @@
+node_modules/
+dist-ocr/
+echo*.json
+!src/data/game/*.json

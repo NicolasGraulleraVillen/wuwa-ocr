@@ -1,0 +1,29 @@
+{
+  "name": "wuwa-ocr",
+  "private": true,
+  "version": "0.6.0",
+  "type": "module",
+  "description": "Lee los echoes de Wuthering Waves de la pantalla y los exporta a un fichero .json",
+  "author": "gravyy",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "build": "node ocr-app/build.mjs",
+    "start": "node ocr-app/main.ts",
+    "accuracy": "node scripts/ocr/measure-accuracy.ts"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/spa": "^1.0.0",
+    "pngjs": "^7.0.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/pngjs": "^6.0.5",
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.0"
+  }
+}
