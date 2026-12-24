@@ -1,0 +1,1197 @@
+{
+  "_meta": {
+    "source": "https://github.com/Arikatsu/WutheringWaves_Data/tree/4.0",
+    "sourceFiles": ["BinData/phantom/phantomfettergroup.json","BinData/phantom/phantomfetter.json","Textmaps/{es,en}/multi_text/MultiText.json"],
+    "retrieved": "2026-12-22",
+    "gameVersion": "4.0.0",
+    "generatedBy": "scripts/data/extract.mjs",
+    "notes": "stats = bonos permanentes. Los efectos condicionales (hasConditionalEffect) se modelan a mano en sonata-conditional.json."
+  },
+  "sets": [
+    {
+      "id": 1,
+      "name": {
+        "es": "Escarcha helada",
+        "en": "Freezing Frost"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "GLACIO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Gelio +10%",
+            "en": "Glacio DMG + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al lanzar un Ataque básico o Ataque cargado, el Daño Gelio +10%, acumulándose hasta 3 veces durante 15 s.",
+            "en": "Glacio DMG + 10% after releasing Basic Attack or Heavy Attack. This effect stacks up to 3 times, each stack lasts 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": {
+        "es": "Grieta fundida",
+        "en": "Molten Rift"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "FUSION",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Fusión +10%",
+            "en": "Fusion DMG + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al lanzar la Habilidad de resonancia, el Daño Fusión +30% durante 15 s.",
+            "en": "Fusion DMG + 30% for 15s after releasing Resonance Skill."
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": {
+        "es": "Trueno vacío",
+        "en": "Void Thunder"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "ELECTRO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Electro +10%",
+            "en": "Electro DMG + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al lanzar el Ataque cargado o la Habilidad de resonancia, el Daño Electro +15%, acumulándose hasta 2 veces. Cada acumulación dura 15 s.",
+            "en": "Electro DMG + 15% after releasing Heavy Attack or Resonance Skill. This effect stacks up to 2 times, each stack lasts 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": {
+        "es": "Ventisca de sierra",
+        "en": "Sierra Gale"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "AERO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Aero +10%",
+            "en": "Aero DMG + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "El Daño Aero +30% durante 15 s cuando se utiliza la Habilidad Intro.",
+            "en": "Aero DMG + 30% for 15s after releasing Intro Skill."
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": {
+        "es": "Luz celestial",
+        "en": "Celestial Light"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "SPECTRO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Espectro +10%",
+            "en": "Spectro DMG + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Daño Espectro +30% durante 15 s al usar la Habilidad Intro.",
+            "en": "Spectro DMG + 30% for 15s after releasing Intro Skill."
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": {
+        "es": "Eclipse de sol en descenso",
+        "en": "Havoc Eclipse"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "HAVOC",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Destrucción +10%",
+            "en": "Havoc DMG + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al usar el Ataque básico o el Ataque cargado, el Daño Destrucción +7.5%, acumulándose hasta 4 veces durante 15 s.",
+            "en": "Havoc DMG + 7.5% after releasing Basic Attack or Heavy Attack. This effect stacks up to 4 times, each stack lasts 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": {
+        "es": "Rejuvenecedor brillante",
+        "en": "Rejuvenating Glow"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "HEALING_BONUS",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Bonif. de curación +10%",
+            "en": "Healing Bonus + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al curar a los aliados, el ATQ de todo el equipo +15% durante 30 s.",
+            "en": "Increases the ATK of all party members by 15% for 30s upon healing allies."
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": {
+        "es": "Nubes iluminadas",
+        "en": "Moonlit Clouds"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ENERGY_REGEN",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Regen. de energía +10%",
+            "en": "Energy Regen + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Tras usar la Habilidad Outro, el ATQ del siguiente personaje +22.5% durante 15 s.",
+            "en": "Upon using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": {
+        "es": "Melodías perdurables",
+        "en": "Lingering Tunes"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ATK_PERCENT",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "ATQ +10%",
+            "en": "ATK +10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Mientras está en el campo, el ATQ aumenta un 5% cada 1.5 s. Este efecto se acumula hasta 4 veces. El daño de la Habilidad Outro +60%.",
+            "en": "While on the field, ATK increases by 5% every 1.5s. This effect stacks up to 4 times. Outro Skill DMG + 60%."
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": {
+        "es": "Resolución helada",
+        "en": "Frosty Resolve"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "RESONANCE_SKILL_DMG_BONUS",
+              "value": 0.12
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño de Habilidad de resonancia +12%",
+            "en": "Resonance Skill DMG + 12%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al lanzar la Habilidad de resonancia, aumenta el Daño Gelio un 22.5% durante 15 s. Al lanzar la Liberación de resonancia, aumenta el daño de la Habilidad de resonancia un 18% durante 5 s, acumulable hasta 2 veces.",
+            "en": "Casting Resonance Skill grants 22.5% Glacio DMG Bonus for 15s and casting Resonance Liberation increases Resonance Skill DMG by 18%, lasting for 5s. This effect stacks up to 2 times."
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": {
+        "es": "Brillo perpetuo",
+        "en": "Eternal Radiance"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "SPECTRO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Espectro +10%",
+            "en": "Spectro DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Aplicar Espectro estridente a los enemigos aumenta la Prob. CRIT un 20% durante 15 s. Atacar a los enemigos con 10 de Espectro estridente otorga un 15% de Bonif. de Daño Espectro durante 15 s.",
+            "en": "Inflicting Spectro Frazzle on enemies increases Crit. Rate by 20% for 15s. Attacking enemies inflicted with 10 stacks of Spectro Frazzle grants 15% Spectro DMG Bonus for 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": {
+        "es": "Velo de medianoche",
+        "en": "Midnight Veil"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "HAVOC",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Destrucción +10%",
+            "en": "Havoc DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Activar la Habilidad Outro inflige un 480% de Daño Destrucción adicional a los enemigos cercanos, considerado daño de Habilidad Outro, y otorga al personaje entrante un 15% de Bonif. de Daño Destrucción durante 15 s.",
+            "en": "When Outro Skill is triggered, deal additional 480% Havoc DMG to surrounding enemies, considered Outro Skill DMG, and grant the incoming Resonator 15% Havoc DMG Bonus for 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": {
+        "es": "Himno empíreo",
+        "en": "Empyrean Anthem"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ENERGY_REGEN",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Regen. de energía +10%",
+            "en": "Energy Regen + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Aumenta el daño del Ataque coordinado del personaje un 80%. Con un golpe crítico del Ataque coordinado, aumenta el ATQ del personaje activo un 20% durante 4 s.",
+            "en": "Increase the Resonator's Coordinated Attack DMG by 80%. Upon a critical hit of Coordinated Attack, increase the active Resonator's ATK by 20% for 4s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": {
+        "es": "Coraje rompemareas",
+        "en": "Tidebreaking Courage"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ENERGY_REGEN",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Regen. de energía +10%",
+            "en": "Energy Regen + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Aumenta el ATQ del personaje un 15%. Al alcanzar 250% de Regen. de energía, aumenta el daño de todos los atributos del personaje un 30%.",
+            "en": "Increase the Resonator's ATK by 15%. Reaching 250% Energy Regen increases all Attribute DMG by 30% for the Resonator."
+          }
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": {
+        "es": "Ráfagas de viento",
+        "en": "Gusts of Welkin"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "AERO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Aero +10%",
+            "en": "Aero DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Erosión eólica a los enemigos, aumenta el Daño Aero de todos los personajes del equipo en un 15%, y el del portador en un 15% adicional, durante 20 s.",
+            "en": "Inflicting Aero Erosion upon enemies increases Aero DMG for all Resonators in the team by 15%, and for the Resonator triggering this effect by an additional 15%, lasting for 20s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": {
+        "es": "Peregrinaje al viento",
+        "en": "Windward Pilgrimage"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "AERO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Aero +10%",
+            "en": "Aero DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al golpear a un objetivo afectado por Erosión eólica, la Prob. CRIT aumenta en un 10% y la Bonif. de Daño Aero en un 30%, durante 10 s.",
+            "en": "Hitting a target with Aero Erosion increases Crit. Rate by 10% and grants 30% Aero DMG Bonus, lasting for 10s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": {
+        "es": "Huella llameante",
+        "en": "Flaming Clawprint"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "FUSION",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Fusión +10%",
+            "en": "Fusion DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al lanzar la Liberación de resonancia, el Daño Fusión de todos los personajes del equipo aumenta en un 15%, y el daño de Liberación de resonancia del portador aumenta en un 20% durante 35 s.",
+            "en": "Casting Resonance Liberation grants all Resonators in the team 15% Fusion DMG Bonus and the caster 20% Resonance Liberation DMG Bonus, lasting for 35s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": {
+        "es": "Sueño del más allá",
+        "en": "Dream of the Lost"
+      },
+      "pieces": [
+        {
+          "count": 3,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Cuando la Energía de resonancia del personaje es 0, su Prob. CRIT aumenta un 20% y la Bonif. de daño de Habilidad de Eco aumenta un 35%.",
+            "en": "Holding 0 Resonance Energy increases Crit. Rate by 20% and grants 35% Echo Skill DMG Bonus."
+          }
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": {
+        "es": "Corona del valor",
+        "en": "Crown of Valor"
+      },
+      "pieces": [
+        {
+          "count": 3,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al obtener un escudo, el ATQ aumenta un 6% y el Daño CRIT un 4%. Este efecto puede activarse una vez cada 0.5 s y acumularse hasta 5 veces durante 4 s.",
+            "en": "Upon gaining a Shield, increase the Resonator's ATK by 6% and Crit. DMG by 4% for 4s. This effect can be triggered once every 0.5s and stacks up to 5 times."
+          }
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": {
+        "es": "Ley de la armonía",
+        "en": "Law of Harmony"
+      },
+      "pieces": [
+        {
+          "count": 3,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al lanzar la Habilidad de Eco, su Bonif. de daño de Ataque cargado aumenta un 30% durante 4 s. La Bonif. de daño de Habilidad de Eco de los personajes del equipo aumenta un 4% durante 30 s, acumulándose hasta 4 veces. Los Ecos con el mismo nombre solo pueden activar este efecto una vez, y su registro de activación se borra junto con el efecto. Al alcanzar 4 acumulaciones, volver a lanzar la Habilidad de Eco reinicia la duración.",
+            "en": "Casting Echo Skill grants 30% Heavy Attack DMG Bonus to the caster for 4s.\nAdditionally, all Resonators in the team gain 4% Echo Skill DMG Bonus for 30s, stacking up to 4 times. Echoes of the same name can only trigger this effect once. The record of Echo triggering this effect is cleared along with this effect. At 4 stacks, casting Echo Skill again resets the duration of this effect."
+          }
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": {
+        "es": "Sombra de alallama",
+        "en": "Flamewing's Shadow"
+      },
+      "pieces": [
+        {
+          "count": 3,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al infligir daño de Habilidad de Eco, la Prob. CRIT de ataque cargado aumenta un 20% durante 6 s. Al infligir daño de Ataque cargado, la Prob. CRIT de Habilidad de Eco aumenta un 20% durante 6 s. Si ambos efectos están activos al mismo tiempo, el Daño Fusión aumenta un 16%.",
+            "en": "Dealing Echo Skill DMG increases Heavy Attack Crit. Rate by 20% for 6s. Dealing Heavy Attack DMG increases Echo Skill Crit. Rate by 20% for 6s. While both effects are active, gain 16% Fusion DMG Bonus."
+          }
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": {
+        "es": "Hilo del destino cercenado",
+        "en": "Thread of Severed Fate"
+      },
+      "pieces": [
+        {
+          "count": 3,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Cuando el personaje aplica Ruina de destrucción a los enemigos, el ATQ de este personaje aumenta en un 20% y la Bonif. de daño de Liberación de resonancia aumenta en un 30% durante 5 s.",
+            "en": "Inflicting Havoc Bane increases the Resonator's ATK by 20% and grants 30% Resonance Liberation DMG Bonus for 5s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": {
+        "es": "Pacto de neón saltón",
+        "en": "Pact of Neonlight Leap"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "SPECTRO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Espectro +10%",
+            "en": "Spectro DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al lanzar la Habilidad Outro, el ATQ del siguiente personaje que entre al campo con su Habilidad Intro aumenta en un 15%. Además, cada punto de Impulso de Ruptura de Tonalidad del personaje entrante aumenta adicionalmente su ATQ en un 0.3%, hasta un máximo del 15%, durante 15 s. El efecto termina al cambiar de personaje.",
+            "en": "Casting Outro Skill increases the ATK of the incoming Resonator who casts Intro Skill by 15%. Each point of Tune Break Boost the incoming Resonator has additionally increases their ATK by 0.3%, up to 15%. This effect lasts for 15s, or until the Resonator is switched out."
+          }
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": {
+        "es": "Halo de luz estelar",
+        "en": "Halo of Starry Radiance"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "HEALING_BONUS",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Bonif. de curación +10%",
+            "en": "Healing Bonus + 10%."
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al curar a los personajes del equipo, cada 1% de Eficiencia de Desentono del portador aumenta el ATQ de los personajes del equipo en un 0.2% durante 4 s, hasta un máximo del 25%. Los efectos del mismo nombre no se acumulan.",
+            "en": "When healing a Resonator in the team, every 1% of Off-Tune Buildup Rate grants a 0.2% ATK increase to all Resonators in the team for 4s, up to 25%. Effects of the same name cannot be stacked."
+          }
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": {
+        "es": "Rito de revelación dorada",
+        "en": "Rite of Gilded Revelation"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "SPECTRO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Espectro +10%",
+            "en": "Spectro DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al infligir daño de Ataque básico, el Daño Espectro del portador aumenta en un 10%. Este efecto puede acumularse hasta 3 veces y dura 5 s. Cuando alcanza 3 acumulaciones, al lanzar la Liberación de resonancia, la Bonif. de daño de Ataque básico aumenta en un 40%.",
+            "en": "Dealing Basic Attack DMG increases Spectro DMG by 10% for 5s, stacking up to 3 times. With 3 stacks, casting Resonance Liberation grants 40% Basic Attack DMG Bonus."
+          }
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": {
+        "es": "Estrella pionera",
+        "en": "Trailblazing Star"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "FUSION",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Fusión +10%",
+            "en": "Fusion DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Estallido de fusión o Impacto de Tonalidad: Transición a los enemigos, el portador aumenta la Prob. CRIT un 20% y la Bonif. de Daño Fusión un 20% durante 8 s.",
+            "en": "Inflicting Fusion Burst or Tune Rupture - Shifting increases the Resonator's Crit. Rate by 20% and grants 20% Fusion DMG Bonus for 8s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": {
+        "es": "Espuma cromática",
+        "en": "Chromatic Foam"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "FUSION",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Fusión +10%",
+            "en": "Fusion DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Estallido de fusión a los enemigos, el portador obtiene los siguientes efectos:\n· Su Daño Fusión aumenta un 10% durante 15 s.\n· Al lanzar la Habilidad Outro, el Daño Fusión del personaje entrante aumenta un 25% durante 15 s.",
+            "en": "When the Resonator inflicts Fusion Burst on the enemies, they gain the following effects: Gain 10% Fusion DMG Bonus for 15 s. While this effect is active, casting an Outro Skill grants the incoming Resonator 25% Fusion DMG Bonus for 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": {
+        "es": "Sonido del nombre verdadero",
+        "en": "Sound of True Name"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "AERO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Aero +10%",
+            "en": "Aero DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al infligir daño de Habilidad de Eco, aumenta la Prob. CRIT de Habilidad de Eco un 20% y el Daño Aero del portador un 15% durante 5 s.",
+            "en": "Dealing Echo Skill DMG to enemies increases the Resonator's Echo Skill Crit. Rate by 20%, and grants 15% Aero DMG Bonus for 5s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": {
+        "es": "Deseos de una nevada tranquila",
+        "en": "Wishes of Quiet Snowfall"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "GLACIO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Gelio +10%",
+            "en": "Glacio DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Rozadura gélida a los enemigos, el portador aumenta su Daño Gelio un 10% durante 15 s y obtiene el efecto Nevada durante 15 s. Este efecto puede activarse una vez cada 25 s. Mientras Nevada esté activo:\n· Al infligir daño de Liberación de resonancia, se elimina Nevada y la Prob. CRIT del portador aumenta un 25% durante 6 s. Durante este efecto, volver a infligir daño de Liberación de resonancia prolonga su duración en 4 s. Este efecto puede activarse una vez cada 0.5 s, hasta un máximo de 6 veces por cada eliminación de Nevada.\n· Al lanzar la Habilidad Outro, se elimina Nevada y aumenta el Daño Gelio del personaje entrante un 25% durante 15 s.\nCada vez que se elimina Nevada, solo se activa uno de los efectos anteriores.",
+            "en": "Inflicting Glacio Chafe on enemies increases Glacio DMG dealt by 10% for 15s. The Resonator gains the Snowfall effect for 15s, which can be triggered once every 25s. While Snowfall is active:\n- Dealing Resonance Liberation DMG removes Snowfall and increases the Resonator's Crit. Rate by 25% for 6s. While the effect is active, dealing Resonance Liberation DMG extends its duration by 4s, triggered once every 0.5s, up to 6 times.\n- Casting Outro Skill removes Snowfall and grants 25% Glacio DMG Bonus to the incoming Resonator for 15s.\nWhen Snowfall is removed, only one of the effects above can be triggered."
+          }
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": {
+        "es": "Carrete de recuerdos empalmados",
+        "en": "Reel of Spliced Memories"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ATK_PERCENT",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "ATQ +10%",
+            "en": "ATK + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Impacto de Tonalidad: Transición o Tensión de Tonalidad: Transición a los enemigos, el Impulso de Ruptura de Tonalidad de los personajes del equipo aumenta en 20 puntos durante 30 s. Los efectos del mismo nombre no se acumulan.",
+            "en": "Inflicting Tune Rupture - Shifting or Tune Strain - Shifting on enemies increases the Tune Break Boost of Resonators in the team by 20 for 30s. Effects of the same name do not stack."
+          }
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": {
+        "es": "Sombra de sueños rotos",
+        "en": "Shadow of Shattered Dreams"
+      },
+      "pieces": [
+        {
+          "count": 1,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Hackeo: Transición a los enemigos, el portador aumenta la Bonif. de daño de Ataque básico y de Ataque cargado un 35% durante 15 s.",
+            "en": "Inflicting Hack - Shifting on the target grants 35% Basic Attack DMG Bonus and Heavy Attack DMG Bonus for 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": {
+        "es": "Canción de trazaplumas",
+        "en": "Song of Feathered Trace"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ENERGY_REGEN",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Regen. de energía +10%",
+            "en": "Energy Regen + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Ruina de destrucción a los enemigos, el portador obtiene la Pluma de Xuanling durante 15 s: el portador aumenta la Prob. CRIT un 20% y la Bonif. de daño de Ataque cargado un 35%.\nAl aplicar Rozadura gélida a los enemigos, el portador obtiene la Pluma de Chongming durante 10 s: por cada 1% de Regen. de energía del portador, el ATQ de los personajes del equipo aumenta un 0.1%, hasta un máximo del 25%.",
+            "en": "Upon inflicting Havoc Bane, gain Xuanling's Feather, which grants a 20% increase in Crit. Rate and 35% increase in Heavy Attack DMG Bonus to the Resonator, lasting 15s.\nUpon inflicting Glacio Chafe, gain Chongming's Feather, which grants a 0.1% increase in ATK to Resonators in the team for every 1% of the Resonator's Energy Regen, up to 25%, lasting 10s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": {
+        "es": "Corazón purificador del mal",
+        "en": "Heart of Evil's Purge"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "AERO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Aero +10%",
+            "en": "Aero DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Tensión de Tonalidad: Transición a los enemigos, el portador aumenta el Daño CRIT un 20% y la Bonif. de Daño Aero un 30% durante 15 s.",
+            "en": "Inflicting Tune Strain - Shifting increases Crit. DMG by 20% and Aero DMG Bonus 30% for 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": {
+        "es": "Farol del inframundo",
+        "en": "Lamp of Nether Road"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "HP_PERCENT",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "PS +10%",
+            "en": "HP + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al obtener un escudo, la Prob. CRIT del portador aumenta un 5% durante 5 s. Este efecto puede activarse una vez cada 0.5 s y acumularse hasta 4 veces. Al alcanzar el máximo de acumulaciones, el Daño Fusión del portador aumenta un 15%.",
+            "en": "Upon gaining a Shield, gain 5% increase in Crit. Rate for 5s, max 4 stacks. This effect can be triggered every 0.5s. At max stacks, gain 15% Fusion DMG Bonus."
+          }
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": {
+        "es": "Corazón de vigilancia jurada",
+        "en": "Heart of Sworn Vigil"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "ELECTRO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Electro +10%",
+            "en": "Electro DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Llamarada eléctrica a un objetivo, obtener Unísono o activar Respuesta a Unísono, el portador aumenta la Prob. CRIT un 15% y el Daño Electro un 22.5% durante 30 s.",
+            "en": "Inflicting Electro Flare on the target, obtaining Unison, or triggering Unison Response increases the Resonator's Crit. Rate by 15% and grants them 22.5% Electro DMG for 30s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": {
+        "es": "Destello de reflexión eléctrica",
+        "en": "Flash of Electric Reflection"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "ELECTRO",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Electro +10%",
+            "en": "Electro DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al aplicar Llamarada eléctrica a un objetivo, el portador obtiene los siguientes efectos:\n· Su Daño Electro aumenta un 10% durante 15 s.\n· Al lanzar la Habilidad Outro, el Daño Electro del personaje entrante aumenta un 25% durante 15 s.",
+            "en": "When the Resonator inflicts Electro Flare on enemies, they gain the following effects: Gain 10% Electro DMG Bonus for 15s. While this effect is active, casting Outro Skill grants the incoming Resonator 25% Electro DMG Bonus for 15s."
+          }
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": {
+        "es": "Flor de anhelo teñido",
+        "en": "Flower of Tinged Yearning"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "HEALING_BONUS",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Bonif. de curación +10%",
+            "en": "Healing + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al curar a los personajes del equipo, aumenta un 10% el ATQ de los personajes del equipo durante 30 s. Los efectos del mismo nombre no se acumulan. Cuando este efecto está activo, al obtener Unísono o activar Respuesta a Unísono, aumenta aún más su ATQ un 15%.",
+            "en": "Healing a Resonator in the team increases the ATK of all Resonators in the team by 10% for 30s. Effects of the same name cannot be stacked. While the effect is active, if the Resonator gains Unison or triggers Unison Response, their ATK is further increased by 15%."
+          }
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": {
+        "es": "Espinas de la ambición",
+        "en": "Thorns of Ambition"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "ELEMENTAL_DMG",
+              "element": "FUSION",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Daño Fusión +10%",
+            "en": "Fusion DMG + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al curarse a sí mismo, el portador obtiene el efecto Tregua durante 10 s. Al aplicar Concordia de Tonalidad: Transición a los enemigos, el portador obtiene el efecto Compulsión durante 10 s. Cuando ambos efectos están activos, tras lanzar la Habilidad Outro, ambos se eliminan y el ATQ del siguiente personaje que entre al campo con su Habilidad Intro aumenta un 40% durante 15 s o hasta cambiar de personaje.",
+            "en": "The Resonator gains Truce for 10s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for 10s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by 40% for 15s or until they are switched out."
+          }
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": {
+        "es": "Promesa para el mañana",
+        "en": "Vow for Tomorrow"
+      },
+      "pieces": [
+        {
+          "count": 2,
+          "stats": [
+            {
+              "stat": "HEALING_BONUS",
+              "value": 0.1
+            }
+          ],
+          "hasConditionalEffect": false,
+          "description": {
+            "es": "Bonif. de curación +10%",
+            "en": "Healing + 10%"
+          }
+        },
+        {
+          "count": 5,
+          "stats": [],
+          "hasConditionalEffect": true,
+          "description": {
+            "es": "Al curar a los personajes del equipo, el portador obtiene el efecto Anochecer durante 3 s. Cada vez que se le descuentan PS al portador, obtiene el efecto Amanecer durante 3 s. Cuando ambos efectos están activos, se eliminan y el daño de todos los atributos de los aliados cercanos aumenta un 0.01% por cada 0.1% de Regen. de energía del portador durante 30 s, hasta un máximo del 25%.",
+            "en": "When the Resonator heals Resonators in the team, they gain Dusk for 3s. Each time they deduct their HP, they gain Dawn for 3s. When they have both Dusk and Dawn, both are removed, and all the nearby Resonators in the team gain 0.01% All-Attribute DMG Bonus for every 0.1% Energy Regen the Resonator has, up to 25%. This effect lasts for 30s."
+          }
+        }
+      ]
+    }
+  ]
+}
