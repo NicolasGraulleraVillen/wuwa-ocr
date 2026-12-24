@@ -1,0 +1,2298 @@
+{
+  "_meta": {
+    "source": "https://github.com/Arikatsu/WutheringWaves_Data/tree/4.0",
+    "sourceFiles": ["BinData/phantom/phantomitem.json","BinData/phantom/phantomrarity.json"],
+    "retrieved": "2026-12-22",
+    "gameVersion": "4.0.0",
+    "generatedBy": "scripts/data/extract.mjs",
+    "notes": "Echoes 5★ por nombre (las variantes con el mismo nombre se unen). sets = ids de sonata-sets.json en los que puede salir."
+  },
+  "echoes": [
+    {
+      "id": 6000048,
+      "name": {
+        "es": "Abominación Mecánica",
+        "en": "Mech Abomination"
+      },
+      "cost": 4,
+      "sets": [9]
+    },
+    {
+      "id": 6000045,
+      "name": {
+        "es": "Aix del Lamento",
+        "en": "Mourning Aix"
+      },
+      "cost": 4,
+      "sets": [5]
+    },
+    {
+      "id": 6000043,
+      "name": {
+        "es": "Beringal del Bosque",
+        "en": "Feilian Beringal"
+      },
+      "cost": 4,
+      "sets": [4]
+    },
+    {
+      "id": 6000243,
+      "name": {
+        "es": "Ceto",
+        "en": "Ceto"
+      },
+      "cost": 4,
+      "sets": [40]
+    },
+    {
+      "id": 6000083,
+      "name": {
+        "es": "Constructo Guardia",
+        "en": "Sentry Construct"
+      },
+      "cost": 4,
+      "sets": [10]
+    },
+    {
+      "id": 6000190,
+      "name": {
+        "es": "Coraza del Reactor",
+        "en": "Reactor Husk"
+      },
+      "cost": 4,
+      "sets": [25,28]
+    },
+    {
+      "id": 6000160,
+      "name": {
+        "es": "Dama Marina",
+        "en": "Lady of the Sea"
+      },
+      "cost": 4,
+      "sets": [20]
+    },
+    {
+      "id": 6000042,
+      "name": {
+        "es": "Destronado",
+        "en": "Crownless"
+      },
+      "cost": 4,
+      "sets": [6]
+    },
+    {
+      "id": 6000084,
+      "name": {
+        "es": "Dragón de Elegía",
+        "en": "Dragon of Dirge"
+      },
+      "cost": 4,
+      "sets": [14]
+    },
+    {
+      "id": 6000221,
+      "name": {
+        "es": "Efigie de Calamidad",
+        "en": "Calamity Effigy"
+      },
+      "cost": 4,
+      "sets": [34,35]
+    },
+    {
+      "id": 6000044,
+      "name": {
+        "es": "Engendro de Lampilumen",
+        "en": "Lampylumen Myriad"
+      },
+      "cost": 4,
+      "sets": [1]
+    },
+    {
+      "id": 6000192,
+      "name": {
+        "es": "Explorador Sin Nombre",
+        "en": "Nameless Explorer"
+      },
+      "cost": 4,
+      "sets": [29,31]
+    },
+    {
+      "id": 6000060,
+      "name": {
+        "es": "Falacia sin Regresión",
+        "en": "Fallacy of No Return"
+      },
+      "cost": 4,
+      "sets": [7]
+    },
+    {
+      "id": 6000121,
+      "name": {
+        "es": "Falso Soberano",
+        "en": "The False Sovereign"
+      },
+      "cost": 4,
+      "sets": [20]
+    },
+    {
+      "id": 6000145,
+      "name": {
+        "es": "Fantasma: Aix del Lamento",
+        "en": "Phantom: Mourning Aix"
+      },
+      "cost": 4,
+      "sets": [5]
+    },
+    {
+      "id": 390180010,
+      "name": {
+        "es": "Fantasma: Beringal del Bosque",
+        "en": "Phantom: Feilian Beringal"
+      },
+      "cost": 4,
+      "sets": [4]
+    },
+    {
+      "id": 6010083,
+      "name": {
+        "es": "Fantasma: Constructo Guardia",
+        "en": "Phantom: Sentry Construct"
+      },
+      "cost": 4,
+      "sets": [3]
+    },
+    {
+      "id": 6010190,
+      "name": {
+        "es": "Fantasma: Coraza del Reactor",
+        "en": "Phantom: Reactor Husk"
+      },
+      "cost": 4,
+      "sets": [25,28]
+    },
+    {
+      "id": 6010042,
+      "name": {
+        "es": "Fantasma: Destronado",
+        "en": "Phantom: Crownless"
+      },
+      "cost": 4,
+      "sets": [6]
+    },
+    {
+      "id": 6010060,
+      "name": {
+        "es": "Fantasma: Falacia sin Regresión",
+        "en": "Phantom: Fallacy of No Return"
+      },
+      "cost": 4,
+      "sets": [7]
+    },
+    {
+      "id": 6010121,
+      "name": {
+        "es": "Fantasma: Falso Soberano",
+        "en": "Phantom: The False Sovereign"
+      },
+      "cost": 4,
+      "sets": [20]
+    },
+    {
+      "id": 6010052,
+      "name": {
+        "es": "Fantasma: Garza Impermanencia",
+        "en": "Phantom: Impermanence Heron"
+      },
+      "cost": 4,
+      "sets": [8]
+    },
+    {
+      "id": 6010053,
+      "name": {
+        "es": "Fantasma: Insomne",
+        "en": "Phantom: Dreamless"
+      },
+      "cost": 4,
+      "sets": [6]
+    },
+    {
+      "id": 391080007,
+      "name": {
+        "es": "Fantasma: Jinete Infernal",
+        "en": "Phantom: Inferno Rider"
+      },
+      "cost": 4,
+      "sets": [2]
+    },
+    {
+      "id": 6010082,
+      "name": {
+        "es": "Fantasma: Lorelei",
+        "en": "Phantom: Lorelei"
+      },
+      "cost": 4,
+      "sets": [12]
+    },
+    {
+      "id": 391080003,
+      "name": {
+        "es": "Fantasma: Mephis Trueno",
+        "en": "Phantom: Thundering Mephis"
+      },
+      "cost": 4,
+      "sets": [3]
+    },
+    {
+      "id": 6010090,
+      "name": {
+        "es": "Fantasma: Pesadilla: Destronado",
+        "en": "Phantom: Nightmare Crownless"
+      },
+      "cost": 4,
+      "sets": [6]
+    },
+    {
+      "id": 6010091,
+      "name": {
+        "es": "Fantasma: Pesadilla: Jinete Infernal",
+        "en": "Phantom: Nightmare Inferno Rider"
+      },
+      "cost": 4,
+      "sets": [2]
+    },
+    {
+      "id": 6010191,
+      "name": {
+        "es": "Fantasma: Sigillum",
+        "en": "Phantom: Sigillum"
+      },
+      "cost": 4,
+      "sets": [27]
+    },
+    {
+      "id": 6010217,
+      "name": {
+        "es": "Fantasma: Trampa Miríada: Cuerpo Fragmentado",
+        "en": "Phantom: Myriad Snare: Rustfire Chassis"
+      },
+      "cost": 4,
+      "sets": [34,35]
+    },
+    {
+      "id": 6000052,
+      "name": {
+        "es": "Garza Impermanencia",
+        "en": "Impermanence Heron"
+      },
+      "cost": 4,
+      "sets": [8]
+    },
+    {
+      "id": 390080005,
+      "name": {
+        "es": "Geochelone Portacampana",
+        "en": "Bell-Borne Geochelone"
+      },
+      "cost": 4,
+      "sets": [7,8]
+    },
+    {
+      "id": 6000085,
+      "name": {
+        "es": "Hécate",
+        "en": "Hecate"
+      },
+      "cost": 4,
+      "sets": [13]
+    },
+    {
+      "id": 6000189,
+      "name": {
+        "es": "Hyvatia",
+        "en": "Hyvatia"
+      },
+      "cost": 4,
+      "sets": [24,26]
+    },
+    {
+      "id": 6000053,
+      "name": {
+        "es": "Insomne",
+        "en": "Dreamless"
+      },
+      "cost": 4,
+      "sets": [6]
+    },
+    {
+      "id": 390080007,
+      "name": {
+        "es": "Jinete Infernal",
+        "en": "Inferno Rider"
+      },
+      "cost": 4,
+      "sets": [2]
+    },
+    {
+      "id": 6000059,
+      "name": {
+        "es": "Jué",
+        "en": "Jué"
+      },
+      "cost": 4,
+      "sets": [5]
+    },
+    {
+      "id": 6000114,
+      "name": {
+        "es": "Leona de Gloria",
+        "en": "Lioness of Glory"
+      },
+      "cost": 4,
+      "sets": [18]
+    },
+    {
+      "id": 6000082,
+      "name": {
+        "es": "Lorelei",
+        "en": "Lorelei"
+      },
+      "cost": 4,
+      "sets": [12]
+    },
+    {
+      "id": 6000039,
+      "name": {
+        "es": "Mephis Tempestad",
+        "en": "Tempest Mephis"
+      },
+      "cost": 4,
+      "sets": [3]
+    },
+    {
+      "id": 390080003,
+      "name": {
+        "es": "Mephis Trueno",
+        "en": "Thundering Mephis"
+      },
+      "cost": 4,
+      "sets": [3]
+    },
+    {
+      "id": 6000218,
+      "name": {
+        "es": "Pabellón de los Mil Títeres",
+        "en": "Thousand-Puppet Pavilion"
+      },
+      "cost": 4,
+      "sets": [33,38]
+    },
+    {
+      "id": 6000092,
+      "name": {
+        "es": "Pesadilla: Aix del Lamento",
+        "en": "Nightmare: Mourning Aix"
+      },
+      "cost": 4,
+      "sets": [11]
+    },
+    {
+      "id": 6000086,
+      "name": {
+        "es": "Pesadilla: Beringal del Bosque",
+        "en": "Nightmare: Feilian Beringal"
+      },
+      "cost": 4,
+      "sets": [4]
+    },
+    {
+      "id": 6000090,
+      "name": {
+        "es": "Pesadilla: Destronado",
+        "en": "Nightmare: Crownless"
+      },
+      "cost": 4,
+      "sets": [6]
+    },
+    {
+      "id": 6000105,
+      "name": {
+        "es": "Pesadilla: Engendro de Lampilumen",
+        "en": "Nightmare: Lampylumen Myriad"
+      },
+      "cost": 4,
+      "sets": [10,13]
+    },
+    {
+      "id": 6000087,
+      "name": {
+        "es": "Pesadilla: Garza Impermanencia",
+        "en": "Nightmare: Impermanence Heron"
+      },
+      "cost": 4,
+      "sets": [12]
+    },
+    {
+      "id": 6000115,
+      "name": {
+        "es": "Pesadilla: Hécate",
+        "en": "Nightmare: Hecate"
+      },
+      "cost": 4,
+      "sets": [19]
+    },
+    {
+      "id": 6000091,
+      "name": {
+        "es": "Pesadilla: Jinete Infernal",
+        "en": "Nightmare: Inferno Rider"
+      },
+      "cost": 4,
+      "sets": [2]
+    },
+    {
+      "id": 6000113,
+      "name": {
+        "es": "Pesadilla: Kelpie",
+        "en": "Nightmare: Kelpie"
+      },
+      "cost": 4,
+      "sets": [16,17]
+    },
+    {
+      "id": 6000089,
+      "name": {
+        "es": "Pesadilla: Mephis Tempestad",
+        "en": "Nightmare: Tempest Mephis"
+      },
+      "cost": 4,
+      "sets": [3,13]
+    },
+    {
+      "id": 6000088,
+      "name": {
+        "es": "Pesadilla: Mephis Trueno",
+        "en": "Nightmare: Thundering Mephis"
+      },
+      "cost": 4,
+      "sets": [3]
+    },
+    {
+      "id": 6000244,
+      "name": {
+        "es": "Pólemos",
+        "en": "Polemos"
+      },
+      "cost": 4,
+      "sets": [39]
+    },
+    {
+      "id": 6000200,
+      "name": {
+        "es": "Reminiscencia: Denia",
+        "en": "Reminiscence: Denia"
+      },
+      "cost": 4,
+      "sets": [28]
+    },
+    {
+      "id": 6000116,
+      "name": {
+        "es": "Reminiscencia: Fenrico",
+        "en": "Reminiscence: Fenrico"
+      },
+      "cost": 4,
+      "sets": [19,21]
+    },
+    {
+      "id": 6000106,
+      "name": {
+        "es": "Reminiscencia: Fleurdelys",
+        "en": "Reminiscence: Fleurdelys"
+      },
+      "cost": 4,
+      "sets": [16,17]
+    },
+    {
+      "id": 6000201,
+      "name": {
+        "es": "Reminiscencia: Pesadilla: Adam Smasher",
+        "en": "Reminiscence - Nightmare: Adam Smasher"
+      },
+      "cost": 4,
+      "sets": [32]
+    },
+    {
+      "id": 6000245,
+      "name": {
+        "es": "Reminiscencia: Satoris",
+        "en": "Reminiscence: Satoris"
+      },
+      "cost": 4,
+      "sets": [40]
+    },
+    {
+      "id": 6000225,
+      "name": {
+        "es": "Reminiscencia: Suhsin, la Inevitable",
+        "en": "Reminiscence: Suhsin the Inevitable"
+      },
+      "cost": 4,
+      "sets": [36,37]
+    },
+    {
+      "id": 6000199,
+      "name": {
+        "es": "Reminiscencia: Trenodiano - Portador del Vacío",
+        "en": "Reminiscence: Threnodian - Voidborne Construct"
+      },
+      "cost": 4,
+      "sets": [30]
+    },
+    {
+      "id": 6000167,
+      "name": {
+        "es": "Reminiscencia: Trenodiano: Leviatán",
+        "en": "Reminiscence: Threnodian - Leviathan"
+      },
+      "cost": 4,
+      "sets": [22,23]
+    },
+    {
+      "id": 6000191,
+      "name": {
+        "es": "Sigillum",
+        "en": "Sigillum"
+      },
+      "cost": 4,
+      "sets": [27]
+    },
+    {
+      "id": 6000217,
+      "name": {
+        "es": "Trampa Miríada: Cuerpo Fragmentado",
+        "en": "Myriad Snare: Rustfire Chassis"
+      },
+      "cost": 4,
+      "sets": [34,35]
+    },
+    {
+      "id": 6000080,
+      "name": {
+        "es": "Bailarina Vítrea",
+        "en": "Vitreum Dancer"
+      },
+      "cost": 3,
+      "sets": [11,13]
+    },
+    {
+      "id": 6000216,
+      "name": {
+        "es": "Bastión Prohibido",
+        "en": "Forbidden Bastion"
+      },
+      "cost": 3,
+      "sets": [33,34,35]
+    },
+    {
+      "id": 6000096,
+      "name": {
+        "es": "Brazal Escarpado",
+        "en": "Rage Against the Statue"
+      },
+      "cost": 3,
+      "sets": [11,16,21]
+    },
+    {
+      "id": 390077021,
+      "name": {
+        "es": "Brazal Pétreo",
+        "en": "Stonewall Bracer"
+      },
+      "cost": 3,
+      "sets": [7,8]
+    },
+    {
+      "id": 6000074,
+      "name": {
+        "es": "Caballero de Crepúsculo",
+        "en": "Diurnus Knight"
+      },
+      "cost": 3,
+      "sets": [11,14]
+    },
+    {
+      "id": 6000075,
+      "name": {
+        "es": "Caballero de Penumbra",
+        "en": "Nocturnus Knight"
+      },
+      "cost": 3,
+      "sets": [12,13]
+    },
+    {
+      "id": 6000073,
+      "name": {
+        "es": "Caballero Vagabundo",
+        "en": "Questless Knight"
+      },
+      "cost": 3,
+      "sets": [10,12]
+    },
+    {
+      "id": 6000046,
+      "name": {
+        "es": "Caparazón",
+        "en": "Carapace"
+      },
+      "cost": 3,
+      "sets": [4,8]
+    },
+    {
+      "id": 6000104,
+      "name": {
+        "es": "Capitaneus",
+        "en": "Capitaneus"
+      },
+      "cost": 3,
+      "sets": [11,16,17]
+    },
+    {
+      "id": 390077029,
+      "name": {
+        "es": "Champirosa",
+        "en": "Roseshroom"
+      },
+      "cost": 3,
+      "sets": [1,6]
+    },
+    {
+      "id": 6000097,
+      "name": {
+        "es": "Ciclógarra",
+        "en": "Hurriclaw"
+      },
+      "cost": 3,
+      "sets": [14,16,20]
+    },
+    {
+      "id": 6000187,
+      "name": {
+        "es": "Coleoide Escarchado",
+        "en": "Frostbite Coleoid"
+      },
+      "cost": 3,
+      "sets": [25,30]
+    },
+    {
+      "id": 6000188,
+      "name": {
+        "es": "Coleoide Vendaval",
+        "en": "Windlash Coleoid"
+      },
+      "cost": 3,
+      "sets": [26,30]
+    },
+    {
+      "id": 6000058,
+      "name": {
+        "es": "Correluces",
+        "en": "Lightcrusher"
+      },
+      "cost": 3,
+      "sets": [5]
+    },
+    {
+      "id": 6000120,
+      "name": {
+        "es": "Corrosaurio",
+        "en": "Corrosaurus"
+      },
+      "cost": 3,
+      "sets": [18,22]
+    },
+    {
+      "id": 6000223,
+      "name": {
+        "es": "Desgajador",
+        "en": "Formrender"
+      },
+      "cost": 3,
+      "sets": [36,38]
+    },
+    {
+      "id": 6000224,
+      "name": {
+        "es": "Desgarralmas",
+        "en": "Soulfrayer"
+      },
+      "cost": 3,
+      "sets": [36,37]
+    },
+    {
+      "id": 6000049,
+      "name": {
+        "es": "Explorador Autómata",
+        "en": "Autopuppet Scout"
+      },
+      "cost": 3,
+      "sets": [1,5]
+    },
+    {
+      "id": 6000184,
+      "name": {
+        "es": "Explorador Intergaláctico",
+        "en": "Spacetrek Explorer"
+      },
+      "cost": 3,
+      "sets": [25,28,29]
+    },
+    {
+      "id": 6010080,
+      "name": {
+        "es": "Fantasma: Bailarina Vítrea",
+        "en": "Phantom: Vitreum Dancer"
+      },
+      "cost": 3,
+      "sets": [2,3]
+    },
+    {
+      "id": 6010216,
+      "name": {
+        "es": "Fantasma: Bastión Prohibido",
+        "en": "Phantom: Forbidden Bastion"
+      },
+      "cost": 3,
+      "sets": [33,34,35]
+    },
+    {
+      "id": 6010073,
+      "name": {
+        "es": "Fantasma: Caballero Vagabundo",
+        "en": "Phantom: Questless Knight"
+      },
+      "cost": 3,
+      "sets": [2,3]
+    },
+    {
+      "id": 6010104,
+      "name": {
+        "es": "Fantasma: Capitaneus",
+        "en": "Phantom: Capitaneus"
+      },
+      "cost": 3,
+      "sets": [11,16]
+    },
+    {
+      "id": 6010058,
+      "name": {
+        "es": "Fantasma: Correluces",
+        "en": "Phantom: Lightcrusher"
+      },
+      "cost": 3,
+      "sets": [6]
+    },
+    {
+      "id": 6010079,
+      "name": {
+        "es": "Fantasma: Flotán",
+        "en": "Phantom: Chop Chop"
+      },
+      "cost": 3,
+      "sets": [13,14,19]
+    },
+    {
+      "id": 6010179,
+      "name": {
+        "es": "Fantasma: Gemelas Nova: Cañón Nebuloso",
+        "en": "Phantom: Twin Nova - Nebulous Cannon"
+      },
+      "cost": 3,
+      "sets": [26]
+    },
+    {
+      "id": 6010180,
+      "name": {
+        "es": "Fantasma: Gemelas Nova: Espada Colapso",
+        "en": "Phantom: Twin Nova - Collapsar Blade"
+      },
+      "cost": 3,
+      "sets": [26]
+    },
+    {
+      "id": 6010195,
+      "name": {
+        "es": "Fantasma: Glamut",
+        "en": "Phantom: Glommoth"
+      },
+      "cost": 3,
+      "sets": [27,30]
+    },
+    {
+      "id": 391077024,
+      "name": {
+        "es": "Fantasma: Guardián Rocafirme",
+        "en": "Phantom: Rocksteady Guardian"
+      },
+      "cost": 3,
+      "sets": [5,7]
+    },
+    {
+      "id": 6010112,
+      "name": {
+        "es": "Fantasma: Kerasaurio",
+        "en": "Phantom: Kerasaur"
+      },
+      "cost": 3,
+      "sets": [17,18]
+    },
+    {
+      "id": 6010194,
+      "name": {
+        "es": "Fantasma: Kronáguila",
+        "en": "Phantom: Kronaclaw"
+      },
+      "cost": 3,
+      "sets": [27,28]
+    },
+    {
+      "id": 6010220,
+      "name": {
+        "es": "Fantasma: Lancero Vigilante",
+        "en": "Phantom: Skywatch Lancer"
+      },
+      "cost": 3,
+      "sets": [37,38]
+    },
+    {
+      "id": 6010057,
+      "name": {
+        "es": "Fantasma: Lumescama Mecánica",
+        "en": "Phantom: Lumiscale Construct"
+      },
+      "cost": 3,
+      "sets": [1,3]
+    },
+    {
+      "id": 6010081,
+      "name": {
+        "es": "Fantasma: Mazo Abrazo",
+        "en": "Phantom: Cuddle Wuddle"
+      },
+      "cost": 3,
+      "sets": [10,12]
+    },
+    {
+      "id": 6010236,
+      "name": {
+        "es": "Fantasma: Pecioscualo",
+        "en": "Phantom: Wreck Shark"
+      },
+      "cost": 3,
+      "sets": [40]
+    },
+    {
+      "id": 6010234,
+      "name": {
+        "es": "Fantasma: Sirena Náufraga",
+        "en": "Phantom: Wreckborn Siren"
+      },
+      "cost": 3,
+      "sets": [39]
+    },
+    {
+      "id": 390077022,
+      "name": {
+        "es": "Flautista",
+        "en": "Flautist"
+      },
+      "cost": 3,
+      "sets": [3,9]
+    },
+    {
+      "id": 6000079,
+      "name": {
+        "es": "Flotán",
+        "en": "Chop Chop"
+      },
+      "cost": 3,
+      "sets": [13,14,19]
+    },
+    {
+      "id": 390077005,
+      "name": {
+        "es": "Garza Plumacian",
+        "en": "Cyan-Feathered Heron"
+      },
+      "cost": 3,
+      "sets": [4,5]
+    },
+    {
+      "id": 390077004,
+      "name": {
+        "es": "Garza Plumavioleta",
+        "en": "Violet-Feathered Heron"
+      },
+      "cost": 3,
+      "sets": [2,3]
+    },
+    {
+      "id": 6000179,
+      "name": {
+        "es": "Gemelas Nova: Cañón Nebuloso",
+        "en": "Twin Nova: Nebulous Cannon"
+      },
+      "cost": 3,
+      "sets": [26,28]
+    },
+    {
+      "id": 6000180,
+      "name": {
+        "es": "Gemelas Nova: Espada Colapso",
+        "en": "Twin Nova: Collapsar Blade"
+      },
+      "cost": 3,
+      "sets": [26,27,29]
+    },
+    {
+      "id": 6000077,
+      "name": {
+        "es": "Gladius Abisal",
+        "en": "Abyssal Gladius"
+      },
+      "cost": 3,
+      "sets": [12,14,23]
+    },
+    {
+      "id": 6000195,
+      "name": {
+        "es": "Glamut",
+        "en": "Glommoth"
+      },
+      "cost": 3,
+      "sets": [27,30]
+    },
+    {
+      "id": 390077025,
+      "name": {
+        "es": "Guardián del Abismo",
+        "en": "Chasm Guardian"
+      },
+      "cost": 3,
+      "sets": [7,9]
+    },
+    {
+      "id": 390077024,
+      "name": {
+        "es": "Guardián Rocafirme",
+        "en": "Rocksteady Guardian"
+      },
+      "cost": 3,
+      "sets": [5,7]
+    },
+    {
+      "id": 6000242,
+      "name": {
+        "es": "Ibar V2: Explosión",
+        "en": "Ibar V2: Blast"
+      },
+      "cost": 3,
+      "sets": [39]
+    },
+    {
+      "id": 6000241,
+      "name": {
+        "es": "Ibar V2: Láser",
+        "en": "Ibar V2: Laser"
+      },
+      "cost": 3,
+      "sets": [40]
+    },
+    {
+      "id": 6000040,
+      "name": {
+        "es": "Jefemico",
+        "en": "Hoochief"
+      },
+      "cost": 3,
+      "sets": [4,7]
+    },
+    {
+      "id": 6000112,
+      "name": {
+        "es": "Kerasaurio",
+        "en": "Kerasaur"
+      },
+      "cost": 3,
+      "sets": [17,18,22]
+    },
+    {
+      "id": 6000193,
+      "name": {
+        "es": "Kronalcón",
+        "en": "Kronablight"
+      },
+      "cost": 3,
+      "sets": [27,28]
+    },
+    {
+      "id": 6000220,
+      "name": {
+        "es": "Lancero Vigilante",
+        "en": "Skywatch Lancer"
+      },
+      "cost": 3,
+      "sets": [37,38]
+    },
+    {
+      "id": 6000215,
+      "name": {
+        "es": "León Neblinoso",
+        "en": "Fog Lionarch"
+      },
+      "cost": 3,
+      "sets": [33,34,35]
+    },
+    {
+      "id": 390077033,
+      "name": {
+        "es": "Lobo de Destrucción",
+        "en": "Havoc Dreadmane"
+      },
+      "cost": 3,
+      "sets": [2,6]
+    },
+    {
+      "id": 6000056,
+      "name": {
+        "es": "Lobo Gélido",
+        "en": "Glacio Dreadmane"
+      },
+      "cost": 3,
+      "sets": [1,8]
+    },
+    {
+      "id": 6000057,
+      "name": {
+        "es": "Lumescama Mecánica",
+        "en": "Lumiscale Construct"
+      },
+      "cost": 3,
+      "sets": [1,3]
+    },
+    {
+      "id": 6000081,
+      "name": {
+        "es": "Mazo Abrazo",
+        "en": "Cuddle Wuddle"
+      },
+      "cost": 3,
+      "sets": [10,12]
+    },
+    {
+      "id": 6000078,
+      "name": {
+        "es": "Mercator Abisal",
+        "en": "Abyssal Mercator"
+      },
+      "cost": 3,
+      "sets": [10,11]
+    },
+    {
+      "id": 6000186,
+      "name": {
+        "es": "Merodeador Félido",
+        "en": "Sabercat Prowler"
+      },
+      "cost": 3,
+      "sets": [24,25,29]
+    },
+    {
+      "id": 390077038,
+      "name": {
+        "es": "Osezno Aflechado",
+        "en": "Spearback"
+      },
+      "cost": 3,
+      "sets": [8,9]
+    },
+    {
+      "id": 390077023,
+      "name": {
+        "es": "Panderista",
+        "en": "Tambourinist"
+      },
+      "cost": 3,
+      "sets": [1,6]
+    },
+    {
+      "id": 6000076,
+      "name": {
+        "es": "Patricius Abisal",
+        "en": "Abyssal Patricius"
+      },
+      "cost": 3,
+      "sets": [10,13]
+    },
+    {
+      "id": 6000236,
+      "name": {
+        "es": "Pecioscualo",
+        "en": "Wreck Shark"
+      },
+      "cost": 3,
+      "sets": [40]
+    },
+    {
+      "id": 6000237,
+      "name": {
+        "es": "Pecioscualo: Explosión",
+        "en": "Wreck Shark: Blast"
+      },
+      "cost": 3,
+      "sets": [39]
+    },
+    {
+      "id": 6000238,
+      "name": {
+        "es": "Pecioscualo: Veloz",
+        "en": "Wreck Shark: Swift"
+      },
+      "cost": 3,
+      "sets": [39]
+    },
+    {
+      "id": 6000111,
+      "name": {
+        "es": "Peregrino Degradado",
+        "en": "Pilgrim's Shell"
+      },
+      "cost": 3,
+      "sets": [17,18]
+    },
+    {
+      "id": 6000173,
+      "name": {
+        "es": "Pesadilla: Champirosa",
+        "en": "Nightmare: Roseshroom"
+      },
+      "cost": 3,
+      "sets": [23]
+    },
+    {
+      "id": 6000162,
+      "name": {
+        "es": "Pesadilla: Garza Plumacian",
+        "en": "Nightmare: Cyan-Feathered Heron"
+      },
+      "cost": 3,
+      "sets": [21]
+    },
+    {
+      "id": 6000161,
+      "name": {
+        "es": "Pesadilla: Garza Plumavioleta",
+        "en": "Nightmare: Violet-Feathered Heron"
+      },
+      "cost": 3,
+      "sets": [20]
+    },
+    {
+      "id": 6000119,
+      "name": {
+        "es": "Pesadilla: Panderista",
+        "en": "Nightmare: Tambourinist"
+      },
+      "cost": 3,
+      "sets": [19]
+    },
+    {
+      "id": 6000168,
+      "name": {
+        "es": "Pesadilla: Saurio Viridblaze",
+        "en": "Nightmare: Viridblaze Saurian"
+      },
+      "cost": 3,
+      "sets": [22]
+    },
+    {
+      "id": 6000183,
+      "name": {
+        "es": "Pezuña Férrea",
+        "en": "Ironhoof"
+      },
+      "cost": 3,
+      "sets": [24,30,31]
+    },
+    {
+      "id": 6000252,
+      "name": {
+        "es": "Platillo Espinoso",
+        "en": "Spiny Saucer"
+      },
+      "cost": 3,
+      "sets": [40]
+    },
+    {
+      "id": 6000198,
+      "name": {
+        "es": "Polilla de Vacío",
+        "en": "Voidwing Moth"
+      },
+      "cost": 3,
+      "sets": [31]
+    },
+    {
+      "id": 6000194,
+      "name": {
+        "es": "Reminiscencia: Kronáguila",
+        "en": "Reminiscence: Kronaclaw"
+      },
+      "cost": 3,
+      "sets": [27,28]
+    },
+    {
+      "id": 6000181,
+      "name": {
+        "es": "Reno Floral",
+        "en": "Flora Reindeer"
+      },
+      "cost": 3,
+      "sets": [26,31]
+    },
+    {
+      "id": 6000182,
+      "name": {
+        "es": "Reno Minero",
+        "en": "Mining Reindeer"
+      },
+      "cost": 3,
+      "sets": [24,31]
+    },
+    {
+      "id": 6000239,
+      "name": {
+        "es": "Rugido de Hierro",
+        "en": "Iron Roar"
+      },
+      "cost": 3,
+      "sets": [39]
+    },
+    {
+      "id": 6000240,
+      "name": {
+        "es": "Rugido de Hierro: Fracturado",
+        "en": "Iron Roar: Fractured"
+      },
+      "cost": 3,
+      "sets": [40]
+    },
+    {
+      "id": 6000185,
+      "name": {
+        "es": "Saqueador Félido",
+        "en": "Sabercat Reaver"
+      },
+      "cost": 3,
+      "sets": [24,25,29]
+    },
+    {
+      "id": 390077028,
+      "name": {
+        "es": "Saurio Viridblaze",
+        "en": "Viridblaze Saurian"
+      },
+      "cost": 3,
+      "sets": [2,8]
+    },
+    {
+      "id": 6000234,
+      "name": {
+        "es": "Sirena Náufraga",
+        "en": "Wreckborn Siren"
+      },
+      "cost": 3,
+      "sets": [39]
+    },
+    {
+      "id": 6000235,
+      "name": {
+        "es": "Sirena Náufraga: Fracturada",
+        "en": "Wreckborn Siren: Fractured"
+      },
+      "cost": 3,
+      "sets": [40]
+    },
+    {
+      "id": 6000069,
+      "name": {
+        "es": "Abra Cadabra",
+        "en": "Hocus Pocus"
+      },
+      "cost": 1,
+      "sets": [10,13]
+    },
+    {
+      "id": 390070074,
+      "name": {
+        "es": "Alitaveloz",
+        "en": "Cruisewing"
+      },
+      "cost": 1,
+      "sets": [5,7,8]
+    },
+    {
+      "id": 6000196,
+      "name": {
+        "es": "Bailarina Geliófila",
+        "en": "Iceglint Dancer"
+      },
+      "cost": 1,
+      "sets": [27,30,31]
+    },
+    {
+      "id": 6000054,
+      "name": {
+        "es": "Bichofuego",
+        "en": "Lava Larva"
+      },
+      "cost": 1,
+      "sets": [2,9]
+    },
+    {
+      "id": 390070076,
+      "name": {
+        "es": "Burbujín",
+        "en": "Gulpuff"
+      },
+      "cost": 1,
+      "sets": [1,5]
+    },
+    {
+      "id": 6000197,
+      "name": {
+        "es": "Caminante Sombrío",
+        "en": "Shadow Stepper"
+      },
+      "cost": 1,
+      "sets": [27,28,30]
+    },
+    {
+      "id": 6000038,
+      "name": {
+        "es": "Campemico",
+        "en": "Hooscamp"
+      },
+      "cost": 1,
+      "sets": [4,9]
+    },
+    {
+      "id": 6000214,
+      "name": {
+        "es": "Candente",
+        "en": "Smolder"
+      },
+      "cost": 1,
+      "sets": [33]
+    },
+    {
+      "id": 6000055,
+      "name": {
+        "es": "Casuario Enano",
+        "en": "Dwarf Cassowary"
+      },
+      "cost": 1,
+      "sets": [4,7]
+    },
+    {
+      "id": 6000232,
+      "name": {
+        "es": "Catapum Chispún",
+        "en": "Boomie Zoomie"
+      },
+      "cost": 1,
+      "sets": [39]
+    },
+    {
+      "id": 6000233,
+      "name": {
+        "es": "Catapum Chispún: Fracturado",
+        "en": "Boomie Zoomie: Fractured"
+      },
+      "cost": 1,
+      "sets": [40]
+    },
+    {
+      "id": 390070079,
+      "name": {
+        "es": "Champirosita",
+        "en": "Baby Roseshroom"
+      },
+      "cost": 1,
+      "sets": [4,6]
+    },
+    {
+      "id": 6000047,
+      "name": {
+        "es": "Chirriajín",
+        "en": "Chirpuff"
+      },
+      "cost": 1,
+      "sets": [4,6]
+    },
+    {
+      "id": 6000051,
+      "name": {
+        "es": "Clang Bang",
+        "en": "Clang Bang"
+      },
+      "cost": 1,
+      "sets": [1,5]
+    },
+    {
+      "id": 6000072,
+      "name": {
+        "es": "Cofre Mímico",
+        "en": "Chest Mimic"
+      },
+      "cost": 1,
+      "sets": [10,12,13]
+    },
+    {
+      "id": 390070053,
+      "name": {
+        "es": "Depredador Eléctrico",
+        "en": "Electro Predator"
+      },
+      "cost": 1,
+      "sets": [2,3]
+    },
+    {
+      "id": 390070071,
+      "name": {
+        "es": "Depredador Eólico",
+        "en": "Aero Predator"
+      },
+      "cost": 1,
+      "sets": [3,4]
+    },
+    {
+      "id": 390070070,
+      "name": {
+        "es": "Depredador Gélido",
+        "en": "Glacio Predator"
+      },
+      "cost": 1,
+      "sets": [1,5]
+    },
+    {
+      "id": 6000110,
+      "name": {
+        "es": "Devoto Corrupto",
+        "en": "Devotee's Flesh"
+      },
+      "cost": 1,
+      "sets": [16,17,18]
+    },
+    {
+      "id": 6000109,
+      "name": {
+        "es": "Draco Destrucción",
+        "en": "Havoc Drake"
+      },
+      "cost": 1,
+      "sets": [17,18,23]
+    },
+    {
+      "id": 6000102,
+      "name": {
+        "es": "Draco Eléctrico",
+        "en": "Electro Drake"
+      },
+      "cost": 1,
+      "sets": [12,16,18]
+    },
+    {
+      "id": 6000101,
+      "name": {
+        "es": "Draco Eólico",
+        "en": "Aero Drake"
+      },
+      "cost": 1,
+      "sets": [14,16,18]
+    },
+    {
+      "id": 6000108,
+      "name": {
+        "es": "Draco Espectro",
+        "en": "Spectro Drake"
+      },
+      "cost": 1,
+      "sets": [17,18]
+    },
+    {
+      "id": 6000107,
+      "name": {
+        "es": "Draco Fusión",
+        "en": "Fusion Drake"
+      },
+      "cost": 1,
+      "sets": [17,18]
+    },
+    {
+      "id": 6000103,
+      "name": {
+        "es": "Draco Gélido",
+        "en": "Glacio Drake"
+      },
+      "cost": 1,
+      "sets": [16,17]
+    },
+    {
+      "id": 6000175,
+      "name": {
+        "es": "Dron Floral",
+        "en": "Flora Drone"
+      },
+      "cost": 1,
+      "sets": [24,26,29,31]
+    },
+    {
+      "id": 6000176,
+      "name": {
+        "es": "Dron Minero",
+        "en": "Mining Drone"
+      },
+      "cost": 1,
+      "sets": [25,26,29,31]
+    },
+    {
+      "id": 390070105,
+      "name": {
+        "es": "Escartuga",
+        "en": "Hoartoise"
+      },
+      "cost": 1,
+      "sets": [1,5]
+    },
+    {
+      "id": 6000068,
+      "name": {
+        "es": "Espectro de Nimbo",
+        "en": "Nimbus Wraith"
+      },
+      "cost": 1,
+      "sets": [12,13,22]
+    },
+    {
+      "id": 390070077,
+      "name": {
+        "es": "Excarrata",
+        "en": "Excarat"
+      },
+      "cost": 1,
+      "sets": [1,6]
+    },
+    {
+      "id": 6000226,
+      "name": {
+        "es": "Excavador",
+        "en": "Deep Digger"
+      },
+      "cost": 1,
+      "sets": [40]
+    },
+    {
+      "id": 6000067,
+      "name": {
+        "es": "Fae Ígneo",
+        "en": "Fae Ignis"
+      },
+      "cost": 1,
+      "sets": [11,12,19]
+    },
+    {
+      "id": 6010196,
+      "name": {
+        "es": "Fantasma: Bailarina Geliófila",
+        "en": "Phantom: Iceglint Dancer"
+      },
+      "cost": 1,
+      "sets": [27]
+    },
+    {
+      "id": 391070076,
+      "name": {
+        "es": "Fantasma: Burbujín",
+        "en": "Phantom: Gulpuff"
+      },
+      "cost": 1,
+      "sets": [1,5]
+    },
+    {
+      "id": 6010197,
+      "name": {
+        "es": "Fantasma: Caminante Sombrío",
+        "en": "Phantom: Shadow Stepper"
+      },
+      "cost": 1,
+      "sets": [27,28,30]
+    },
+    {
+      "id": 6010214,
+      "name": {
+        "es": "Fantasma: Candente",
+        "en": "Phantom: Smolder"
+      },
+      "cost": 1,
+      "sets": [33]
+    },
+    {
+      "id": 6010051,
+      "name": {
+        "es": "Fantasma: Clang Bang",
+        "en": "Phantom: Clang Bang"
+      },
+      "cost": 1,
+      "sets": [1,5]
+    },
+    {
+      "id": 6010072,
+      "name": {
+        "es": "Fantasma: Cofre Mímico",
+        "en": "Phantom: Chest Mimic"
+      },
+      "cost": 1,
+      "sets": [10,12,13]
+    },
+    {
+      "id": 391070105,
+      "name": {
+        "es": "Fantasma: Escartuga",
+        "en": "Phantom: Hoartoise"
+      },
+      "cost": 1,
+      "sets": [1,5]
+    },
+    {
+      "id": 6010068,
+      "name": {
+        "es": "Fantasma: Espectro de Nimbo",
+        "en": "Phantom: Nimbus Wraith"
+      },
+      "cost": 1,
+      "sets": [12,13]
+    },
+    {
+      "id": 6010067,
+      "name": {
+        "es": "Fantasma: Fae Ígneo",
+        "en": "Phantom: Fae Ignis"
+      },
+      "cost": 1,
+      "sets": [11,12]
+    },
+    {
+      "id": 6010202,
+      "name": {
+        "es": "Fantasma: Noqueador",
+        "en": "Phantom: Smiter"
+      },
+      "cost": 1,
+      "sets": [33]
+    },
+    {
+      "id": 6010071,
+      "name": {
+        "es": "Fantasma: Pico Pala",
+        "en": "Phantom: Diggy Duggy"
+      },
+      "cost": 1,
+      "sets": [5,8,9]
+    },
+    {
+      "id": 6010178,
+      "name": {
+        "es": "Fantasma: Zip Zap",
+        "en": "Phantom: Zip Zap"
+      },
+      "cost": 1,
+      "sets": [24,26]
+    },
+    {
+      "id": 6000066,
+      "name": {
+        "es": "Flotán: Diestra",
+        "en": "Chop Chop: Rightless"
+      },
+      "cost": 1,
+      "sets": [10,14]
+    },
+    {
+      "id": 6000065,
+      "name": {
+        "es": "Flotán: Siniestra",
+        "en": "Chop Chop: Leftless"
+      },
+      "cost": 1,
+      "sets": [10,14]
+    },
+    {
+      "id": 6000064,
+      "name": {
+        "es": "Flotán: Testa",
+        "en": "Chop Chop: Headless"
+      },
+      "cost": 1,
+      "sets": [11,14]
+    },
+    {
+      "id": 6000041,
+      "name": {
+        "es": "Garra de Diamante",
+        "en": "Diamondclaw"
+      },
+      "cost": 1,
+      "sets": [8,9]
+    },
+    {
+      "id": 6000177,
+      "name": {
+        "es": "Geoaraña S4",
+        "en": "Geospider S4"
+      },
+      "cost": 1,
+      "sets": [24,25,27]
+    },
+    {
+      "id": 6000205,
+      "name": {
+        "es": "Guardián de Bronce",
+        "en": "Aureate Picket"
+      },
+      "cost": 1,
+      "sets": [34,37]
+    },
+    {
+      "id": 6000203,
+      "name": {
+        "es": "Guardián de Porcelana",
+        "en": "Porcelain Picket"
+      },
+      "cost": 1,
+      "sets": [35,37]
+    },
+    {
+      "id": 6000204,
+      "name": {
+        "es": "Guardián Pétreo",
+        "en": "Stone Picket"
+      },
+      "cost": 1,
+      "sets": [35,37]
+    },
+    {
+      "id": 390070065,
+      "name": {
+        "es": "Guerrero de Destrucción",
+        "en": "Havoc Warrior"
+      },
+      "cost": 1,
+      "sets": [5,6]
+    },
+    {
+      "id": 390070064,
+      "name": {
+        "es": "Guerrero de Fusión",
+        "en": "Fusion Warrior"
+      },
+      "cost": 1,
+      "sets": [2,3,4]
+    },
+    {
+      "id": 6000174,
+      "name": {
+        "es": "Guerrero Escalofrío",
+        "en": "Tremor Warrior"
+      },
+      "cost": 1,
+      "sets": [25,28,30]
+    },
+    {
+      "id": 390070075,
+      "name": {
+        "es": "Jabalí Sabyr",
+        "en": "Sabyr Boar"
+      },
+      "cost": 1,
+      "sets": [1,4,8]
+    },
+    {
+      "id": 6000094,
+      "name": {
+        "es": "Junroca Calcificada",
+        "en": "Calcified Junrock"
+      },
+      "cost": 1,
+      "sets": [13,14,20]
+    },
+    {
+      "id": 6000093,
+      "name": {
+        "es": "Junroca Dorada",
+        "en": "Golden Junrock"
+      },
+      "cost": 1,
+      "sets": [10,11,21]
+    },
+    {
+      "id": 390070052,
+      "name": {
+        "es": "Junroca Fisión",
+        "en": "Fission Junrock"
+      },
+      "cost": 1,
+      "sets": [3,7,8]
+    },
+    {
+      "id": 390070051,
+      "name": {
+        "es": "Junroca Vanguardia",
+        "en": "Vanguard Junrock"
+      },
+      "cost": 1,
+      "sets": [3,7,9]
+    },
+    {
+      "id": 6000098,
+      "name": {
+        "es": "La Guardia",
+        "en": "La Guardia"
+      },
+      "cost": 1,
+      "sets": [12,16,18]
+    },
+    {
+      "id": 6000213,
+      "name": {
+        "es": "León Neblinoso: Cabeza",
+        "en": "Fog Lionarch: Head"
+      },
+      "cost": 1,
+      "sets": [33,36]
+    },
+    {
+      "id": 6000212,
+      "name": {
+        "es": "León Neblinoso: Cuerpo",
+        "en": "Fog Lionarch: Body"
+      },
+      "cost": 1,
+      "sets": [33,36]
+    },
+    {
+      "id": 390070100,
+      "name": {
+        "es": "Lobo de Fusión",
+        "en": "Fusion Dreadmane"
+      },
+      "cost": 1,
+      "sets": [2,7]
+    },
+    {
+      "id": 6000061,
+      "name": {
+        "es": "Lobo de Huracán",
+        "en": "Galescourge Stalker"
+      },
+      "cost": 1,
+      "sets": [10,13]
+    },
+    {
+      "id": 6000062,
+      "name": {
+        "es": "Lobo de Trueno",
+        "en": "Voltscourge Stalker"
+      },
+      "cost": 1,
+      "sets": [12,13]
+    },
+    {
+      "id": 6000063,
+      "name": {
+        "es": "Lobo Escarchado",
+        "en": "Frostscourge Stalker"
+      },
+      "cost": 1,
+      "sets": [11,12]
+    },
+    {
+      "id": 6000070,
+      "name": {
+        "es": "Lottie Silente",
+        "en": "Lottie Lost"
+      },
+      "cost": 1,
+      "sets": [10,14]
+    },
+    {
+      "id": 6000228,
+      "name": {
+        "es": "Minero Prospector",
+        "en": "Scavenging Miner"
+      },
+      "cost": 1,
+      "sets": [40]
+    },
+    {
+      "id": 6000229,
+      "name": {
+        "es": "Minero Prospector: Fracturado",
+        "en": "Scavenging Miner: Fractured"
+      },
+      "cost": 1,
+      "sets": [39]
+    },
+    {
+      "id": 6000227,
+      "name": {
+        "es": "Mirabelle MBD-01",
+        "en": "Mirabelle MBD-01"
+      },
+      "cost": 1,
+      "sets": [39]
+    },
+    {
+      "id": 6000246,
+      "name": {
+        "es": "Mirabelle MBD-01: Fracturada",
+        "en": "Mirabelle MBD-01: Fractured"
+      },
+      "cost": 1,
+      "sets": [39]
+    },
+    {
+      "id": 6000202,
+      "name": {
+        "es": "Noqueador",
+        "en": "Smiter"
+      },
+      "cost": 1,
+      "sets": [33]
+    },
+    {
+      "id": 6000165,
+      "name": {
+        "es": "Pesadilla: Burbujín",
+        "en": "Nightmare: Gulpuff"
+      },
+      "cost": 1,
+      "sets": [21]
+    },
+    {
+      "id": 6000172,
+      "name": {
+        "es": "Pesadilla: Casuario Enano",
+        "en": "Nightmare: Dwarf Cassowary"
+      },
+      "cost": 1,
+      "sets": [23]
+    },
+    {
+      "id": 6000170,
+      "name": {
+        "es": "Pesadilla: Champirosita",
+        "en": "Nightmare: Baby Roseshroom"
+      },
+      "cost": 1,
+      "sets": [22]
+    },
+    {
+      "id": 6000166,
+      "name": {
+        "es": "Pesadilla: Chirriajín",
+        "en": "Nightmare: Chirpuff"
+      },
+      "cost": 1,
+      "sets": [21]
+    },
+    {
+      "id": 6000163,
+      "name": {
+        "es": "Pesadilla: Depredador Eléctrico",
+        "en": "Nightmare: Electro Predator"
+      },
+      "cost": 1,
+      "sets": [20]
+    },
+    {
+      "id": 6000164,
+      "name": {
+        "es": "Pesadilla: Depredador Eólico",
+        "en": "Nightmare: Aero Predator"
+      },
+      "cost": 1,
+      "sets": [20]
+    },
+    {
+      "id": 6000118,
+      "name": {
+        "es": "Pesadilla: Depredador Gélido",
+        "en": "Nightmare: Glacio Predator"
+      },
+      "cost": 1,
+      "sets": [19]
+    },
+    {
+      "id": 6000117,
+      "name": {
+        "es": "Pesadilla: Guerrero de Destrucción",
+        "en": "Nightmare: Havoc Warrior"
+      },
+      "cost": 1,
+      "sets": [19]
+    },
+    {
+      "id": 6000169,
+      "name": {
+        "es": "Pesadilla: Saurio Viridblaze Bebé",
+        "en": "Nightmare: Baby Viridblaze Saurian"
+      },
+      "cost": 1,
+      "sets": [22]
+    },
+    {
+      "id": 6000171,
+      "name": {
+        "es": "Pesadilla: Tic Tac",
+        "en": "Nightmare: Tick Tack"
+      },
+      "cost": 1,
+      "sets": [23]
+    },
+    {
+      "id": 6000071,
+      "name": {
+        "es": "Pico Pala",
+        "en": "Diggy Duggy"
+      },
+      "cost": 1,
+      "sets": [11,14]
+    },
+    {
+      "id": 390077017,
+      "name": {
+        "es": "Prisma de Destrucción",
+        "en": "Havoc Prism"
+      },
+      "cost": 1,
+      "sets": [3,5,6]
+    },
+    {
+      "id": 390077016,
+      "name": {
+        "es": "Prisma de Espectro",
+        "en": "Spectro Prism"
+      },
+      "cost": 1,
+      "sets": [2,3,5]
+    },
+    {
+      "id": 390077012,
+      "name": {
+        "es": "Prisma de Fusión",
+        "en": "Fusion Prism"
+      },
+      "cost": 1,
+      "sets": [1,2,9]
+    },
+    {
+      "id": 6000095,
+      "name": {
+        "es": "Prisma Eólico",
+        "en": "Aero Prism"
+      },
+      "cost": 1,
+      "sets": [11,14]
+    },
+    {
+      "id": 390077013,
+      "name": {
+        "es": "Prisma Gélido",
+        "en": "Glacio Prism"
+      },
+      "cost": 1,
+      "sets": [1,6,8]
+    },
+    {
+      "id": 6000230,
+      "name": {
+        "es": "R8-DIO LDR600",
+        "en": "R8-DIO LDR600"
+      },
+      "cost": 1,
+      "sets": [40]
+    },
+    {
+      "id": 6000231,
+      "name": {
+        "es": "R8-DIO LDR600: Fracturado",
+        "en": "R8-DIO LDR600: Fractured"
+      },
+      "cost": 1,
+      "sets": [39]
+    },
+    {
+      "id": 6000100,
+      "name": {
+        "es": "Sacerdos",
+        "en": "Sacerdos"
+      },
+      "cost": 1,
+      "sets": [16,17]
+    },
+    {
+      "id": 6000099,
+      "name": {
+        "es": "Sagittario",
+        "en": "Sagittario"
+      },
+      "cost": 1,
+      "sets": [11,16,18]
+    },
+    {
+      "id": 390070078,
+      "name": {
+        "es": "Saurio Viridblaze Bebé",
+        "en": "Baby Viridblaze Saurian"
+      },
+      "cost": 1,
+      "sets": [2,3,9]
+    },
+    {
+      "id": 6000050,
+      "name": {
+        "es": "Semaforoide",
+        "en": "Traffic Illuminator"
+      },
+      "cost": 1,
+      "sets": [2,3,4]
+    },
+    {
+      "id": 6000219,
+      "name": {
+        "es": "Serpiente de Jade",
+        "en": "Jade Nether Serpent"
+      },
+      "cost": 1,
+      "sets": [36]
+    },
+    {
+      "id": 390070066,
+      "name": {
+        "es": "Snip Snap",
+        "en": "Snip Snap"
+      },
+      "cost": 1,
+      "sets": [2,7,9]
+    },
+    {
+      "id": 390070069,
+      "name": {
+        "es": "Tic Tac",
+        "en": "Tick Tack"
+      },
+      "cost": 1,
+      "sets": [1,5,6,7,9]
+    },
+    {
+      "id": 6000208,
+      "name": {
+        "es": "Títere Anímico: Desasosiego",
+        "en": "Kernel Puppet: Worry"
+      },
+      "cost": 1,
+      "sets": [34,37]
+    },
+    {
+      "id": 6000206,
+      "name": {
+        "es": "Títere Anímico: Felicidad",
+        "en": "Kernel Puppet: Joy"
+      },
+      "cost": 1,
+      "sets": [33,36]
+    },
+    {
+      "id": 6000207,
+      "name": {
+        "es": "Títere Anímico: Ira",
+        "en": "Kernel Puppet: Anger"
+      },
+      "cost": 1,
+      "sets": [34,38]
+    },
+    {
+      "id": 6000209,
+      "name": {
+        "es": "Títere Anímico: Reflexión",
+        "en": "Kernel Puppet: Reflection"
+      },
+      "cost": 1,
+      "sets": [34,38]
+    },
+    {
+      "id": 6000211,
+      "name": {
+        "es": "Títere Anímico: Terror",
+        "en": "Kernel Puppet: Fright"
+      },
+      "cost": 1,
+      "sets": [35,38]
+    },
+    {
+      "id": 6000210,
+      "name": {
+        "es": "Títere Anímico: Tristeza",
+        "en": "Kernel Puppet: Grief"
+      },
+      "cost": 1,
+      "sets": [35,38]
+    },
+    {
+      "id": 6000222,
+      "name": {
+        "es": "Títere floral",
+        "en": "Bloomburst Puppet"
+      },
+      "cost": 1,
+      "sets": [36]
+    },
+    {
+      "id": 390070068,
+      "name": {
+        "es": "Whiff Whaff",
+        "en": "Whiff Whaff"
+      },
+      "cost": 1,
+      "sets": [4,7,8]
+    },
+    {
+      "id": 390070067,
+      "name": {
+        "es": "Zig Zag",
+        "en": "Zig Zag"
+      },
+      "cost": 1,
+      "sets": [5,8,9]
+    },
+    {
+      "id": 6000178,
+      "name": {
+        "es": "Zip Zap",
+        "en": "Zip Zap"
+      },
+      "cost": 1,
+      "sets": [24,26,28,29]
+    }
+  ]
+}
