@@ -146,11 +146,28 @@ export function splitLevelAndSet(img: RgbaImage): { level: RgbaImage | null; ico
     if (!first) first = r;
     if (r.icon) return { level: first.level ?? r.level, icon: r.icon };
   }
+  // Los anillos rojos casi no tienen luminancia: si no ha aparecido, se busca por el canal más alto.
+  const bright = maxChannel(region);
+  for (const minLum of [110, 85]) {
+    const r = splitAt(region, minLum, bright);
+    if (r.icon) return { level: first?.level ?? r.level, icon: r.icon };
+  }
   return first ?? { level: null, icon: null };
 }
 
-function splitAt(region: RgbaImage, minLum: number): { level: RgbaImage | null; icon: RgbaImage | null } {
-  const groups = columnBands(region, { minLum, minCount: 2, maxGap: 5, minWidth: 3 });
+/** Copia en gris donde cada píxel vale su canal más alto. */
+function maxChannel(img: RgbaImage): RgbaImage {
+  const data = new Uint8Array(img.data.length);
+  for (let i = 0; i < data.length; i += 4) {
+    data.fill(Math.max(img.data[i], img.data[i + 1], img.data[i + 2]), i, i + 3);
+    data[i + 3] = 255;
+  }
+  return { width: img.width, height: img.height, data };
+}
+
+/** Los recortes salen de `region`; `mask` es la imagen en la que se buscan los bloques. */
+function splitAt(region: RgbaImage, minLum: number, mask: RgbaImage = region): { level: RgbaImage | null; icon: RgbaImage | null } {
+  const groups = columnBands(mask, { minLum, minCount: 2, maxGap: 5, minWidth: 3 });
   if (!groups.length) return { level: null, icon: null };
   // El icono es el último bloque, aproximadamente cuadrado.
   const last = groups[groups.length - 1];
@@ -165,7 +182,7 @@ function splitAt(region: RgbaImage, minLum: number): { level: RgbaImage | null; 
   });
   let icon: RgbaImage | null = null;
   if (hasIcon) {
-    const strip = crop(region, { x: last.start, y: 0, w: iconW, h: region.height });
+    const strip = crop(mask, { x: last.start, y: 0, w: iconW, h: region.height });
     const rows = rowBands(strip, { minLum, minCount: 1, maxGap: 4, minHeight: 4 });
     const y0 = rows.length ? rows[0].start : 0;
     const y1 = rows.length ? rows[rows.length - 1].end : region.height;
@@ -203,11 +220,11 @@ export function pairStatRows(valueRows: Band[], labelRows: Band[], continuationM
 }
 
 export async function readEchoPanel(img: RgbaImage, engine: TextEngine, lang: GameLang = "es"): Promise<RawEchoReading> {
-  const name = await engine.readLine(cropRel(img, DETAIL.name), "gold");
-
+  // Todas las líneas se piden a la vez: el motor las reparte entre sus workers.
+  const nameRead = engine.readLine(cropRel(img, DETAIL.name), "gold");
   const { level: levelImg, icon } = splitLevelAndSet(img);
-  const rawLevel = levelImg ? await engine.readLine(levelImg, "short") : "";
-  const rawCost = await engine.readLine(cropRel(img, DETAIL.cost), "short");
+  const levelRead = levelImg ? engine.readLine(levelImg, "short") : Promise.resolve("");
+  const costRead = engine.readLine(cropRel(img, DETAIL.cost), "short");
 
   const labelsImg = cropRel(img, DETAIL.statLabels);
   const valuesImg = cropRel(img, DETAIL.statValues);
@@ -215,11 +232,18 @@ export async function readEchoPanel(img: RgbaImage, engine: TextEngine, lang: Ga
   const rowOpts = { minLum: 170, minCount: 2, maxGap: Math.round(4 * scale), minHeight: Math.round(12 * scale) };
   const pairs = pairStatRows(rowBands(valuesImg, rowOpts), rowBands(labelsImg, rowOpts), Math.round(20 * scale));
 
+  const statReads = Promise.all(
+    pairs.map((p) =>
+      Promise.all([
+        engine.readLine(sub(valuesImg, p.value, "y"), "number"),
+        Promise.all(p.labels.map((lb) => engine.readLine(sub(labelsImg, lb, "y"), "text"))),
+      ]),
+    ),
+  );
+  const [name, rawLevel, rawCost, stats] = await Promise.all([nameRead, levelRead, costRead, statReads]);
+
   const lines: StatLine[] = [];
-  for (const p of pairs) {
-    const rawValue = await engine.readLine(sub(valuesImg, p.value, "y"), "number");
-    const parts: string[] = [];
-    for (const lb of p.labels) parts.push(await engine.readLine(sub(labelsImg, lb, "y"), "text"));
+  for (const [rawValue, parts] of stats) {
     const rawLabel = parts.join(" ");
     // El título "Habilidad de Eco" a veces cae dentro de la zona (su línea decorativa
     // llega a la columna de valores): ahí se acaban las estadísticas.
