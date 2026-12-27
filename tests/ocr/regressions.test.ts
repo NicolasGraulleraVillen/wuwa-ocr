@@ -113,6 +113,6 @@ describe("O4: tolerancia de lectura (los 11 dudosos de la importación real)", (
     const e = await recognizeEcho(img, engine, { setMatcher: loadSetIconMatcher(), knownEchoNames: known.echoes });
     expect(e.set).toBeNull();
     expect(e.doubtful).toBe(true);
-    expect(e.issues.join(" ")).toMatch(/icono del set/);
+    expect(e.issues.join(" ")).toMatch(/[Ss]et icon/);
   }, 30_000);
 });

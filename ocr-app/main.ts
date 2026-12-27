@@ -1,5 +1,5 @@
 // Programa de consola «WuWa OCR»: lee los echoes del juego y guarda un .json para la web.
-// Uso: WuWa-OCR.exe [--todos] [--salida carpeta] [--ayuda]
+// Uso: WuWa-OCR.exe [--all] [--out carpeta] [--help]. Todo lo que ve el usuario va en inglés.
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
@@ -11,34 +11,37 @@ import { loadSetIconMatcher } from "../src/ocr/assets.ts";
 import { loadNames, type GameLang } from "../src/ocr/language.ts";
 import { importEchoesFromGame } from "../src/ocr/importer.ts";
 import { createTesseractEngine } from "../src/ocr/engine.ts";
+import { englishEcho, englishSet } from "../src/ocr/english.ts";
 import { buildExport, exportFileName } from "./export.ts";
 
 const VERSION = process.env.WUWA_OCR_VERSION ?? "dev";
 const DIR = process.env.WUWA_OCR_DIR; // carpeta donde el cargador dejó los recursos (solo en el .exe)
 
 const HELP = `WuWa OCR ${VERSION}
-Lee tus echoes del juego y guarda un fichero .json que se importa en la web.
+Reads your echoes from the game and saves a .json file that you import on the website.
 
-  WuWa-OCR.exe             recorre los echoes y se para en el primero que no está a +25
-  --todos                  importa también los echoes que no están a +25
-  --idioma <es|en>         idioma del juego (si no se indica, se pregunta; por defecto, es)
-  --salida <carpeta>       dónde guardar el .json (por defecto, junto al programa)
-  --probar <captura.png>   lee un echo de una captura y lo muestra (para comprobar que funciona)
-  --ayuda                  muestra esta ayuda`;
+  WuWa-OCR.exe                 reads your echoes and stops at the first one that is not +25
+  --all                        also import echoes that are not +25
+  --game-lang <en|es>          language of the game (asked if not given; default: en)
+  --out <folder>               where to save the .json (default: next to the program)
+  --test <screenshot.png>      read one echo from a screenshot and print it (to check it works)
+  --help                       show this help`;
 
-const args = process.argv.slice(2);
-if (args.includes("--ayuda") || args.includes("-h")) {
+// Las opciones antiguas en español siguen funcionando.
+const ALIASES: Record<string, string> = { "--todos": "--all", "--idioma": "--game-lang", "--salida": "--out", "--probar": "--test", "--ayuda": "--help", "-h": "--help", "--sin-pausa": "--no-pause" };
+const args = process.argv.slice(2).map((a) => ALIASES[a] ?? a);
+if (args.includes("--help")) {
   console.log(HELP);
   process.exit(0);
 }
-const includeLowLevel = args.includes("--todos");
-const outIdx = args.indexOf("--salida");
+const includeLowLevel = args.includes("--all");
+const outIdx = args.indexOf("--out");
 const outDir = resolve(outIdx >= 0 && args[outIdx + 1] ? args[outIdx + 1] : process.env.WUWA_OCR_DIR ? dirname(process.execPath) : process.cwd());
 
-const langIdx = args.indexOf("--idioma");
+const langIdx = args.indexOf("--game-lang");
 const langArg = langIdx >= 0 ? args[langIdx + 1]?.toLowerCase() : undefined;
 if (langIdx >= 0 && langArg !== "es" && langArg !== "en") {
-  console.log("--idioma admite «es» o «en».");
+  console.log("--game-lang accepts \"en\" or \"es\".");
   process.exit(1);
 }
 
@@ -58,7 +61,7 @@ function ask(q: string): Promise<string> {
 }
 
 async function finish(code: number): Promise<never> {
-  if (isTTY && !args.includes("--sin-pausa")) await ask(dim("\nPulsa Intro para cerrar. "));
+  if (isTTY && !args.includes("--no-pause")) await ask(dim("\nPress Enter to close. "));
   process.exit(code);
 }
 
@@ -72,33 +75,33 @@ function relaunchAsAdmin(): void {
 
 async function main(): Promise<void> {
 if (process.platform === "win32") spawnSync("chcp.com", ["65001"], { stdio: "ignore" });
-const probeIdx = args.indexOf("--probar");
+const probeIdx = args.indexOf("--test");
   if (probeIdx >= 0) {
-    const lang: GameLang = langArg === "en" ? "en" : "es";
+    const lang: GameLang = langArg === "es" ? "es" : "en";
     const engine = await engineFor(lang);
     const names = loadNames(lang);
     const r = await recognizeEcho(decodePng(readFileSync(args[probeIdx + 1])), engine, { setMatcher: loadSetIconMatcher(), lang, translate: names, knownEchoNames: names.knownEchoNames, knownCharacters: names.knownCharacters, echoCatalog: names.echoCatalog });
     await engine.close();
-    console.log(JSON.stringify({ ...r, raw: undefined }, null, 2));
+    console.log(JSON.stringify({ ...r, name: englishEcho(r.name), set: r.set && englishSet(r.set), raw: undefined }, null, 2));
     return;
   }
-console.log(`${c(1, `WuWa OCR ${VERSION}`)}  ·  importa tus echoes de Wuthering Waves\n`);
-console.log("Antes de empezar:");
-console.log("  1. Abre el juego (1920x1080 o cualquier 16:9) en la pantalla de Echoes.");
-console.log("  2. Ordena los echoes por Nivel, de mayor a menor, y deja seleccionado el primero.");
-console.log(`  3. Vuelve aquí y pulsa Intro. Para cancelar: ${c(1, "Esc")} o ${c(1, "F8")} (o mueve el ratón).\n`);
-if (isTTY) await ask("Pulsa Intro para empezar. ");
+console.log(`${c(1, `WuWa OCR ${VERSION}`)}  ·  import your Wuthering Waves echoes\n`);
+console.log("Before you start:");
+console.log("  1. Open the game (1920x1080 or any 16:9) on the Echoes screen.");
+console.log("  2. Sort your echoes by Level, highest first, and leave the first one selected.");
+console.log(`  3. Come back here and press Enter. To cancel: ${c(1, "Esc")} or ${c(1, "F8")}.\n`);
+if (isTTY) await ask("Press Enter to start. ");
 
 const ctrl = new AbortController();
 process.on("SIGINT", () => ctrl.abort());
 
-const lang: GameLang = (langArg as GameLang | undefined) ?? (isTTY && /^(2|en)/i.test(await ask("Idioma del juego: [1] Español  [2] English (Intro = 1) ")) ? "en" : "es");
+const lang: GameLang = (langArg as GameLang | undefined) ?? (isTTY && /^(2|es|sp)/i.test(await ask("Game language: [1] English  [2] Spanish (Enter = 1) ")) ? "es" : "en");
 
 let engine: Awaited<ReturnType<typeof createTesseractEngine>>;
 try {
   engine = await engineFor(lang);
 } catch (e) {
-  console.log(red(`No se pudo iniciar el reconocimiento de texto: ${(e as Error).message}`));
+  console.log(red(`Could not start text recognition: ${(e as Error).message}`));
   return finish(1);
 }
 
@@ -117,7 +120,7 @@ const result = await importEchoesFromGame({
     lastAt = Date.now();
     firstAt ||= lastAt;
     if (e.doubtful) doubtful++;
-    const line = `${String(n).padStart(4)}. ${e.name} +${e.level}`;
+    const line = `${String(n).padStart(4)}. ${englishEcho(e.name)} +${e.level}`;
     console.log(e.doubtful ? yellow(`${line}  ⚠ ${e.issues.join(" ")}`) : line);
   },
 });
@@ -125,33 +128,33 @@ await engine.close();
 
 console.log("");
 if (result.stopReason === "error") {
-  console.log(red(result.message ?? "Error desconocido."));
+  console.log(red(result.message ?? "Unknown error."));
   if (result.needsAdmin && isTTY) {
-    const a = await ask("¿Reiniciar como administrador? (s/n) ");
-    if (/^s/i.test(a)) {
+    const a = await ask("Restart as administrator? (y/n) ");
+    if (/^y/i.test(a)) {
       relaunchAsAdmin();
       process.exit(0);
     }
   }
 } else {
-  console.log(green(result.message ?? "Terminado."));
-  if (result.stopEcho) console.log(dim(`Se paró en: ${result.stopEcho.name} +${result.stopEcho.level} (no se importa).`));
+  console.log(green(result.message ?? "Done."));
+  if (result.stopEcho) console.log(dim(`Stopped at: ${englishEcho(result.stopEcho.name)} +${result.stopEcho.level} (not imported).`));
 }
 
-if (n > 1) console.log(dim(`Velocidad: ${((lastAt - firstAt) / 1000 / (n - 1)).toFixed(2)} s por echo.`));
+if (n > 1) console.log(dim(`Speed: ${((lastAt - firstAt) / 1000 / (n - 1)).toFixed(2)} s per echo.`));
 
 if (result.imported.length) {
   mkdirSync(outDir, { recursive: true });
   const file = join(outDir, exportFileName());
   writeFileSync(file, JSON.stringify(buildExport(result.imported), null, 2));
-  console.log(`\n${green(`${result.imported.length} echoes guardados`)} en:\n  ${file}`);
-  if (doubtful) console.log(yellow(`${doubtful} con lecturas dudosas: revísalos en la web (filtro «dudosos»).`));
-  console.log("\nSiguiente paso: en la web, pestaña Echoes → «Importar fichero» y elige ese .json.");
+  console.log(`\n${green(`${result.imported.length} echoes saved`)} to:\n  ${file}`);
+  if (doubtful) console.log(yellow(`${doubtful} with uncertain readings: review them on the website.`));
+  console.log("\nNext step: on the website, open the Echoes tab → \"Import file\" and pick that .json.");
 }
 await finish(result.imported.length ? 0 : 1);
 }
 
 main().catch(async (e) => {
-  console.log(red(`Error inesperado: ${(e as Error).stack ?? e}`));
+  console.log(red(`Unexpected error: ${(e as Error).stack ?? e}`));
   await finish(1);
 });

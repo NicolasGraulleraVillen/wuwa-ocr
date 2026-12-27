@@ -153,7 +153,7 @@ describe("clics que no llegan al juego", () => {
     });
     const r = await scanEchoes(driver, { recognize: async (img) => game.recognizeSelected(img) });
     expect(r.stopReason).toBe("error");
-    expect(r.message).toMatch(/clics no llegan/);
+    expect(r.message).toMatch(/Clicks are not reaching/);
     expect(r.echoes).toHaveLength(1);
     expect(game.clicks.length).toBeLessThanOrEqual(3);
   });

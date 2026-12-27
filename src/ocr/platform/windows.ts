@@ -42,7 +42,7 @@ export async function createWindowsDriver(helperPath?: string): Promise<WindowsD
   proc.stderr.on("data", (d) => (stderr += d));
   const ready = new Promise<void>((resolve, reject) => {
     queue.push((l) => (l === "ready" ? resolve() : reject(new Error(l))));
-    proc.on("exit", (code) => reject(new Error(`El ayudante de Windows terminó (${code}): ${stderr.trim()}`)));
+    proc.on("exit", (code) => reject(new Error(`The Windows helper exited (${code}): ${stderr.trim()}`)));
   });
   lines.on("line", (l) => queue.shift()?.(l.trim()));
   await ready;
