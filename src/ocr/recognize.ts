@@ -1,4 +1,5 @@
 // Lectura completa de un echo: texto + set por icono + validación.
+import { englishEcho, englishSet } from "./english.ts";
 import type { StatRoll } from "../domain/models/stat.ts";
 import type { TextEngine } from "./engine.ts";
 import type { RgbaImage } from "./image.ts";
@@ -105,22 +106,22 @@ export async function recognizeEcho(img: RgbaImage, engine: TextEngine, opts: Re
 
   const [mainLine, secLine, ...subLines] = raw.lines;
   for (const l of raw.lines) {
-    if (l.labelScore < LIMITS.minLabelScore) issues.push(`Etiqueta poco clara: "${l.rawLabel}".`);
-    if (l.value === null) issues.push(`Valor ilegible: "${l.rawValue}" (${l.rawLabel}).`);
+    if (l.labelScore < LIMITS.minLabelScore) issues.push(`Unclear label: "${l.rawLabel}".`);
+    if (l.value === null) issues.push(`Unreadable value: "${l.rawValue}" (${l.rawLabel}).`);
   }
 
   let set: string | null = null;
   let ranked: Array<{ name: string; distance: number }> = [];
   if (opts.setMatcher) {
     if (!raw.setIcon) {
-      issues.push("No se encontró el icono del set.");
+      issues.push("Set icon not found.");
     } else {
       ranked = opts.setMatcher.rank(raw.setIcon);
       const m = opts.setMatcher.match(raw.setIcon);
       if (m) {
         set = m.name;
         if (m.distance > LIMITS.maxSetDistance || m.margin < LIMITS.minSetMargin) {
-          issues.push(`Set dudoso: parece «${m.name}». Compruébalo.`);
+          issues.push(`Uncertain set: looks like "${englishSet(m.name)}". Please check it.`);
         }
       }
     }
@@ -130,18 +131,18 @@ export async function recognizeEcho(img: RgbaImage, engine: TextEngine, opts: Re
   if (opts.knownEchoNames?.length) {
     const snapped = pickEchoName(raw.name, raw.cost, opts, set);
     if (snapped) name = snapped;
-    else issues.push(`Nombre "${raw.name}" no coincide con ningún echo conocido.`);
+    else issues.push(`Name "${raw.name}" does not match any known echo.`);
   }
   if (name && opts.echoCatalog) {
     const entry = opts.echoCatalog.find((e) => e.name === name);
-    if (entry && raw.cost && entry.cost !== raw.cost) issues.push(`${name} es de coste ${entry.cost}, pero se ha leído coste ${raw.cost}.`);
+    if (entry && raw.cost && entry.cost !== raw.cost) issues.push(`${englishEcho(name)} is a cost ${entry.cost} echo, but cost ${raw.cost} was read.`);
     // Nombre y set tienen que encajar según el catálogo (O1: nombre; O2: set).
     const fixed = reconcileNameAndSet({ name, cost: raw.cost, set, ranked, catalog: opts.echoCatalog });
     name = fixed.name;
     set = fixed.set;
     issues.push(...fixed.issues);
   }
-  if (!name) issues.push("No se pudo leer el nombre.");
+  if (!name) issues.push("Could not read the name.");
   // El Errante puede llevar el apodo del jugador: si no coincide, se deja lo leído.
   const equippedBy = raw.equippedBy ? (snapName(raw.equippedBy, opts.knownCharacters) ?? raw.equippedBy) : null;
 

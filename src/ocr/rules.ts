@@ -48,21 +48,21 @@ export interface EchoToValidate {
 /** Devuelve la lista de problemas (vacía si todo cuadra). */
 export function validateEcho(e: EchoToValidate): string[] {
   const issues: string[] = [];
-  if (e.level === null) issues.push("No se pudo leer el nivel.");
-  if (e.cost === null) issues.push("No se pudo leer el coste.");
-  if (!e.main) issues.push("No se pudo leer la estadística principal.");
-  if (!e.secondary) issues.push("No se pudo leer la estadística secundaria fija.");
+  if (e.level === null) issues.push("Could not read the level.");
+  if (e.cost === null) issues.push("Could not read the cost.");
+  if (!e.main) issues.push("Could not read the main stat.");
+  if (!e.secondary) issues.push("Could not read the fixed secondary stat.");
   if (e.level === null || e.cost === null) return issues;
 
   if (e.main) {
     const byLevel = primaryByLevel(e.cost, e.main.stat);
     if (!byLevel) {
-      issues.push(`${e.main.stat} no puede ser estadística principal en coste ${e.cost}.`);
+      issues.push(`${e.main.stat} cannot be a main stat at cost ${e.cost}.`);
     } else {
       const expected = byLevel[e.level];
       if (!close(e.main.value, expected, true)) {
         issues.push(
-          `Principal ${e.main.stat} = ${e.main.value}, esperado ${expected.toFixed(4)} a +${e.level}.`,
+          `Main stat ${e.main.stat} = ${e.main.value}, expected ${expected.toFixed(4)} at +${e.level}.`,
         );
       }
     }
@@ -70,34 +70,34 @@ export function validateEcho(e: EchoToValidate): string[] {
   if (e.secondary) {
     const sec = secondaryDef(e.cost);
     if (e.secondary.stat !== sec.stat) {
-      issues.push(`La secundaria de coste ${e.cost} debe ser ${sec.stat}, no ${e.secondary.stat}.`);
+      issues.push(`The secondary stat at cost ${e.cost} must be ${sec.stat}, not ${e.secondary.stat}.`);
     } else {
       const expected = sec.byLevel[e.level];
       if (!close(e.secondary.value, expected, false)) {
-        issues.push(`Secundaria ${sec.stat} = ${e.secondary.value}, esperado ~${Math.round(expected)} a +${e.level}.`);
+        issues.push(`Secondary ${sec.stat} = ${e.secondary.value}, expected ~${Math.round(expected)} at +${e.level}.`);
       }
     }
   }
 
   const expectedSubs = subCountForLevel(e.level);
   if (e.subs.length !== expectedSubs) {
-    issues.push(`Hay ${e.subs.length} subestadísticas y a +${e.level} deberían ser ${expectedSubs}.`);
+    issues.push(`Found ${e.subs.length} substats, but at +${e.level} there should be ${expectedSubs}.`);
   }
   const seen = new Set<string>();
   e.subs.forEach((s, i) => {
     if (!s) {
-      issues.push(`Subestadística ${i + 1} ilegible.`);
+      issues.push(`Substat ${i + 1} is unreadable.`);
       return;
     }
     const allowed = SUB_VALUES[s.stat];
     if (!allowed) {
-      issues.push(`${s.stat} no puede ser subestadística.`);
+      issues.push(`${s.stat} cannot be a substat.`);
       return;
     }
     if (!allowed.some((v) => close(s.value, v, isPercentStat(s.stat)))) {
-      issues.push(`Subestadística ${s.stat} = ${s.value} no es un valor posible.`);
+      issues.push(`Substat ${s.stat} = ${s.value} is not a possible value.`);
     }
-    if (seen.has(s.stat)) issues.push(`Subestadística ${s.stat} repetida.`);
+    if (seen.has(s.stat)) issues.push(`Substat ${s.stat} is repeated.`);
     seen.add(s.stat);
   });
   return issues;

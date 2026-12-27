@@ -1,27 +1,73 @@
 # WuWa OCR
 
-Programa de Windows que lee tus echoes de Wuthering Waves de la pantalla del juego y los guarda en un fichero `.json`, para importarlos en WuWa Optimizer (**Echoes → Importar fichero**).
+A small Windows console program that reads your Wuthering Waves echoes from the game screen and saves them to a `.json` file, which you then import into the AmyLab optimizer (**Echoes → Import file**).
 
-## Usarlo
+## What you need
 
-1. Descarga `WuWa-OCR.zip` de [Releases](https://github.com/NicolasGraulleraVillen/wuwa-ocr/releases/latest) y descomprímelo. No se instala.
-2. Abre el juego en español o inglés, en 16:9 (p. ej. 1920x1080), en la pantalla de **Echoes**, ordenada por **Nivel** de mayor a menor y con el primero seleccionado.
-3. Ejecuta `WuWa-OCR.exe`, elige el idioma del juego (Intro = español) y pulsa Intro. Recorre los echoes solo y se para en el primero que no está a +25 (con `--todos` los lee todos).
-4. Se guarda un `echoes-AAAA-MM-DD_HHMM.json` junto al programa.
+- **Windows 10 or 11** (64-bit).
+- **Wuthering Waves** on PC, with the game text in **English or Spanish**.
+- The game in a **16:9** resolution (1920x1080 is what has been tested), fullscreen or borderless.
+- Nothing else to install: no Node, Python or OCR software. PowerShell, which the program uses to control the mouse, already comes with Windows.
+- Administrator rights **only if your game runs as administrator** (many launchers open it that way).
 
-**Esc** o **F8** cancelan en cualquier momento (o mover el ratón). Si el juego se abrió como administrador, el programa lo detecta y ofrece reiniciarse como administrador. Opciones: `--idioma es|en`, `--todos`, `--salida <carpeta>`, `--probar <captura.png>` y `--ayuda`.
+## Download
 
-El programa solo lee la pantalla y simula clics. No toca la memoria ni los ficheros del juego.
+Get `WuWa-OCR.zip` from the [latest release](https://github.com/NicolasGraulleraVillen/wuwa-ocr/releases/latest) and unzip it into any folder. There is no installer: the program is `WuWa-OCR.exe`.
 
-El inglés se ha probado con una sola captura real. Si algo se lee mal, los echoes salen marcados como dudosos.
+The `.exe` is not code-signed, so Windows SmartScreen may warn you the first time. Choose **More info → Run anyway** if you trust this repository.
 
-## Desarrollo
+## How to use it
 
-Necesitas Node.js 24.
+1. Open the game and go to the **Echoes** screen.
+2. Sort the echoes by **Level**, highest first, and leave the first one selected.
+3. Run `WuWa-OCR.exe` and press Enter.
+4. Choose your game language (Enter = English, 2 = Spanish).
+5. Don't touch the mouse or keyboard while it works. It clicks through your echoes one by one and stops at the first one that is not +25 (that one is not imported).
+6. When it finishes, an `echoes-YYYY-MM-DD_HHMM.json` file is saved next to the program.
+7. In AmyLab, open the **Echoes** tab, click **Import file** and pick that `.json`.
+
+Press **Esc** or **F8** at any time to cancel. The echoes already read are still saved.
+
+If the game runs as administrator and the program doesn't, it tells you and offers to restart itself as administrator (answer `y`). You can also right-click `WuWa-OCR.exe` → **Run as administrator**.
+
+Echoes shown in yellow with ⚠ have a reading that doesn't match the game's data. Check them on the website after importing.
+
+## Options
+
+Run these from a terminal, in the program's folder:
+
+| Option | What it does |
+| --- | --- |
+| `--all` | Also imports echoes that are not +25 (reads the whole list) |
+| `--game-lang en` / `--game-lang es` | Sets the game language without asking |
+| `--out <folder>` | Saves the `.json` somewhere else |
+| `--test <screenshot.png>` | Reads one echo from a screenshot and prints it, to check it works |
+| `--help` | Shows the help |
+
+## Troubleshooting
+
+| Message or problem | What to do |
+| --- | --- |
+| *Wuthering Waves window not found* | Open the game before pressing Enter. |
+| *The game is at …; the OCR needs a 16:9 resolution* | Change the game's resolution to 16:9. |
+| *The Echoes screen is not visible* | Open Echoes with one echo selected, fullscreen or borderless. |
+| *Clicks are not reaching the game* | Run the program as administrator. |
+| *The game did not come to the foreground* | Click on the game window when asked. |
+| Many echoes marked ⚠ | Check the game language you chose. English has been tested with fewer screenshots than Spanish. |
+
+## Privacy and safety
+
+The program only captures the game window and simulates mouse clicks and scrolling. It does not read or change the game's memory or files, and it does not send anything over the internet.
+
+This is a fan project, not affiliated with or endorsed by Kuro Games. Automating input may be restricted by the game's terms of use; use it at your own risk.
+
+## Development
+
+You need Node.js 24.
 
 ```bash
 npm install
-npm test          # tests con capturas de ejemplo (precisión en docs/ocr/ACCURACY.md)
+npm test          # tests with sample screenshots (accuracy in docs/ocr/ACCURACY.md)
 npm run typecheck
-npm run build     # genera dist-ocr/WuWa-OCR.zip
+npm run build     # on Windows, creates dist-ocr/WuWa-OCR.zip
 ```

@@ -35,7 +35,7 @@ export interface GameDriver extends ScanDriver {
 }
 
 const ADMIN_MESSAGE =
-  "El juego se está ejecutando con permisos de administrador (normalmente porque lo abre así el launcher) y Windows no deja que otro programa le haga clic si no tiene los mismos permisos. Abre este programa como administrador (clic derecho → Ejecutar como administrador) y vuelve a intentarlo.";
+  "The game is running as administrator (usually because the launcher opens it that way) and Windows does not let another program click on it without the same permissions. Run this program as administrator (right click → Run as administrator) and try again.";
 
 export interface ImportOptions {
   /** Idioma del juego (por defecto, español) */
@@ -65,7 +65,7 @@ const setIdByName = new Map(
 function toImported(e: OcrEcho, index: number): ImportedEcho {
   const issues = [...e.issues];
   const setId = e.set ? setIdByName.get(e.set) : undefined;
-  if (!setId) issues.push("Set desconocido.");
+  if (!setId) issues.push("Unknown set.");
   return {
     instanceId: `ocr-${Date.now().toString(36)}-${index}`,
     setId: setId ?? "",
@@ -89,13 +89,13 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
     log(t);
     opts.onStatus?.(t);
   };
-  say("Preparando el OCR…");
+  say("Starting the OCR…");
   let driver: GameDriver;
   try {
     driver = opts.driver ?? (await (await import("./platform/windows.ts")).createWindowsDriver());
   } catch (e) {
     log(`Error al lanzar el ayudante de Windows: ${(e as Error).stack ?? e}`);
-    return fail(`No se pudo iniciar el control de pantalla y ratón (PowerShell): ${(e as Error).message}`);
+    return fail(`Could not start screen and mouse control (PowerShell): ${(e as Error).message}`);
   }
   let engine: TextEngine | null = null;
   try {
@@ -107,9 +107,9 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
 
     const game = await driver.findGame();
     log(`Ventana del juego: ${game ? `${game.width}x${game.height}` : "no encontrada"}`);
-    if (!game) return fail("No se encuentra la ventana de Wuthering Waves. Ábrelo en la pantalla de Echoes y vuelve a intentarlo.");
+    if (!game) return fail("Wuthering Waves window not found. Open the game on the Echoes screen and try again.");
     if (Math.abs(game.width / game.height - 16 / 9) > 0.02) {
-      return fail(`El juego está a ${game.width}x${game.height}; el OCR necesita una resolución 16:9 (p. ej. 1920x1080).`);
+      return fail(`The game is at ${game.width}x${game.height}; the OCR needs a 16:9 resolution (e.g. 1920x1080).`);
     }
 
     // Si el juego tiene permisos de administrador y nosotros no, Windows descarta
@@ -121,17 +121,17 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
     }
 
     // Traer el juego al frente y esperar a que lo esté: nunca se hace clic en otra ventana.
-    say("Pasando al juego…");
+    say("Switching to the game…");
     await driver.focusGame();
     if (driver.gameInForeground) {
       const deadline = Date.now() + (opts.focusTimeoutSec ?? 20) * 1000;
       let f = await driver.gameInForeground();
-      if (!f.ok) say("Haz clic en la ventana del juego para empezar (Esc o F8 cancelan).");
+      if (!f.ok) say("Click on the game window to start (Esc or F8 to cancel).");
       while (!f.ok) {
-        if (opts.signal?.aborted || (await driver.cancelRequested?.())) return fail("Cancelado antes de empezar.");
+        if (opts.signal?.aborted || (await driver.cancelRequested?.())) return fail("Cancelled before starting.");
         if (Date.now() > deadline) {
           log(`El juego no llegó a primer plano; delante: ${f.other ?? "?"}`);
-          return fail(`El juego no se ha puesto en primer plano${f.other ? ` (delante está: ${f.other})` : ""}. Abre el juego, deja la pantalla de Echoes visible y vuelve a intentarlo.`);
+          return fail(`The game did not come to the foreground${f.other ? ` (in front: ${f.other})` : ""}. Open the game, leave the Echoes screen visible and try again.`);
         }
         await driver.sleep(250);
         f = await driver.gameInForeground();
@@ -147,10 +147,10 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
     log(`Comprobación de pantalla: zona de coste = "${costText}"`);
     if (!/COST/i.test(costText.replace(/\s/g, ""))) {
       opts.onCapture?.("pantalla-no-reconocida", first);
-      return fail("No se ve la pantalla de Echoes en el juego (no aparece «COST» en el panel de la derecha). Abre Echoes con un echo seleccionado, en 16:9 a pantalla completa o sin bordes, y vuelve a intentarlo.");
+      return fail("The Echoes screen is not visible in the game (no \"COST\" on the right panel). Open Echoes with an echo selected, in 16:9, fullscreen or borderless, and try again.");
     }
 
-    say("Leyendo echoes… pulsa Esc o F8 para cancelar en cualquier momento.");
+    say("Reading echoes… press Esc or F8 to cancel at any time.");
     const imported: ImportedEcho[] = [];
     const result = await scanEchoes(driver, {
       signal: opts.signal,
@@ -166,7 +166,7 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
       },
     });
     const doubtful = imported.filter((e) => e.doubtful).length;
-    const summary = `${imported.length} echoes leídos${doubtful ? `, ${doubtful} para revisar` : ""}.`;
+    const summary = `${imported.length} echoes read${doubtful ? `, ${doubtful} to review` : ""}.`;
     log(`Fin: ${result.stopReason} · ${result.message} · ${summary}`);
     if (result.clicksIgnored && elev?.self !== "si") {
       // Los clics no llegaron: casi siempre es por permisos.
@@ -175,7 +175,7 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
     return { ...result, imported, message: `${result.message} ${summary}` };
   } catch (e) {
     log(`Error: ${(e as Error).stack ?? e}`);
-    return fail(`Error inesperado en el OCR: ${(e as Error).message}`);
+    return fail(`Unexpected OCR error: ${(e as Error).message}`);
   } finally {
     driver.close();
     if (!opts.engine) await engine?.close();

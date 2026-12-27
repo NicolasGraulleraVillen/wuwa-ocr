@@ -4,6 +4,9 @@
 // lo corta o le añade letras). Si no encajan, se corrige primero el nombre y, si no hay
 // otro echo que encaje, el set.
 
+import { englishEcho, englishSet } from "./english.ts";
+
+/** Los avisos van en inglés aunque el juego (y las plantillas de set) estén en español. */
 export interface CatalogEntry {
   name: string;
   cost: number;
@@ -58,7 +61,7 @@ export function reconcileNameAndSet(input: ReconcileInput): ReconcileResult {
     // Sin icono: si el echo solo puede tener un set, se deduce.
     if (entry.sets.length === 1) {
       set = entry.sets[0];
-      issues.push(`No se vio el icono del set: se deduce «${set}», el único posible para ${name}.`);
+      issues.push(`Set icon not visible: assumed "${englishSet(set)}", the only one possible for ${englishEcho(name)}.`);
     }
     return { name, set, issues };
   }
@@ -67,21 +70,21 @@ export function reconcileNameAndSet(input: ReconcileInput): ReconcileResult {
   // O1: el nombre está mal (p. ej. «Fantasma:» de más o de menos) si otra variante encaja con el set.
   const alt = nameVariants(entry, catalog).find((v) => v.sets.includes(set!));
   if (alt) {
-    issues.push(`Nombre corregido por el set: «${name}» → «${alt.name}» (el set ${set} no es posible para «${name}»).`);
+    issues.push(`Name corrected from the set: "${englishEcho(name)}" → "${englishEcho(alt.name)}" (the ${englishSet(set)} set is not possible for "${englishEcho(name)}").`);
     return { name: alt.name, set, issues };
   }
 
   // O2: el icono da un set imposible para este echo: se elige entre los posibles.
   const opts = options(entry);
   if (opts.length === 1) {
-    issues.push(`Set corregido: el icono parecía «${set}», imposible para ${name}; se usa «${opts[0]}», el único posible.`);
+    issues.push(`Set corrected: the icon looked like "${englishSet(set)}", impossible for ${englishEcho(name)}; using "${englishSet(opts[0])}", the only possible one.`);
     set = opts[0];
   } else if (opts.length > 1) {
     const best = [...opts].sort((a, b) => distanceOf(a) - distanceOf(b))[0];
-    issues.push(`Set corregido: el icono parecía «${set}», imposible para ${name}; se usa «${best}», el más parecido entre los posibles (${opts.join(", ")}).`);
+    issues.push(`Set corrected: the icon looked like "${englishSet(set)}", impossible for ${englishEcho(name)}; using "${englishSet(best)}", the closest among the possible ones (${opts.map(englishSet).join(", ")}).`);
     set = best;
   } else {
-    issues.push(`El set ${set} no es posible para ${name} (posibles: ${entry.sets.join(", ")}).`);
+    issues.push(`The ${englishSet(set)} set is not possible for ${englishEcho(name)} (possible: ${entry.sets.map(englishSet).join(", ")}).`);
   }
   return { name, set, issues };
 }

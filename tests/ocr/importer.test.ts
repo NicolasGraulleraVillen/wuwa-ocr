@@ -51,7 +51,7 @@ describe("importEchoesFromGame con capturas reales", () => {
       secondaryMainStat: { stat: "ATK", value: 100 },
     });
     expect(r.stopEcho?.level).toBe(5);
-    expect(r.message).toMatch(/no está a \+25.*3 echoes leídos/);
+    expect(r.message).toMatch(/not \+25.*3 echoes read/);
     expect(driver.closed).toBe(true);
   }, 60_000);
 
@@ -70,7 +70,7 @@ describe("importEchoesFromGame con capturas reales", () => {
     driver.findGame = async () => null as never;
     const r = await importEchoesFromGame({ driver });
     expect(r.stopReason).toBe("error");
-    expect(r.message).toMatch(/No se encuentra/);
+    expect(r.message).toMatch(/not found/);
   }, 60_000);
 
   it("no hace clic si lo que se ve no es la pantalla de Echoes, y guarda la captura", async () => {
@@ -80,7 +80,7 @@ describe("importEchoesFromGame con capturas reales", () => {
     const log: string[] = [];
     const r = await importEchoesFromGame({ driver, onCapture: (l) => captures.push(l), log: (t) => log.push(t) });
     expect(r.stopReason).toBe("error");
-    expect(r.message).toMatch(/pantalla de Echoes/);
+    expect(r.message).toMatch(/Echoes screen/);
     expect(driver.clicks).toBe(0);
     expect(captures).toEqual(["pantalla-no-reconocida"]);
     expect(log.some((l) => l.includes("zona de coste"))).toBe(true);
@@ -92,7 +92,7 @@ describe("importEchoesFromGame con capturas reales", () => {
     });
     const r = await importEchoesFromGame({ driver, focusTimeoutSec: 0.3 });
     expect(r.stopReason).toBe("error");
-    expect(r.message).toMatch(/primer plano.*Discord/);
+    expect(r.message).toMatch(/foreground.*Discord/);
     expect(driver.clicks).toBe(0);
   }, 60_000);
 
@@ -102,7 +102,7 @@ describe("importEchoesFromGame con capturas reales", () => {
     });
     const r = await importEchoesFromGame({ driver });
     expect(r.needsAdmin).toBe(true);
-    expect(r.message).toMatch(/como administrador/);
+    expect(r.message).toMatch(/as administrator/);
     expect(driver.clicks).toBe(0);
   }, 60_000);
 
@@ -114,7 +114,7 @@ describe("importEchoesFromGame con capturas reales", () => {
     const r = await importEchoesFromGame({ driver });
     expect(r.stopReason).toBe("error");
     expect(r.needsAdmin).toBe(true);
-    expect(r.message).toMatch(/como administrador/);
+    expect(r.message).toMatch(/as administrator/);
   }, 60_000);
 });
 

@@ -149,7 +149,7 @@ public static class WuwaOcr {
     inp[0].type = 0;
     inp[0].mi = new MOUSEINPUT { dx = dx, dy = dy, mouseData = data, dwFlags = flags };
     if (SendInput(1, inp, Marshal.SizeOf(typeof(INPUT))) != 1)
-      throw new Exception("SendInput falló (error " + Marshal.GetLastWin32Error() + "). ¿El juego se ejecuta como administrador?");
+      throw new Exception("SendInput failed (error " + Marshal.GetLastWin32Error() + "). Is the game running as administrator?");
   }
 
   static void AbsMove(int sx, int sy) {
@@ -225,7 +225,7 @@ while ($true) {
       'cancelkey' { [Console]::Out.WriteLine('ok ' + [int][WuwaOcr]::CancelKey()) }
       'cursor' { [Console]::Out.WriteLine('ok ' + [WuwaOcr]::Cursor()) }
       'exit' { exit 0 }
-      default { [Console]::Out.WriteLine("error orden desconocida: $($p[0])") }
+      default { [Console]::Out.WriteLine("error unknown command: $($p[0])") }
     }
   } catch {
     [Console]::Out.WriteLine("error $($_.Exception.Message -replace '\s+', ' ')")

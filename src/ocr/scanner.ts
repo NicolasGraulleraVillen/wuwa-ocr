@@ -46,7 +46,7 @@ export type StopReason =
 export interface ScanResult {
   echoes: OcrEcho[];
   stopReason: StopReason;
-  /** Mensaje para el usuario, en español */
+  /** Mensaje para el usuario, en inglés */
   message: string;
   /** El echo en el que se paró (no importado), si aplica */
   stopEcho?: OcrEcho;
@@ -96,13 +96,13 @@ class Cancelled extends Error {
 }
 
 const MESSAGES: Record<StopReason, string> = {
-  "not-max-level": "Parado: el siguiente echo no está a +25, así que no se importa.",
-  "end-of-list": "Parado: se ha llegado al final de la lista de echoes.",
-  cancelled: "Cancelado por el usuario (Esc, F8 o botón Cancelar).",
-  "user-input": "Cancelado: se ha movido el ratón durante la lectura.",
-  "focus-lost": "Parado: el juego ha dejado de estar en primer plano (para no hacer clic en otra ventana).",
-  limit: "Parado: se ha alcanzado el máximo de echoes a leer.",
-  error: "Parado por un error.",
+  "not-max-level": "Stopped: the next echo is not +25, so it was not imported.",
+  "end-of-list": "Stopped: reached the end of the echo list.",
+  cancelled: "Cancelled (Esc or F8).",
+  "user-input": "Cancelled: the mouse was moved during the scan.",
+  "focus-lost": "Stopped: the game is no longer in the foreground (to avoid clicking on another window).",
+  limit: "Stopped: reached the maximum number of echoes.",
+  error: "Stopped because of an error.",
 };
 
 export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise<ScanResult> {
@@ -136,7 +136,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     const f = await driver.gameInForeground();
     if (!f.ok) {
       log(`El juego no está en primer plano; delante: ${f.other ?? "?"}`);
-      throw new Cancelled("focus-lost", f.other ? ` Ventana delante: ${f.other}.` : "");
+      throw new Cancelled("focus-lost", f.other ? ` Window in front: ${f.other}.` : "");
     }
   };
   const click = async (x: number, y: number) => {
@@ -217,7 +217,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
       // Ni nivel ni coste: lo que hay delante no es el panel de un echo.
       opts.onCapture?.("primer-echo-ilegible", img);
       return stop("error", {
-        message: "No se reconoce el panel del echo tras el primer clic. Comprueba que el juego está en la pantalla de Echoes, a pantalla completa o sin bordes y en 16:9.",
+        message: "The echo panel was not recognized after the first click. Check that the game is on the Echoes screen, fullscreen or borderless, in 16:9.",
       });
     }
     if (echo.issues.length && doubtCaptures < 15) {
@@ -227,7 +227,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     }
     if (echo.level !== 25 && !opts.includeLowLevel) {
       opts.onCapture?.("parada", img);
-      if (echo.level === null) echo.issues.push("No se pudo leer el nivel; se trata como no +25.");
+      if (echo.level === null) echo.issues.push("Could not read the level; treated as not +25.");
       return stop("not-max-level", { stopEcho: echo });
     }
     echoes.push(echo);
@@ -239,7 +239,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     // Descartar pulsaciones de Esc/F8 anteriores al inicio.
     await driver.cancelRequested?.();
     // 1. Subir hasta arriba.
-    opts.onStatus?.("Subiendo la lista hasta el principio…");
+    opts.onStatus?.("Scrolling to the top of the list…");
     let img = await settled(gridZone);
     log(`Captura inicial ${img.width}x${img.height}`);
     opts.onCapture?.("inicio", img);
@@ -271,7 +271,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
         p = cellPoint(index, offset, g);
       }
 
-      opts.onStatus?.(`Leyendo echo ${index + 1}…`);
+      opts.onStatus?.(`Reading echo ${index + 1}…`);
       await click(p.x, p.y);
       await driver.sleep(clickDelayMs);
       img = await afterClick(lastDetail);
@@ -292,7 +292,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
               echoes,
               stopReason: "error",
               clicksIgnored: true,
-              message: "Los clics no llegan al juego: el echo seleccionado no cambia. Comprueba que el juego no se ejecuta como administrador y que está en la pantalla de Echoes.",
+              message: "Clicks are not reaching the game: the selected echo does not change. Check that the game is not running as administrator and that it is on the Echoes screen.",
             };
           }
           return stop("end-of-list");

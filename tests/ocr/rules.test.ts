@@ -26,18 +26,18 @@ describe("validateEcho (A4)", () => {
   });
   it("marca un sub con valor imposible", () => {
     const bad = { ...ok, subs: [...ok.subs.slice(0, 4), { stat: "CRIT_RATE" as const, value: 0.63 }] };
-    expect(validateEcho(bad).join()).toMatch(/no es un valor posible/);
+    expect(validateEcho(bad).join()).toMatch(/not a possible value/);
   });
   it("marca un main que no corresponde al coste", () => {
-    expect(validateEcho({ ...ok, cost: 1 }).join()).toMatch(/no puede ser estadística principal/);
+    expect(validateEcho({ ...ok, cost: 1 }).join()).toMatch(/cannot be a main stat/);
   });
   it("marca un main con valor incorrecto para el nivel", () => {
-    expect(validateEcho({ ...ok, main: { stat: "CRIT_DAMAGE", value: 0.4 } }).join()).toMatch(/esperado/);
+    expect(validateEcho({ ...ok, main: { stat: "CRIT_DAMAGE", value: 0.4 } }).join()).toMatch(/expected/);
   });
   it("marca número de subs incorrecto, repetidos y daño elemental como sub", () => {
-    expect(validateEcho({ ...ok, subs: ok.subs.slice(0, 3) }).join()).toMatch(/deberían ser 5/);
-    expect(validateEcho({ ...ok, subs: [...ok.subs.slice(0, 4), { stat: "DEF", value: 50 }] }).join()).toMatch(/repetida/);
-    expect(validateEcho({ ...ok, subs: [...ok.subs.slice(0, 4), { stat: "ELEMENTAL_DMG", value: 0.1, element: "AERO" }] }).join()).toMatch(/no puede ser subestadística/);
+    expect(validateEcho({ ...ok, subs: ok.subs.slice(0, 3) }).join()).toMatch(/should be 5/);
+    expect(validateEcho({ ...ok, subs: [...ok.subs.slice(0, 4), { stat: "DEF", value: 50 }] }).join()).toMatch(/repeated/);
+    expect(validateEcho({ ...ok, subs: [...ok.subs.slice(0, 4), { stat: "ELEMENTAL_DMG", value: 0.1, element: "AERO" }] }).join()).toMatch(/cannot be a substat/);
   });
   it("marca lecturas que faltan", () => {
     expect(validateEcho({ ...ok, main: null, subs: [...ok.subs.slice(0, 4), null] }).length).toBe(2);

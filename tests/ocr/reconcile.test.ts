@@ -22,7 +22,7 @@ describe("O1: nombre corregido por el set (Fantasma:)", () => {
     const r = reconcileNameAndSet({ name: "Fantasma: Constructo Guardia", cost: 4, set: "Resolución helada", ranked: [], catalog });
     expect(r.name).toBe("Constructo Guardia");
     expect(r.set).toBe("Resolución helada");
-    expect(r.issues[0]).toMatch(/^Nombre corregido por el set/);
+    expect(r.issues[0]).toMatch(/^Name corrected from the set/);
   });
   it("y al revés: «Constructo Guardia» con Trueno vacío es el Fantasma", () => {
     const r = reconcileNameAndSet({ name: "Constructo Guardia", cost: 4, set: "Trueno vacío", ranked: [], catalog });
@@ -41,7 +41,7 @@ describe("O2: set corregido por el catálogo", () => {
     expect(only.sets).toHaveLength(1);
     const r = reconcileNameAndSet({ name: only.name, cost: 3, set: "Grieta fundida", ranked: ranked("Grieta fundida", only.sets[0]), catalog });
     expect(r.set).toBe(only.sets[0]);
-    expect(r.issues[0]).toMatch(/Set corregido.*único posible/);
+    expect(r.issues[0]).toMatch(/Set corrected.*only possible/);
   });
   it("varias compatibles: la de menor distancia", () => {
     // «Saurio Viridblaze» admite Grieta fundida y Nubes iluminadas; el icono se parece más a Nubes.
@@ -53,13 +53,13 @@ describe("O2: set corregido por el catálogo", () => {
       catalog,
     });
     expect(r.set).toBe("Nubes iluminadas");
-    expect(r.issues[0]).toMatch(/el más parecido entre los posibles/);
+    expect(r.issues[0]).toMatch(/closest among the possible/);
   });
   it("sin icono y con un único set posible, se deduce con aviso", () => {
     const only = catalog.find((e) => e.name === "Polilla de Vacío")!;
     const r = reconcileNameAndSet({ name: only.name, cost: 3, set: null, ranked: [], catalog });
     expect(r.set).toBe(only.sets[0]);
-    expect(r.issues[0]).toMatch(/No se vio el icono/);
+    expect(r.issues[0]).toMatch(/Set icon not visible/);
   });
   it("sin icono y con varios sets posibles, se deja vacío", () => {
     expect(reconcileNameAndSet({ name: "Saurio Viridblaze", cost: 3, set: null, ranked: [], catalog }).set).toBeNull();
@@ -89,7 +89,7 @@ describe("integración con capturas reales", () => {
     expect(e.name).toBe(`Fantasma: ${NAME}`);
     expect(e.set).toBe(SET);
     expect(e.doubtful).toBe(true);
-    expect(e.issues.some((i) => /Nombre corregido por el set/.test(i))).toBe(true);
+    expect(e.issues.some((i) => /Name corrected from the set/.test(i))).toBe(true);
   }, 30_000);
 
   it("el set se corrige si el icono da uno imposible y no hay variante", async () => {
@@ -98,7 +98,7 @@ describe("integración con capturas reales", () => {
     expect(e.name).toBe(NAME);
     const ranked = setMatcher.rank(splitLevelAndSet(img()).icon!);
     expect(e.set).toBe(ranked.find((r) => cat[0].sets.includes(r.name))!.name);
-    expect(e.issues.some((i) => /Set corregido/.test(i))).toBe(true);
+    expect(e.issues.some((i) => /Set corrected/.test(i))).toBe(true);
   }, 30_000);
 
   it("un icono que no se encuentra se deduce del catálogo si solo hay un set posible", async () => {
@@ -111,6 +111,6 @@ describe("integración con capturas reales", () => {
     const cat = [{ name: NAME, cost: 4, sets: [SET] }];
     const e = await recognizeEcho(im, engine, { setMatcher, knownEchoNames: known.echoes, echoCatalog: cat });
     expect(e.set).toBe(SET);
-    expect(e.issues.join(" ")).toMatch(/No se vio el icono|No se encontró el icono/);
+    expect(e.issues.join(" ")).toMatch(/Set icon not (visible|found)/);
   }, 30_000);
 });
