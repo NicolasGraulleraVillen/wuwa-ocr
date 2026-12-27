@@ -73,3 +73,7 @@ npm test          # tests with sample screenshots (accuracy in docs/ACCURACY.md)
 npm run typecheck
 npm run build     # on Windows, creates dist-ocr/WuWa-OCR.zip
 ```
+
+## License
+
+The code is released under the [MIT License](LICENSE). Wuthering Waves, its names, game data and images belong to Kuro Games and are not covered by it.
