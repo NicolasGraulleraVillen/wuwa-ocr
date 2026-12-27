@@ -1,5 +1,5 @@
-// Idioma del juego. La app guarda siempre los nombres en español (es lo que importa la web):
-// se lee y se compara en el idioma del juego y al final se traducen echo y personaje.
+// Game language. Exported names are always Spanish (that is what the website imports):
+// text is read and matched in the game's language, then echo and character are translated.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import echoList from "../data/game/echoes.json" with { type: "json" };
@@ -11,9 +11,9 @@ export type GameLang = "es" | "en";
 export interface LanguageNames {
   knownEchoNames: string[];
   knownCharacters: string[];
-  /** Nombre en el idioma del juego; los sets van siempre en español (son los de las plantillas de icono) */
+  /** Name in the game's language; sets are always Spanish (the icon templates use those names) */
   echoCatalog: { name: string; cost: number; sets: string[] }[];
-  /** Nombre leído → nombre en español */
+  /** Name as read → Spanish name */
   toSpanishEcho(name: string): string;
   toSpanishCharacter(name: string): string;
 }

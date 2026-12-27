@@ -1,17 +1,17 @@
-# Ayudante del OCR para Windows. Solo hace tres cosas: capturar la ventana del
-# juego, mover el ratón / hacer clic / girar la rueda, y leer la posición del
-# ratón. No lee ni modifica la memoria ni los ficheros del juego.
+# Windows helper of the OCR. It only does three things: capture the game window,
+# move the mouse / click / turn the wheel, and read the mouse position. It does not
+# read or change the game's memory or files.
 #
-# Protocolo: una orden por línea en stdin, una respuesta por línea en stdout.
-#   window                 -> "ok <x> <y> <ancho> <alto>" (área cliente en pantalla) o "none"
-#   focus                  -> "ok" (trae el juego al frente)
-#   elevation              -> "ok <este programa> <juego>" (si/no/desconocido/sin-juego: permisos de administrador)
-#   foreground             -> "ok 1" si el juego está en primer plano, si no "ok 0 <proceso | título>"
-#   capture <fichero>      -> "ok <ancho> <alto>" (BGRA sin cabecera en <fichero>)
-#   click <x> <y>          -> "ok"   (coordenadas relativas al área cliente)
-#   scroll <x> <y> <n>     -> "ok"   (n > 0 baja la lista)
-#   cursor                 -> "ok <x> <y>" (relativas al área cliente)
-#   cancelkey              -> "ok 1" si se pulsó Esc o F8 desde la última consulta, si no "ok 0"
+# Protocol: one command per line on stdin, one reply per line on stdout.
+#   window                 -> "ok <x> <y> <width> <height>" (client area on screen) or "none"
+#   focus                  -> "ok" (brings the game to the front)
+#   elevation              -> "ok <this program> <game>" (yes/no/unknown/no-game: administrator rights)
+#   foreground             -> "ok 1" if the game is in the foreground, else "ok 0 <process | title>"
+#   capture <file>         -> "ok <width> <height>" (headerless BGRA written to <file>)
+#   click <x> <y>          -> "ok"   (coordinates relative to the client area)
+#   scroll <x> <y> <n>     -> "ok"   (n > 0 scrolls the list down)
+#   cursor                 -> "ok <x> <y>" (relative to the client area)
+#   cancelkey              -> "ok 1" if Esc or F8 was pressed since the last query, else "ok 0"
 #   exit
 $ErrorActionPreference = 'Stop'
 Add-Type -TypeDefinition @'
@@ -59,7 +59,7 @@ public static class WuwaOcr {
     return IntPtr.Zero;
   }
 
-  /** Área cliente en coordenadas de pantalla; si no hay juego, la pantalla principal. */
+  /** Client area in screen coordinates; the primary screen if there is no game. */
   public static Rectangle Area() {
     if (hwnd == IntPtr.Zero) hwnd = Find();
     if (hwnd != IntPtr.Zero) {
@@ -79,24 +79,24 @@ public static class WuwaOcr {
 
   static string TokenElevated(IntPtr proc) {
     IntPtr tok;
-    if (!OpenProcessToken(proc, 0x8, out tok)) return "desconocido";
+    if (!OpenProcessToken(proc, 0x8, out tok)) return "unknown";
     int elev, ret;
     bool ok = GetTokenInformation(tok, 20, out elev, 4, out ret);
     CloseHandle(tok);
-    return ok ? (elev != 0 ? "si" : "no") : "desconocido";
+    return ok ? (elev != 0 ? "yes" : "no") : "unknown";
   }
 
   /**
-   * "<este programa> <juego>": si/no/desconocido según tengan permisos de administrador.
-   * Windows no deja que un programa sin permisos haga clic en uno que los tiene.
+   * "<this program> <game>": yes/no/unknown depending on administrator rights.
+   * Windows does not let a program without them click on one that has them.
    */
   public static string Elevation() {
     string self = TokenElevated(Process.GetCurrentProcess().Handle);
-    string game = "sin-juego";
+    string game = "no-game";
     if (HasWindow()) {
       uint pid; GetWindowThreadProcessId(hwnd, out pid);
       IntPtr h = OpenProcess(0x1000, false, pid);
-      if (h == IntPtr.Zero) game = "desconocido";
+      if (h == IntPtr.Zero) game = "unknown";
       else { game = TokenElevated(h); CloseHandle(h); }
     }
     return self + " " + game;
@@ -108,24 +108,24 @@ public static class WuwaOcr {
     if (!HasWindow()) return;
     if (IsIconic(hwnd)) ShowWindow(hwnd, 9);
     if (SetForegroundWindow(hwnd) && IsForeground()) return;
-    // Windows solo deja traer una ventana al frente tras una pulsación de teclado:
-    // se simula pulsar y soltar Alt (no hace nada en el juego) y se reintenta.
+    // Windows only lets a window come to the front after a key press:
+    // simulate pressing and releasing Alt (does nothing in game) and retry.
     keybd_event(0x12, 0, 0, UIntPtr.Zero);
     keybd_event(0x12, 0, 2, UIntPtr.Zero);
     BringWindowToTop(hwnd);
     SetForegroundWindow(hwnd);
   }
 
-  /** true si la ventana del juego es la que está en primer plano. */
+  /** true when the game window is the one in the foreground. */
   public static bool IsForeground() { return HasWindow() && GetForegroundWindow() == hwnd; }
 
-  /** Título y proceso de la ventana en primer plano (para el registro). */
+  /** Title and process of the foreground window (for the log). */
   public static string ForegroundInfo() {
     var h = GetForegroundWindow();
     foreach (var p in Process.GetProcesses()) {
       try { if (p.MainWindowHandle == h) return p.ProcessName + " | " + p.MainWindowTitle; } catch { }
     }
-    return "desconocida";
+    return "unknown";
   }
 
   public static string Capture(string path) {
@@ -141,9 +141,9 @@ public static class WuwaOcr {
     return a.Width + " " + a.Height;
   }
 
-  // Entrada con SendInput, como un ratón real: el juego (Unreal) lee el ratón
-  // como "raw input" y no se entera de SetCursorPos/mouse_event sin movimiento,
-  // así que los clics se quedaban en el echo que ya estaba seleccionado.
+  // SendInput, like a real mouse: the game (Unreal) reads the mouse as "raw input"
+  // and ignores SetCursorPos/mouse_event without movement, so clicks stayed on the
+  // echo that was already selected.
   static void Send(int dx, int dy, int data, uint flags) {
     var inp = new INPUT[1];
     inp[0].type = 0;
@@ -159,7 +159,7 @@ public static class WuwaOcr {
     Send(nx, ny, 0, MOVE | ABSOLUTE | VIRTUALDESK);
   }
 
-  /** Lleva el ratón al punto en varios pasos y lo menea 1 px para que el juego registre el movimiento. */
+  /** Moves the mouse to the point in steps and wiggles it 1 px so the game registers it. */
   static void MoveTo(int x, int y) {
     var a = Area();
     int tx = a.X + x, ty = a.Y + y;
@@ -193,7 +193,7 @@ public static class WuwaOcr {
     }
   }
 
-  /** true si se ha pulsado Esc o F8 desde la última consulta (funciona con el juego en primer plano). */
+  /** true if Esc or F8 was pressed since the last query (works with the game in front). */
   public static bool CancelKey() {
     bool esc = (GetAsyncKeyState(0x1B) & 1) != 0;
     bool f8 = (GetAsyncKeyState(0x77) & 1) != 0;

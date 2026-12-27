@@ -1,4 +1,4 @@
-// Lee el panel de detalle del echo seleccionado a partir de una captura.
+// Reads the detail panel of the selected echo from a capture.
 import type { StatRoll } from "../domain/models/stat.ts";
 import { crop, cropRel, goldTextness, type RgbaImage, type Textness } from "./image.ts";
 
@@ -14,7 +14,7 @@ import type { TextEngine } from "./engine.ts";
 import type { GameLang } from "./language.ts";
 
 export interface StatLine {
-  /** Texto leído en la etiqueta (puede ocupar dos líneas en el juego) */
+  /** Text read from the label (may take two lines in game) */
   rawLabel: string;
   rawValue: string;
   label: LabelDef | null;
@@ -30,7 +30,7 @@ export interface RawEchoReading {
   level: number | null;
   rawCost: string;
   cost: 1 | 3 | 4 | null;
-  /** Recorte del icono del set (para reconocerlo por plantilla) */
+  /** Crop of the set icon (recognised with templates) */
   setIcon: RgbaImage | null;
   lines: StatLine[];
   rawEquipped: string;
@@ -44,8 +44,8 @@ export function parseValue(raw: string): { value: number | null; isPercent: bool
   if (!m) return { value: null, isPercent: s.includes("%") };
   const digits = m[1].replace(/\./g, "");
   if (m[2]) {
-    // En el juego los porcentajes siempre llevan un decimal: si el OCR pierde
-    // el punto ("63%"), se recoloca antes del último dígito.
+    // The game always shows percentages with one decimal: if the OCR loses the
+    // point ("63%"), it is put back before the last digit.
     if (digits.length < 2) return { value: null, isPercent: true };
     return { value: Number(digits) / 1000, isPercent: true };
   }
@@ -64,13 +64,13 @@ export function toStatRoll(label: LabelDef | null, value: number | null, isPerce
 }
 
 /**
- * "Habilidad de Eco" (o un trozo, p. ej. "abilidad de Eco: Contraataque"). Tolera
- * una letra mal leída ("Habilidad de Fco", "Hablidad de Eco").
+ * "Habilidad de Eco" (or a fragment, e.g. "abilidad de Eco: Contraataque"). Tolerates
+ * one misread letter ("Habilidad de Fco", "Hablidad de Eco").
  */
 export function isSectionTitle(raw: string, lang: GameLang = "es"): boolean {
   const n = normalize(raw);
   if (n.includes(lang === "en" ? "echoskill" : "abilidaddeeco")) return true;
-  // Con y sin la primera letra, que el recorte suele comerse.
+  // With and without the first letter, which the crop often cuts off.
   for (const target of lang === "en" ? ["echoskill", "choskill"] : ["habilidaddeeco", "abilidaddeeco"]) {
     for (let len = target.length - 1; len <= target.length + 1; len++) {
       for (let i = 0; i + len <= n.length; i++) {
@@ -81,14 +81,14 @@ export function isSectionTitle(raw: string, lang: GameLang = "es"): boolean {
   return false;
 }
 
-/** Etiqueta mínima para fiarse de una línea de estadística (misma que LIMITS.minLabelScore). */
+/** Minimum label score to trust a stat line (same as LIMITS.minLabelScore). */
 const MIN_LABEL_SCORE = 0.75;
 
 /**
- * Quita del final las líneas que sobran: a +L un echo tiene 2 + floor(L/5) líneas
- * (principal, secundaria y subestadísticas). Si hay más, se quitan las últimas
- * de lectura poco fiable (etiqueta dudosa o sin valor): casi siempre son restos del
- * título «Habilidad de Eco» o de su decoración. Las lecturas buenas nunca se quitan.
+ * Drops surplus lines at the end: at +L an echo has 2 + floor(L/5) lines (main,
+ * secondary and substats). If there are more, the last unreliable ones (doubtful
+ * label or no value) are removed: they are almost always leftovers of the
+ * "Habilidad de Eco" title or its decoration. Good readings are never removed.
  */
 export function trimExtraLines<T extends { labelScore: number; value: number | null }>(lines: T[], level: number | null): T[] {
   if (level === null) return lines;
@@ -118,7 +118,7 @@ export function parseCost(raw: string): 1 | 3 | 4 | null {
 
 export function parseEquipped(raw: string, lang: GameLang = "es"): string | null {
   const text = raw.replace(/\s+/g, " ").trim();
-  // En inglés el juego usa «Equipped by X» (también existe «X Equipped»).
+  // The English game uses "Equipped by X" ("X Equipped" also exists).
   const m =
     lang === "en"
       ? (/Equipped\s*by\s*[:;.,]?\s*(.+)$/i.exec(text) ?? /^(.+?)\s+Equipped\W*$/i.exec(text))
@@ -134,9 +134,9 @@ const sub = (img: RgbaImage, b: Band, axis: "x" | "y", margin = 4): RgbaImage =>
     : crop(img, { x: b.start - margin, y: 0, w: b.end - b.start + margin * 2, h: img.height });
 
 /**
- * Separa "+25" del icono del set que va a su derecha. Se prueba primero con un
- * umbral de brillo alto y, si no aparece el icono, con uno más bajo: los iconos
- * de anillo oscuro (rojo o morado) no llegan al primero.
+ * Splits "+25" from the set icon to its right. A high brightness threshold is tried
+ * first and, if the icon does not show up, a lower one: icons with a dark ring
+ * (red or purple) do not reach the first one.
  */
 export function splitLevelAndSet(img: RgbaImage): { level: RgbaImage | null; icon: RgbaImage | null } {
   const region = cropRel(img, DETAIL.levelAndSet);
@@ -146,7 +146,7 @@ export function splitLevelAndSet(img: RgbaImage): { level: RgbaImage | null; ico
     if (!first) first = r;
     if (r.icon) return { level: first.level ?? r.level, icon: r.icon };
   }
-  // Los anillos rojos casi no tienen luminancia: si no ha aparecido, se busca por el canal más alto.
+  // Red rings have almost no luminance: if nothing was found, use the highest channel.
   const bright = maxChannel(region);
   for (const minLum of [110, 85]) {
     const r = splitAt(region, minLum, bright);
@@ -155,7 +155,7 @@ export function splitLevelAndSet(img: RgbaImage): { level: RgbaImage | null; ico
   return first ?? { level: null, icon: null };
 }
 
-/** Copia en gris donde cada píxel vale su canal más alto. */
+/** Grey copy where each pixel takes its highest channel. */
 function maxChannel(img: RgbaImage): RgbaImage {
   const data = new Uint8Array(img.data.length);
   for (let i = 0; i < data.length; i += 4) {
@@ -165,11 +165,11 @@ function maxChannel(img: RgbaImage): RgbaImage {
   return { width: img.width, height: img.height, data };
 }
 
-/** Los recortes salen de `region`; `mask` es la imagen en la que se buscan los bloques. */
+/** Crops come from `region`; `mask` is the image where the blocks are searched. */
 function splitAt(region: RgbaImage, minLum: number, mask: RgbaImage = region): { level: RgbaImage | null; icon: RgbaImage | null } {
   const groups = columnBands(mask, { minLum, minCount: 2, maxGap: 5, minWidth: 3 });
   if (!groups.length) return { level: null, icon: null };
-  // El icono es el último bloque, aproximadamente cuadrado.
+  // The icon is the last block, roughly square.
   const last = groups[groups.length - 1];
   const iconW = last.end - last.start;
   const hasIcon = groups.length >= 2 && iconW >= region.height * 0.4 && iconW <= region.height * 1.1;
@@ -186,17 +186,17 @@ function splitAt(region: RgbaImage, minLum: number, mask: RgbaImage = region): {
     const rows = rowBands(strip, { minLum, minCount: 1, maxGap: 4, minHeight: 4 });
     const y0 = rows.length ? rows[0].start : 0;
     const y1 = rows.length ? rows[rows.length - 1].end : region.height;
-    // Un icono es casi tan alto como ancho; si no, es otra cosa (p. ej. arte del fondo).
+    // An icon is about as tall as it is wide; otherwise it is something else (e.g. background art).
     if (y1 - y0 >= iconW * 0.6 && y1 - y0 <= iconW * 1.6) icon = crop(region, { x: last.start, y: y0, w: iconW, h: y1 - y0 });
   }
   return { level, icon };
 }
 
 /**
- * Empareja filas de valores con filas de etiquetas. Una etiqueta que ocupa dos
- * líneas ("Bonif. de Habilidad de / resonancia") tiene una sola fila de valor.
- * La lectura se corta en la primera etiqueta sin valor que no sea continuación
- * de la anterior (el título "Habilidad de Eco").
+ * Pairs value rows with label rows. A label that takes two lines
+ * ("Bonif. de Habilidad de / resonancia") has a single value row.
+ * Reading stops at the first label without a value that does not continue the
+ * previous one (the "Habilidad de Eco" title).
  */
 export function pairStatRows(valueRows: Band[], labelRows: Band[], continuationMax: number): Array<{ value: Band; labels: Band[] }> {
   const out: Array<{ value: Band; labels: Band[] }> = [];
@@ -214,13 +214,13 @@ export function pairStatRows(valueRows: Band[], labelRows: Band[], continuationM
       prev.labels.push(lr);
       continue;
     }
-    if (out.length) break; // título de la sección siguiente
+    if (out.length) break; // title of the next section
   }
   return out;
 }
 
 export async function readEchoPanel(img: RgbaImage, engine: TextEngine, lang: GameLang = "es"): Promise<RawEchoReading> {
-  // Todas las líneas se piden a la vez: el motor las reparte entre sus workers.
+  // All lines are requested at once: the engine spreads them over its workers.
   const nameRead = engine.readLine(cropRel(img, DETAIL.name), "gold");
   const { level: levelImg, icon } = splitLevelAndSet(img);
   const levelRead = levelImg ? engine.readLine(levelImg, "short") : Promise.resolve("");
@@ -245,8 +245,8 @@ export async function readEchoPanel(img: RgbaImage, engine: TextEngine, lang: Ga
   const lines: StatLine[] = [];
   for (const [rawValue, parts] of stats) {
     const rawLabel = parts.join(" ");
-    // El título "Habilidad de Eco" a veces cae dentro de la zona (su línea decorativa
-    // llega a la columna de valores): ahí se acaban las estadísticas.
+    // The "Habilidad de Eco" title sometimes falls inside the area (its decorative line
+    // reaches the value column): the stats end there.
     if (isSectionTitle(rawLabel, lang)) break;
     const m = matchLabel(rawLabel, lang);
     const { value, isPercent } = parseValue(rawValue);
@@ -266,13 +266,13 @@ export async function readEchoPanel(img: RgbaImage, engine: TextEngine, lang: Ga
   lines.length = 0;
   lines.push(...kept);
 
-  // "En uso: X" / "Equipped by X" (si no está equipado, aquí aparece otro texto o nada).
+  // "En uso: X" / "Equipped by X" (if not equipped, other text or nothing shows here).
   let rawEquipped = "";
   const eqImg = cropRel(img, DETAIL.equipped);
   const eqRows = rowBands(eqImg, { minLum: 150, minCount: 2, maxGap: 3, minHeight: Math.round(14 * scale) });
   for (const r of eqRows) {
     const rowImg = sub(eqImg, r, "y");
-    if (countPixels(rowImg, goldTextness, 120) < 20) continue; // texto gris de la descripción
+    if (countPixels(rowImg, goldTextness, 120) < 20) continue; // grey description text
     const t = await engine.readLine(rowImg, "gold");
     if (lang === "en" ? /equipped/i.test(t) : /uso/i.test(normalize(t)) || /En\s*uso/i.test(t)) {
       rawEquipped = t;

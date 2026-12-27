@@ -1,6 +1,6 @@
-// Driver de Windows para el recorrido: lanza windows-helper.ps1 (PowerShell
-// viene con Windows, no hacen falta módulos nativos ni permisos de administrador)
-// y le pasa órdenes por stdin.
+// Windows driver for the scan: starts windows-helper.ps1 (PowerShell ships with
+// Windows, so no native modules or administrator rights are needed) and sends it
+// commands over stdin.
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { readFileSync, rmSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -11,19 +11,19 @@ import type { RgbaImage } from "../image.ts";
 import type { ScanDriver } from "../scanner.ts";
 
 export interface WindowsDriver extends ScanDriver {
-  /** Rectángulo del área cliente del juego en pantalla, o null si no está abierto. */
+  /** Screen rectangle of the game's client area, or null when the game is not open. */
   findGame(): Promise<{ x: number; y: number; width: number; height: number } | null>;
   focusGame(): Promise<void>;
   cursor(): Promise<{ x: number; y: number }>;
   cancelRequested(): Promise<boolean>;
-  /** Si el juego está en primer plano; si no, qué ventana lo está. */
+  /** Whether the game is in the foreground; if not, which window is. */
   gameInForeground(): Promise<{ ok: boolean; other?: string }>;
-  /** Permisos de administrador de este programa y del juego. */
+  /** Administrator rights of this program and of the game. */
   elevation(): Promise<Elevation>;
   close(): void;
 }
 
-export type ElevationState = "si" | "no" | "desconocido" | "sin-juego";
+export type ElevationState = "yes" | "no" | "unknown" | "no-game";
 export interface Elevation {
   self: ElevationState;
   game: ElevationState;
@@ -115,7 +115,7 @@ export async function createWindowsDriver(helperPath?: string): Promise<WindowsD
       try {
         proc.stdin.write("exit\n");
       } catch {
-        /* ya cerrado */
+        /* already closed */
       }
       setTimeout(() => proc.kill(), 500).unref();
       rmSync(dir, { recursive: true, force: true });

@@ -19,12 +19,12 @@ export type StatType =
   | "OUTRO_SKILL_DMG_BONUS"
   | "PHYSICAL_DMG";
 
-/** HAVOC se muestra como "Destrucción" en el cliente español. */
+/** The Spanish client shows HAVOC as "Destrucción". */
 export type Element = "AERO" | "ELECTRO" | "FUSION" | "GLACIO" | "HAVOC" | "SPECTRO";
 
 type NonElementalStatType = Exclude<StatType, "ELEMENTAL_DMG">;
 
-//Si `stat` es `ELEMENTAL_DMG`, `element` es obligatorio.
+// When `stat` is `ELEMENTAL_DMG`, `element` is required.
 export type StatRoll =
   | { stat: NonElementalStatType; value: number }
   | { stat: "ELEMENTAL_DMG"; value: number; element: Element };

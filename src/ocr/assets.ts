@@ -1,4 +1,4 @@
-// Carga de los recursos del OCR que viven junto al código (plantillas de sets).
+// Loads the OCR resources that live next to the code (set icon templates).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { decodePng } from "./image.ts";

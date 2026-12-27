@@ -1,15 +1,15 @@
-// Simulación mínima de la pantalla de echoes para probar el recorrido sin el juego:
-// una cuadrícula de 6 columnas con textura única por fila (para medir el
-// desplazamiento) y un panel de detalle que cambia según el echo seleccionado.
+// Minimal simulation of the Echoes screen to test the scan without the game: a 6 column
+// grid with a unique texture per row (to measure scrolling) and a detail panel that
+// changes with the selected echo.
 import type { RgbaImage } from "../../src/ocr/image.ts";
 import type { ScanDriver } from "../../src/ocr/scanner.ts";
 
 export interface FakeGameOptions {
   levels: number[];
-  /** px que baja la lista por muesca (el recorrido no lo conoce) */
+  /** px the list moves per wheel notch (the scanner does not know it) */
   pxPerNotch?: number;
   startOffset?: number;
-  /** Llamado tras cada acción (para simular que el usuario cancela o mueve el ratón) */
+  /** Called after every action (to simulate the user cancelling or moving the mouse) */
   onAction?(game: FakeGame): void;
 }
 
@@ -29,7 +29,7 @@ export class FakeGame implements ScanDriver {
   offset: number;
   selected = -1;
   clicks: Array<{ x: number; y: number }> = [];
-  /** Celda pulsada en cada clic (-1 si fuera de una tarjeta) */
+  /** Cell hit by each click (-1 if outside a card) */
   clickedCells: number[] = [];
   cursorPos = { x: 0, y: 0 };
   readonly levels: number[];
@@ -46,13 +46,13 @@ export class FakeGame implements ScanDriver {
     this.onAction = o.onAction;
   }
 
-  /** Índice de la celda bajo un punto de pantalla, o -1. */
+  /** Index of the cell under a screen point, or -1. */
   cellAt(x: number, y: number): number {
     const col = COLS.findIndex((cx) => Math.abs(cx - x) <= 70);
     if (col < 0 || y < TOP || y > BOTTOM) return -1;
     const contentY = y + this.offset - 140;
     const row = Math.floor(contentY / 212);
-    if (contentY - row * 212 > 175) return -1; // hueco entre filas
+    if (contentY - row * 212 > 175) return -1; // gap between rows
     const i = row * 6 + col;
     return i < this.levels.length ? i : -1;
   }
@@ -68,7 +68,7 @@ export class FakeGame implements ScanDriver {
           const filled = this.cellAt(x, y) >= 0 || Math.floor((cy - 140) / 212) * 6 < this.levels.length;
           v = filled ? 40 + (hash(x >> 3, cy >> 2) >> 1) : 20;
         } else if (x >= 1306 && y >= 108 && y < 918) {
-          v = this.selected < 0 ? 10 : (this.selected * 37) % 200 + 30; // panel de detalle
+          v = this.selected < 0 ? 10 : (this.selected * 37) % 200 + 30; // detail panel
         }
         data[i] = data[i + 1] = data[i + 2] = v;
         data[i + 3] = 255;
@@ -98,7 +98,7 @@ export class FakeGame implements ScanDriver {
     return this.cursorPos;
   }
 
-  /** Lo que "leería" el OCR: el echo seleccionado. */
+  /** What the OCR would "read": the selected echo. */
   recognizeSelected(img: RgbaImage) {
     const v = img.data[(500 * W + 1500) * 4];
     const idx = this.levels.findIndex((_, i) => (i * 37) % 200 + 30 === v);

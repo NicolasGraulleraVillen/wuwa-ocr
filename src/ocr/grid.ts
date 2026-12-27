@@ -1,17 +1,17 @@
-// Geometría de la cuadrícula de echoes y medida del desplazamiento al girar la
-// rueda del ratón.
+// Geometry of the echo grid, and measurement of how far it moves when the mouse
+// wheel is turned.
 //
-// Con la cuadrícula arriba del todo, la fila k tiene su centro en
-// firstRowCenterY + k * rowPitch. Tras desplazar, se mide cuánto se ha movido
-// el contenido comparando dos capturas, y se lleva la cuenta del desplazamiento
-// acumulado. Así no hace falta reconocer las tarjetas, que tienen arte variado.
+// With the grid scrolled to the top, row k is centred at
+// FIRST_ROW_CENTER_Y + k * ROW_PITCH. After scrolling, the movement of the content is
+// measured by comparing two captures, and the total offset is tracked. This way the
+// cards, which have very varied art, never need to be recognised.
 import { luminance, type RgbaImage } from "./image.ts";
 import { BASE_HEIGHT, BASE_WIDTH, GRID } from "./layout.ts";
 
-/** Centro de la imagen de la tarjeta de la primera fila con la cuadrícula arriba (px a 1080p). */
+/** Centre of the card image in the first row with the grid at the top (px at 1080p). */
 const FIRST_ROW_CENTER_Y = 212;
 const ROW_PITCH = 212;
-/** Media altura de la zona donde es seguro hacer clic dentro de la tarjeta. */
+/** Half height of the area of a card that is safe to click. */
 const CLICK_HALF_HEIGHT = 60;
 
 export interface GridGeometry {
@@ -23,7 +23,7 @@ export function geometryFor(img: { width: number; height: number }): GridGeometr
   return { scaleX: img.width / BASE_WIDTH, scaleY: img.height / BASE_HEIGHT };
 }
 
-/** Punto de clic (px de la captura) de la celda `index` con `offset` px (a 1080p) de desplazamiento. */
+/** Click point (capture px) of cell `index` with `offset` px (at 1080p) of scroll. */
 export function cellPoint(index: number, offset: number, g: GridGeometry): { x: number; y: number; visible: boolean } {
   const col = index % 6;
   const row = Math.floor(index / 6);
@@ -38,7 +38,7 @@ export function cellPoint(index: number, offset: number, g: GridGeometry): { x: 
   };
 }
 
-/** Columnas centrales de la cuadrícula en gris, reducidas para comparar rápido. */
+/** Central columns of the grid in grey, downsampled for fast comparison. */
 function gridStrip(img: RgbaImage): { w: number; h: number; px: Float32Array; scaleY: number } {
   const g = geometryFor(img);
   const x0 = Math.round(180 * g.scaleX);
@@ -59,15 +59,15 @@ function gridStrip(img: RgbaImage): { w: number; h: number; px: Float32Array; sc
 }
 
 export interface ShiftResult {
-  /** Desplazamiento del contenido hacia arriba, en px a 1080p (positivo = se bajó en la lista) */
+  /** How far the content moved up, in px at 1080p (positive = scrolled down the list) */
   shift: number;
-  /** Diferencia media en el mejor desplazamiento (bajo = fiable) */
+  /** Mean difference at the best shift (low = reliable) */
   error: number;
 }
 
 /**
- * Mide cuánto se movió el contenido de la cuadrícula entre dos capturas.
- * Busca el desplazamiento vertical s que mejor hace coincidir after[y] con before[y + s].
+ * Measures how far the grid content moved between two captures.
+ * Finds the vertical shift s that best matches after[y] with before[y + s].
  */
 export function measureShift(before: RgbaImage, after: RgbaImage, maxShift = 600): ShiftResult {
   const a = gridStrip(before);
@@ -86,7 +86,7 @@ export function measureShift(before: RgbaImage, after: RgbaImage, maxShift = 600
         n++;
       }
     }
-    // Exigir un solape mínimo para que no gane un desplazamiento enorme por azar.
+    // Require a minimum overlap so a huge shift cannot win by chance.
     if (n < (a.w / 2) * (a.h / rowStep) * 0.25) continue;
     const err = sum / n;
     if (err < best.err) best = { s, err };

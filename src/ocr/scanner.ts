@@ -1,44 +1,44 @@
-// Recorrido automático de la cuadrícula de echoes (criterios A1, A3, A6).
+// Automatic walk through the echo grid.
 //
-// 1. Sube la cuadrícula hasta arriba del todo con la rueda.
-// 2. Hace clic en cada celda en orden (6 columnas), espera a que el panel de
-//    detalle cambie y se estabilice y lo captura. Cada captura se lee mientras
-//    ya se hace clic en la siguiente celda.
-// 3. Cuando la siguiente fila no está a la vista, baja con la rueda y mide
-//    cuánto se ha movido el contenido para seguir sabiendo dónde está cada fila.
-// 4. Para en el primer echo que no está a +25 (no se importa), al final de la
-//    lista o cuando se cancela.
+// 1. Scroll the grid to the very top with the wheel.
+// 2. Click each cell in order (6 columns), wait for the detail panel to change and
+//    settle, and capture it. Each capture is read while the next cell is already
+//    being clicked.
+// 3. When the next row is not visible, scroll down and measure how far the content
+//    moved, to keep track of where each row is.
+// 4. Stop at the first echo that is not +25 (not imported), at the end of the list,
+//    or when cancelled.
 //
-// Solo se hacen clics y giros de rueda sueltos: nunca se deja un botón ni una
-// tecla pulsados, así que cancelar en cualquier punto no bloquea nada.
+// Only single clicks and wheel turns are sent: no button or key is ever held down,
+// so cancelling at any point leaves nothing stuck.
 import { cropRel, meanAbsDiff, type RgbaImage } from "./image.ts";
 import { cellPoint, geometryFor, measureShift } from "./grid.ts";
 import { DETAIL, GRID } from "./layout.ts";
 import type { OcrEcho } from "./recognize.ts";
 
 export interface ScanDriver {
-  /** Captura la ventana del juego. Las coordenadas de clic son relativas a esta captura. */
+  /** Captures the game window. Click coordinates are relative to this capture. */
   capture(): Promise<RgbaImage>;
   click(x: number, y: number): Promise<void>;
-  /** notches > 0 baja la lista, < 0 la sube */
+  /** notches > 0 scrolls the list down, < 0 up */
   scroll(x: number, y: number, notches: number): Promise<void>;
   sleep(ms: number): Promise<void>;
-  /** Posición actual del ratón, para cancelar si el usuario lo mueve (opcional). */
+  /** Current mouse position, to cancel if the user moves it (optional). */
   cursor?(): Promise<{ x: number; y: number }>;
-  /** true si el usuario pulsó la tecla de cancelar (Esc/F8) (opcional). */
+  /** true if the user pressed the cancel key (Esc/F8) (optional). */
   cancelRequested?(): Promise<boolean>;
-  /** Si el juego está en primer plano (opcional). Sin él no se hace ningún clic. */
+  /** Whether the game is in the foreground (optional). If it is not, nothing is clicked. */
   gameInForeground?(): Promise<{ ok: boolean; other?: string }>;
 }
 
 export type StopReason =
-  /** Encontró un echo que no está a +25 (A3) */
+  /** Found an echo that is not +25 */
   | "not-max-level"
   | "end-of-list"
   | "cancelled"
-  /** El usuario movió el ratón durante el recorrido */
+  /** The user moved the mouse during the scan */
   | "user-input"
-  /** El juego dejó de estar en primer plano: se para para no hacer clic en otra ventana */
+  /** The game left the foreground: stop so that no other window gets clicked */
   | "focus-lost"
   | "limit"
   | "error";
@@ -46,11 +46,11 @@ export type StopReason =
 export interface ScanResult {
   echoes: OcrEcho[];
   stopReason: StopReason;
-  /** Mensaje para el usuario, en inglés */
+  /** Message for the user, in English */
   message: string;
-  /** El echo en el que se paró (no importado), si aplica */
+  /** The echo where it stopped (not imported), if any */
   stopEcho?: OcrEcho;
-  /** true si se paró porque el juego no reaccionaba a los clics */
+  /** true if it stopped because the game did not react to clicks */
   clicksIgnored?: boolean;
 }
 
@@ -60,28 +60,28 @@ export interface ScanOptions {
   onEcho?(echo: OcrEcho, index: number): void;
   onStatus?(text: string): void;
   /**
-   * Importar también los echoes que no están a +25: no se para en el primero, se recorre
-   * toda la lista. Por defecto se para (la lista va ordenada por nivel y el usuario solo quiere los +25).
+   * Also import echoes that are not +25: walk the whole list instead of stopping at the
+   * first one. By default it stops (the list is sorted by level and only +25 are wanted).
    */
   includeLowLevel?: boolean;
-  /** Máximo de echoes a leer (por defecto 3000, el tope del inventario) */
+  /** Maximum number of echoes to read (default 3000, the inventory limit) */
   limit?: number;
-  /** Muescas de rueda por desplazamiento */
+  /** Wheel notches per scroll */
   scrollNotches?: number;
-  /** Espera tras un clic antes de la primera captura (ms) */
+  /** Wait after a click before the first capture (ms) */
   clickDelayMs?: number;
-  /** Espera entre capturas al comprobar que la pantalla está quieta (ms) */
+  /** Wait between captures when checking that the screen is still (ms) */
   settleMs?: number;
-  /** Lo mismo, para el panel de detalle tras un clic (ms) */
+  /** Same, for the detail panel after a click (ms) */
   detailSettleMs?: number;
   /**
-   * Cancelar si el usuario mueve el ratón más de esta distancia (px). Desactivado
-   * por defecto: algunos juegos recolocan el cursor solos y lo cancelaban al empezar.
+   * Cancel if the user moves the mouse further than this (px). Off by default:
+   * some games move the cursor on their own and that cancelled the scan at the start.
    */
   cursorTolerance?: number;
-  /** Registro detallado de cada paso (para diagnosticar) */
+  /** Detailed log of every step (for troubleshooting) */
   log?(text: string): void;
-  /** Recibe capturas clave (primera, donde se para) para guardarlas al diagnosticar */
+  /** Receives key captures (first one, where it stops) to save them when troubleshooting */
   onCapture?(label: string, img: RgbaImage): void;
 }
 
@@ -125,24 +125,24 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     if (driver.cursor && expectedCursor && Number.isFinite(cursorTolerance)) {
       const c = await driver.cursor();
       if (Math.hypot(c.x - expectedCursor.x, c.y - expectedCursor.y) > cursorTolerance) {
-        log(`Ratón en ${c.x},${c.y}, se esperaba en ${expectedCursor.x},${expectedCursor.y}`);
+        log(`Mouse at ${c.x},${c.y}, expected ${expectedCursor.x},${expectedCursor.y}`);
         throw new Cancelled("user-input");
       }
     }
   };
-  /** Antes de cada clic o giro de rueda: el juego tiene que estar delante. */
+  /** Before every click or wheel turn: the game must be in front. */
   const checkForeground = async () => {
     if (!driver.gameInForeground) return;
     const f = await driver.gameInForeground();
     if (!f.ok) {
-      log(`El juego no está en primer plano; delante: ${f.other ?? "?"}`);
+      log(`The game is not in the foreground; in front: ${f.other ?? "?"}`);
       throw new Cancelled("focus-lost", f.other ? ` Window in front: ${f.other}.` : "");
     }
   };
   const click = async (x: number, y: number) => {
     await check();
     await checkForeground();
-    log(`Clic en ${x},${y}`);
+    log(`Click at ${x},${y}`);
     await driver.click(x, y);
     expectedCursor = { x, y };
   };
@@ -151,12 +151,12 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     await checkForeground();
     const x = Math.round(GRID.scrollPoint.x * img.width);
     const y = Math.round(GRID.scrollPoint.y * img.height);
-    log(`Rueda ${notches} en ${x},${y}`);
+    log(`Wheel ${notches} at ${x},${y}`);
     await driver.scroll(x, y, notches);
     expectedCursor = { x, y };
   };
 
-  /** Captura cuando dos seguidas coinciden en la zona indicada (fin de animaciones). */
+  /** Capture once two in a row match in the given area (animations finished). */
   const settled = async (zone: (img: RgbaImage) => RgbaImage, maxTries = 12): Promise<RgbaImage> => {
     let prev = await driver.capture();
     for (let i = 0; i < maxTries; i++) {
@@ -168,8 +168,8 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     }
     return prev;
   };
-  // Solo las zonas de texto del panel: el modelo 3D del echo está animado y
-  // nunca se queda quieto, así que no sirve para saber si el panel cambió.
+  // Only the text areas of the panel: the echo's 3D model is animated and never
+  // stays still, so it cannot tell whether the panel changed.
   const detailZone = (img: RgbaImage): RgbaImage => {
     const parts = [DETAIL.name, DETAIL.levelAndSet, DETAIL.cost, DETAIL.statLabels, DETAIL.statValues].map((r) => cropRel(img, r));
     const w = Math.max(...parts.map((p) => p.width));
@@ -183,8 +183,8 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     return { width: w, height: h, data };
   };
   /**
-   * Captura tras un clic: el panel tiene que haber cambiado y estar quieto. Si sigue
-   * igual que antes un buen rato, se devuelve tal cual (el clic no llegó o no hay más).
+   * Capture after a click: the panel must have changed and be still. If it stays the
+   * same for a while, it is returned as is (the click did not arrive or there is nothing more).
    */
   const afterClick = async (before: RgbaImage | null): Promise<RgbaImage> => {
     let prev = await driver.capture();
@@ -203,30 +203,30 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
   const gridZone = (img: RgbaImage) => cropRel(img, { x: 0.09, y: GRID.visibleTop, w: 0.54, h: GRID.visibleBottom - GRID.visibleTop });
 
   let doubtCaptures = 0;
-  /** Lectura en marcha del último echo capturado. */
+  /** Read in progress of the last captured echo. */
   let pending: { read: Promise<OcrEcho>; img: RgbaImage; index: number } | null = null;
   const stop = (reason: StopReason, extra: Partial<ScanResult> = {}): ScanResult => ({ echoes, stopReason: reason, message: MESSAGES[reason], ...extra });
-  /** Espera la lectura pendiente y la apunta. Devuelve el resultado final si hay que parar en ella. */
+  /** Waits for the pending read and records it. Returns the final result if it must stop there. */
   const collect = async (): Promise<ScanResult | null> => {
     if (!pending) return null;
     const { read, img, index } = pending;
     pending = null;
     const echo = await read;
-    log(`Echo ${index + 1}: ${echo.name} +${echo.level} coste ${echo.cost}${echo.issues.length ? ` (dudas: ${echo.issues.join(" ")})` : ""}`);
+    log(`Echo ${index + 1}: ${echo.name} +${echo.level} cost ${echo.cost}${echo.issues.length ? ` (doubts: ${echo.issues.join(" ")})` : ""}`);
     if (index === 0 && echo.level === null && echo.cost === null) {
-      // Ni nivel ni coste: lo que hay delante no es el panel de un echo.
-      opts.onCapture?.("primer-echo-ilegible", img);
+      // Neither level nor cost: what is on screen is not an echo panel.
+      opts.onCapture?.("first-echo-unreadable", img);
       return stop("error", {
         message: "The echo panel was not recognized after the first click. Check that the game is on the Echoes screen, fullscreen or borderless, in 16:9.",
       });
     }
     if (echo.issues.length && doubtCaptures < 15) {
-      // Guardar algunas capturas de echoes dudosos para poder mejorar el OCR.
+      // Keep a few captures of doubtful echoes to help improve the OCR.
       doubtCaptures++;
-      opts.onCapture?.(`dudoso-${index + 1}`, img);
+      opts.onCapture?.(`doubtful-${index + 1}`, img);
     }
     if (echo.level !== 25 && !opts.includeLowLevel) {
-      opts.onCapture?.("parada", img);
+      opts.onCapture?.("stop", img);
       if (echo.level === null) echo.issues.push("Could not read the level; treated as not +25.");
       return stop("not-max-level", { stopEcho: echo });
     }
@@ -236,23 +236,23 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
   };
 
   try {
-    // Descartar pulsaciones de Esc/F8 anteriores al inicio.
+    // Discard Esc/F8 presses from before the start.
     await driver.cancelRequested?.();
-    // 1. Subir hasta arriba.
+    // 1. Scroll to the top.
     opts.onStatus?.("Scrolling to the top of the list…");
     let img = await settled(gridZone);
-    log(`Captura inicial ${img.width}x${img.height}`);
-    opts.onCapture?.("inicio", img);
+    log(`Initial capture ${img.width}x${img.height}`);
+    opts.onCapture?.("start", img);
     for (let i = 0; i < 300; i++) {
       await scroll(img, -10);
       const after = await settled(gridZone);
       const { shift } = measureShift(img, after);
-      log(`Subiendo: desplazamiento medido ${shift.toFixed(1)} px`);
+      log(`Scrolling up: measured shift ${shift.toFixed(1)} px`);
       img = after;
       if (Math.abs(shift) < 2) break;
     }
 
-    // 2-3. Recorrer celdas.
+    // 2-3. Walk through the cells.
     let offset = 0;
     let lastDetail: RgbaImage | null = null;
     for (let index = 0; index < limit; index++) {
@@ -262,7 +262,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
         await scroll(img, scrollNotches);
         const after = await settled(gridZone);
         const { shift } = measureShift(img, after);
-        log(`Bajando: desplazamiento medido ${shift.toFixed(1)} px (acumulado ${(offset + shift).toFixed(1)})`);
+        log(`Scrolling down: measured shift ${shift.toFixed(1)} px (total ${(offset + shift).toFixed(1)})`);
         img = after;
         if (shift < 2) {
           return (await collect()) ?? stop("end-of-list");
@@ -277,14 +277,14 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
       img = await afterClick(lastDetail);
       const unchanged = () => lastDetail !== null && meanAbsDiff(lastDetail, detailZone(img)) < 1;
       if (index > 0 && unchanged()) {
-        // El panel no cambió: o el clic no llegó, o cayó en una celda vacía. Se reintenta una vez.
-        log(`El panel no cambió tras el clic en la celda ${index + 1}; reintentando.`);
+        // The panel did not change: the click did not arrive or hit an empty cell. Retry once.
+        log(`The panel did not change after clicking cell ${index + 1}; retrying.`);
         await driver.sleep(300);
         await click(p.x, p.y);
         await driver.sleep(clickDelayMs + 200);
         img = await settled(detailZone);
         if (unchanged()) {
-          opts.onCapture?.("clic-sin-efecto", img);
+          opts.onCapture?.("click-had-no-effect", img);
           const stopped = await collect();
           if (stopped) return stopped;
           if (index === 1) {
@@ -304,9 +304,9 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
       const stopped = await collect();
       if (stopped) return stopped;
       const read = opts.recognize(img);
-      read.catch(() => undefined); // el error se recoge al esperar la lectura
+      read.catch(() => undefined); // the error is picked up when the read is awaited
       pending = { read, img, index };
-      // El primero se espera: confirma que delante está el panel de un echo.
+      // The first one is awaited: it confirms an echo panel is on screen.
       if (index === 0) {
         const first = await collect();
         if (first) return first;
@@ -315,7 +315,7 @@ export async function scanEchoes(driver: ScanDriver, opts: ScanOptions): Promise
     return (await collect()) ?? stop("limit");
   } catch (e) {
     if (e instanceof Cancelled) {
-      // El último echo ya estaba capturado: se termina de leer.
+      // The last echo was already captured: finish reading it.
       const stopped = await collect().catch(() => null);
       return stopped ?? stop(e.reason, { message: MESSAGES[e.reason] + e.detail });
     }

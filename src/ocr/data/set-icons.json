@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "description": "Plantillas de iconos de set de sonata para el OCR. Celda i de set-icons.png = names[i].",
-    "source": "Capturas del filtro de sonatas del cliente en español (samples/sets/filter_1..4.png)",
+    "description": "Sonata set icon templates for the OCR. Cell i of set-icons.png = names[i].",
+    "source": "Screenshots of the sonata filter in the Spanish client",
     "date": "2026-11-08",
     "cell": 32
   },

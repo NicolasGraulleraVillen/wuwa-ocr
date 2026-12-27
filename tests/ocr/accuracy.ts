@@ -1,4 +1,4 @@
-// Compara lo que lee el OCR con los valores transcritos a mano de las muestras.
+// Compares what the OCR reads with the values transcribed by hand for each sample.
 import { readFileSync } from "node:fs";
 import { decodePng, resize } from "../../src/ocr/image.ts";
 import type { TextEngine } from "../../src/ocr/engine.ts";
@@ -50,14 +50,14 @@ export async function runSample(s: ExpectedSample, engine: TextEngine, opts: Rec
   const ms = performance.now() - t0;
   const fields: FieldResult[] = [];
   const add = (field: string, expected: unknown, got: unknown) => fields.push({ field, expected, got, ok: same(expected, got) });
-  add("nombre", s.name, echo.name);
-  add("nivel", s.level, echo.level);
-  add("coste", s.cost, echo.cost);
+  add("name", s.name, echo.name);
+  add("level", s.level, echo.level);
+  add("cost", s.cost, echo.cost);
   add("set", s.set, echo.set);
-  add("principal", roll(s.main), roll(echo.main));
-  add("secundaria", roll(s.secondary), roll(echo.secondary));
+  add("main", roll(s.main), roll(echo.main));
+  add("secondary", roll(s.secondary), roll(echo.secondary));
   const n = Math.max(s.subs.length, echo.subs.length);
   for (let i = 0; i < n; i++) add(`sub ${i + 1}`, roll(s.subs[i] ?? null), roll(echo.subs[i] ?? null));
-  add("equipado", s.equippedBy, echo.equippedBy);
+  add("equipped", s.equippedBy, echo.equippedBy);
   return { file: s.file, fields, echo, ms };
 }

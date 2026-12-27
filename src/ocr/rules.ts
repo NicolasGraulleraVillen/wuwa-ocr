@@ -1,6 +1,6 @@
-// Reglas de echoes 5★ para validar lecturas del OCR (criterio A4).
-// Los valores salen de src/data/game/echo-stats.json (datamine 3.7 + tabla
-// oficial KR de subestadísticas), los mismos datos que usa el optimizer.
+// Rules for 5★ echoes, used to validate OCR readings.
+// Values come from src/data/game/echo-stats.json (datamine plus the official
+// substat table).
 import type { StatRoll, StatType } from "../domain/models/stat.ts";
 import echoStats from "../data/game/echo-stats.json" with { type: "json" };
 
@@ -14,7 +14,7 @@ interface MainDef {
 
 const mains = echoStats.mainStats as unknown as Record<string, { primary: MainDef[]; secondary: MainDef }>;
 
-/** Valores del main primario por nivel (byLevel[n] = valor a +n). */
+/** Primary main stat values by level (byLevel[n] = value at +n). */
 export function primaryByLevel(cost: Cost, stat: StatType): number[] | null {
   return mains[cost]?.primary.find((m) => m.stat === stat)?.byLevel ?? null;
 }
@@ -23,7 +23,7 @@ function secondaryDef(cost: Cost): MainDef {
   return mains[cost].secondary;
 }
 
-/** Valores posibles de cada sub stat. */
+/** Possible values of each substat. */
 const SUB_VALUES: Partial<Record<StatType, readonly number[]>> = Object.fromEntries(
   (echoStats.subStats as Array<{ stat: StatType; values: number[] }>).map((s) => [s.stat, s.values]),
 );
@@ -32,7 +32,7 @@ const subCountForLevel = (level: number) => Math.floor(level / 5);
 
 const isPercentStat = (s: StatType) => !["HP", "ATK", "DEF"].includes(s);
 
-/** Tolerancia: el juego muestra % con un decimal y planos sin decimales. */
+/** Tolerance: the game shows percentages with one decimal and flat values with none. */
 function close(a: number, b: number, percent: boolean): boolean {
   return Math.abs(a - b) <= (percent ? 0.0006 : 1.01);
 }
@@ -45,7 +45,7 @@ export interface EchoToValidate {
   subs: Array<StatRoll | null>;
 }
 
-/** Devuelve la lista de problemas (vacía si todo cuadra). */
+/** Returns the list of problems (empty when everything matches). */
 export function validateEcho(e: EchoToValidate): string[] {
   const issues: string[] = [];
   if (e.level === null) issues.push("Could not read the level.");

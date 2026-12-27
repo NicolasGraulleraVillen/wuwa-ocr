@@ -1,13 +1,13 @@
-// Formato del fichero que guarda el programa de OCR: el mismo que exporta la web
-// (datos de usuario con schemaVersion), así que se importa con «Importar fichero».
+// Format of the file the OCR saves: the same one the website exports (user data with
+// schemaVersion), so it is imported with "Import file".
 import type { ImportedEcho } from "../src/ocr/importer.ts";
 
-/** Debe coincidir con la versión de datos que importa la web del optimizer. */
+/** Must match the data version the optimizer website imports. */
 export const SCHEMA_VERSION = 1;
 
 export interface OcrExport {
   schemaVersion: number;
-  /** Para que la web sepa que viene del OCR y pueda fusionar en vez de sustituir. */
+  /** Tells the website the file comes from the OCR, so it merges instead of replacing. */
   source: "wuwa-ocr";
   exportedAt: string;
   echoes: ImportedEcho[];
@@ -30,7 +30,7 @@ export function buildExport(echoes: ImportedEcho[], now = new Date()): OcrExport
   };
 }
 
-/** Nombre de fichero con fecha, sin caracteres que Windows no admite. */
+/** File name with the date, without characters Windows does not allow. */
 export function exportFileName(now = new Date()): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return `echoes-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}_${p(now.getHours())}${p(now.getMinutes())}.json`;

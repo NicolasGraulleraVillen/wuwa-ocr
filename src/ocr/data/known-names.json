@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "description": "Nombres en español de echoes y personajes (cliente Global) para corregir lecturas del OCR.",
+    "description": "Spanish names of echoes and characters (Global client), used to correct OCR readings.",
     "source": "https://github.com/Arikatsu/WutheringWaves_Data/tree/3.7 (phantomitem.json, roleinfo.json, Textmaps/es)",
     "retrieved": "2026-11-08",
     "gameVersion": "3.7.0",
-    "generatedBy": "scripts/ocr/extract-known-names.ts"
+    "generatedBy": "extraction script of the WuWa optimizer project (not part of this repository)"
   },
   "echoes": [
     "Abominación Mecánica",

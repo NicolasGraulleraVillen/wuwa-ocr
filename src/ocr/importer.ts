@@ -1,5 +1,5 @@
-// Punto de entrada del OCR para la app: busca el juego, recorre los echoes y
-// devuelve el resultado listo para guardar en el inventario.
+// OCR entry point: finds the game, walks through the echoes and returns the result
+// ready to be saved.
 import type { EchoInstance } from "../domain/models/echo.ts";
 import sonataSets from "../data/game/sonata-sets.json" with { type: "json" };
 import { loadSetIconMatcher } from "./assets.ts";
@@ -11,18 +11,18 @@ import { scanEchoes, type ScanDriver, type ScanResult } from "./scanner.ts";
 import { cropRel, type RgbaImage } from "./image.ts";
 import { DETAIL } from "./layout.ts";
 
-/** Echo importado: el modelo del inventario más los datos que da la pantalla. */
+/** Imported echo: the inventory model plus what the screen shows. */
 export interface ImportedEcho extends EchoInstance {
   name: string;
   equippedBy: string | null;
-  /** true si alguna lectura no cuadra con los datos del juego: el usuario debe revisarlo */
+  /** true when a reading does not match the game data: the user should review it */
   doubtful: boolean;
   issues: string[];
 }
 
 export interface ImportResult extends ScanResult {
   imported: ImportedEcho[];
-  /** El juego tiene permisos de administrador y este programa no: hay que abrirlo como administrador */
+  /** The game runs as administrator and this program does not: it must be run as administrator */
   needsAdmin?: boolean;
 }
 
@@ -38,23 +38,21 @@ const ADMIN_MESSAGE =
   "The game is running as administrator (usually because the launcher opens it that way) and Windows does not let another program click on it without the same permissions. Run this program as administrator (right click → Run as administrator) and try again.";
 
 export interface ImportOptions {
-  /** Idioma del juego (por defecto, español) */
+  /** Game language (default: Spanish) */
   lang?: GameLang;
   signal?: AbortSignal;
   onStatus?(text: string): void;
   onEcho?(echo: ImportedEcho, index: number): void;
-  /** Por defecto, el driver de Windows */
+  /** Default: the Windows driver */
   driver?: GameDriver;
   engine?: TextEngine;
-  /** Registro detallado de cada paso */
+  /** Detailed log of every step */
   log?(text: string): void;
-  /** Capturas clave para diagnosticar (primera, donde se para, pantalla no reconocida) */
+  /** Key captures for troubleshooting (first one, where it stops, unrecognised screen) */
   onCapture?(label: string, img: RgbaImage): void;
-  /** Se llama cuando el juego ya está delante (p. ej. para minimizar la app sin quitarle el foco al juego) */
-  onGameFocused?(): void;
-  /** Importar también los echoes que no están a +25 (por defecto se para en el primero) */
+  /** Also import echoes that are not +25 (by default it stops at the first one) */
   includeLowLevel?: boolean;
-  /** Segundos que se espera a que el juego esté en primer plano */
+  /** Seconds to wait for the game to come to the foreground */
   focusTimeoutSec?: number;
 }
 
@@ -94,7 +92,7 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
   try {
     driver = opts.driver ?? (await (await import("./platform/windows.ts")).createWindowsDriver());
   } catch (e) {
-    log(`Error al lanzar el ayudante de Windows: ${(e as Error).stack ?? e}`);
+    log(`Could not start the Windows helper: ${(e as Error).stack ?? e}`);
     return fail(`Could not start screen and mouse control (PowerShell): ${(e as Error).message}`);
   }
   let engine: TextEngine | null = null;
@@ -106,21 +104,21 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
     const setMatcher = loadSetIconMatcher();
 
     const game = await driver.findGame();
-    log(`Ventana del juego: ${game ? `${game.width}x${game.height}` : "no encontrada"}`);
+    log(`Game window: ${game ? `${game.width}x${game.height}` : "not found"}`);
     if (!game) return fail("Wuthering Waves window not found. Open the game on the Echoes screen and try again.");
     if (Math.abs(game.width / game.height - 16 / 9) > 0.02) {
       return fail(`The game is at ${game.width}x${game.height}; the OCR needs a 16:9 resolution (e.g. 1920x1080).`);
     }
 
-    // Si el juego tiene permisos de administrador y nosotros no, Windows descarta
-    // nuestros clics en silencio: avisar antes de empezar.
+    // If the game runs as administrator and we do not, Windows silently drops our
+    // clicks: warn before starting.
     const elev = await driver.elevation?.();
     if (elev) {
-      log(`Permisos de administrador: este programa=${elev.self}, juego=${elev.game}`);
-      if (elev.game === "si" && elev.self !== "si") return { ...fail(ADMIN_MESSAGE), needsAdmin: true };
+      log(`Administrator rights: this program=${elev.self}, game=${elev.game}`);
+      if (elev.game === "yes" && elev.self !== "yes") return { ...fail(ADMIN_MESSAGE), needsAdmin: true };
     }
 
-    // Traer el juego al frente y esperar a que lo esté: nunca se hace clic en otra ventana.
+    // Bring the game to the front and wait for it: never click on another window.
     say("Switching to the game…");
     await driver.focusGame();
     if (driver.gameInForeground) {
@@ -130,23 +128,22 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
       while (!f.ok) {
         if (opts.signal?.aborted || (await driver.cancelRequested?.())) return fail("Cancelled before starting.");
         if (Date.now() > deadline) {
-          log(`El juego no llegó a primer plano; delante: ${f.other ?? "?"}`);
+          log(`The game never came to the foreground; in front: ${f.other ?? "?"}`);
           return fail(`The game did not come to the foreground${f.other ? ` (in front: ${f.other})` : ""}. Open the game, leave the Echoes screen visible and try again.`);
         }
         await driver.sleep(250);
         f = await driver.gameInForeground();
       }
     }
-    log("El juego está en primer plano.");
-    opts.onGameFocused?.();
+    log("The game is in the foreground.");
     await driver.sleep(600);
 
-    // Comprobar que se ve la pantalla de Echoes antes de hacer ningún clic.
+    // Make sure the Echoes screen is visible before clicking anything.
     const first = await driver.capture();
     const costText = await ocr.readLine(cropRel(first, DETAIL.cost), "short");
-    log(`Comprobación de pantalla: zona de coste = "${costText}"`);
+    log(`Screen check: cost area = "${costText}"`);
     if (!/COST/i.test(costText.replace(/\s/g, ""))) {
-      opts.onCapture?.("pantalla-no-reconocida", first);
+      opts.onCapture?.("screen-not-recognized", first);
       return fail("The Echoes screen is not visible in the game (no \"COST\" on the right panel). Open Echoes with an echo selected, in 16:9, fullscreen or borderless, and try again.");
     }
 
@@ -167,9 +164,9 @@ export async function importEchoesFromGame(opts: ImportOptions = {}): Promise<Im
     });
     const doubtful = imported.filter((e) => e.doubtful).length;
     const summary = `${imported.length} echoes read${doubtful ? `, ${doubtful} to review` : ""}.`;
-    log(`Fin: ${result.stopReason} · ${result.message} · ${summary}`);
-    if (result.clicksIgnored && elev?.self !== "si") {
-      // Los clics no llegaron: casi siempre es por permisos.
+    log(`End: ${result.stopReason} · ${result.message} · ${summary}`);
+    if (result.clicksIgnored && elev?.self !== "yes") {
+      // The clicks did not arrive: almost always a permissions problem.
       return { ...result, imported, needsAdmin: true, message: `${ADMIN_MESSAGE} ${summary}` };
     }
     return { ...result, imported, message: `${result.message} ${summary}` };

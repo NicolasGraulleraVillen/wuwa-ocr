@@ -4,8 +4,8 @@
     "sourceFiles": ["BinData/phantom/phantomfettergroup.json","BinData/phantom/phantomfetter.json","Textmaps/{es,en}/multi_text/MultiText.json"],
     "retrieved": "2026-12-22",
     "gameVersion": "4.0.0",
-    "generatedBy": "scripts/data/extract.mjs",
-    "notes": "stats = bonos permanentes. Los efectos condicionales (hasConditionalEffect) se modelan a mano en sonata-conditional.json."
+    "generatedBy": "extraction script of the WuWa optimizer project (not part of this repository)",
+    "notes": "stats = permanent bonuses of the set."
   },
   "sets": [
     {

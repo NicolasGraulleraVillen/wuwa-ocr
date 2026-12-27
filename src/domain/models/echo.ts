@@ -2,33 +2,17 @@ import type { StatRoll } from "./stat.ts";
 
 export type EchoCost = 1 | 3 | 4;
 
-export interface SetBonus {
-  mechanicId: string;
-  params: Record<string, number>;
-}
-
-export interface SetBonusTier {
-  pieceCount: 2 | 3 | 5;
-  bonus: SetBonus;
-}
-
-export interface EchoSetDef {
-  id: string;
-  name: string;
-  bonuses: SetBonusTier[];
-}
-
+/** An echo as it is written to the export file. */
 export interface EchoInstance {
   instanceId: string;
-  /** Nombre del echo (p. ej. "Polilla de Vacío"). Dos copias del mismo nombre solo cuentan una vez para el set. */
+  /** Echo name (e.g. "Polilla de Vacío"). */
   name?: string;
-  /** Personaje que lo lleva equipado, si lo hay. */
+  /** Character that has it equipped, if any. */
   equippedBy?: string | null;
-  /** Lectura del OCR que no cuadra con los datos del juego: pendiente de revisar. */
+  /** A reading that does not match the game data: pending review. */
   doubtful?: boolean;
   issues?: string[];
-  locked?: boolean;
-  /** Referencia a EchoSetDef.id — catálogo, no se embebe el set completo */
+  /** Sonata set id (see src/data/game/sonata-sets.json). */
   setId: string;
   cost: EchoCost;
   level: number;

@@ -1,4 +1,4 @@
-// Lectura completa de un echo: texto + set por icono + validación.
+// Full reading of an echo: text + set from its icon + validation.
 import { englishEcho, englishSet } from "./english.ts";
 import type { StatRoll } from "../domain/models/stat.ts";
 import type { TextEngine } from "./engine.ts";
@@ -14,33 +14,33 @@ export interface OcrEcho {
   name: string;
   level: number | null;
   cost: Cost | null;
-  /** Nombre del set en el cliente español */
+  /** Set name as in the Spanish client */
   set: string | null;
   main: StatRoll | null;
   secondary: StatRoll | null;
   subs: StatRoll[];
   equippedBy: string | null;
-  /** Problemas detectados. Si hay alguno, el echo se marca como dudoso para revisarlo. */
+  /** Problems found. If there are any, the echo is marked as doubtful for review. */
   issues: string[];
   doubtful: boolean;
   raw: Omit<RawEchoReading, "setIcon">;
 }
 
 export interface RecognizeOptions {
-  /** Idioma del juego (por defecto, español) */
+  /** Game language (default: Spanish) */
   lang?: GameLang;
-  /** Traducción al español de lo leído en otro idioma */
+  /** Translation to Spanish of what was read in another language */
   translate?: Pick<LanguageNames, "toSpanishEcho" | "toSpanishCharacter">;
   setMatcher?: SetIconMatcher;
-  /** Nombres de echoes conocidos (de los datos del juego), para corregir el nombre leído */
+  /** Known echo names (from the game data), to correct the name that was read */
   knownEchoNames?: string[];
-  /** Catálogo de echoes (nombre, coste y sets posibles) para afinar el nombre y validar el set. */
+  /** Echo catalog (name, cost and possible sets) to refine the name and validate the set. */
   echoCatalog?: { name: string; cost: number; sets: string[] }[];
-  /** Nombres de personajes conocidos, para corregir "En uso: ..." */
+  /** Known character names, to correct "En uso: ..." */
   knownCharacters?: string[];
 }
 
-/** Umbrales de confianza */
+/** Confidence thresholds */
 const LIMITS = {
   minLabelScore: 0.75,
   minNameScore: 0.7,
@@ -49,10 +49,10 @@ const LIMITS = {
 };
 
 /**
- * Corrige un nombre con la lista de nombres conocidos. Además del nombre entero,
- * se compara cada tramo de palabras seguidas de lo leído con cada nombre, porque a
- * veces el arte del echo añade letras sueltas al principio o al final ("Snip Snap Na EA").
- * Con `prefer`, si varios nombres empatan se queda con uno que cumpla la condición.
+ * Corrects a name using the list of known names. Besides the whole name, every run
+ * of consecutive words of the reading is compared with each name, because the echo
+ * art sometimes adds stray letters at the start or end ("Snip Snap Na EA").
+ * With `prefer`, ties are broken in favour of a name that satisfies it.
  */
 export function snapName(raw: string, known: string[] | undefined, prefer?: (name: string) => boolean): string | null {
   if (!known?.length || !raw) return null;
@@ -65,7 +65,7 @@ export function snapName(raw: string, known: string[] | undefined, prefer?: (nam
       for (let j = i + 1; j <= words.length; j++) {
         if (i === 0 && j === words.length) continue;
         const part = words.slice(i, j).join(" ");
-        // Solo tramos de longitud parecida al nombre, para no aceptar cualquier palabra suelta.
+        // Only runs of a length close to the name, so that any stray word is not accepted.
         if (normalize(part).length >= Math.max(Math.min(4, nk), nk * 0.8)) score = Math.max(score, similarity(part, k));
       }
     }
@@ -76,9 +76,9 @@ export function snapName(raw: string, known: string[] | undefined, prefer?: (nam
 }
 
 /**
- * Nombre del echo: primero entre los del coste leído (así "León Neblinoso: Cabeza", de coste 1,
- * no se confunde con "León Neblinoso", de coste 3, cuando el título sale cortado) y si no, entre todos.
- * Con el set leído, entre nombres igual de buenos se prefiere uno en el que ese set sea posible.
+ * Echo name: first among those with the cost that was read (so "León Neblinoso: Cabeza", cost 1,
+ * is not confused with "León Neblinoso", cost 3, when the title is cut off), otherwise among all.
+ * With a set that was read, among equally good names one where that set is possible wins.
  */
 export function pickEchoName(
   raw: string,
@@ -91,7 +91,7 @@ export function pickEchoName(
   const prefer = set ? (n: string) => catalog.some((e) => e.name === n && e.sets.includes(set)) : undefined;
   const direct = sameCost.length ? snapName(raw, sameCost, prefer) : null;
   if (direct) return direct;
-  // Título cortado: lo leído es el principio de un nombre de ese coste ("León Neblinoso" → "León Neblinoso: Cabeza").
+  // Cut-off title: the reading is the start of a name of that cost ("León Neblinoso" → "León Neblinoso: Cabeza").
   const head = normalize(raw);
   if (head.length >= 6) {
     const byPrefix = sameCost.filter((k) => normalize(k).startsWith(head));
@@ -136,14 +136,14 @@ export async function recognizeEcho(img: RgbaImage, engine: TextEngine, opts: Re
   if (name && opts.echoCatalog) {
     const entry = opts.echoCatalog.find((e) => e.name === name);
     if (entry && raw.cost && entry.cost !== raw.cost) issues.push(`${englishEcho(name)} is a cost ${entry.cost} echo, but cost ${raw.cost} was read.`);
-    // Nombre y set tienen que encajar según el catálogo (O1: nombre; O2: set).
+    // Name and set must agree with the catalog (first fix the name, then the set).
     const fixed = reconcileNameAndSet({ name, cost: raw.cost, set, ranked, catalog: opts.echoCatalog });
     name = fixed.name;
     set = fixed.set;
     issues.push(...fixed.issues);
   }
   if (!name) issues.push("Could not read the name.");
-  // El Errante puede llevar el apodo del jugador: si no coincide, se deja lo leído.
+  // The Rover may show the player's nickname: if it matches nobody, keep what was read.
   const equippedBy = raw.equippedBy ? (snapName(raw.equippedBy, opts.knownCharacters) ?? raw.equippedBy) : null;
 
   const main = mainLine?.stat ?? null;

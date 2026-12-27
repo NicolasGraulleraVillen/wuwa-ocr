@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "description": "Valores esperados (transcritos a mano) de cada captura de muestra, para medir la precisión del OCR (criterio A5).",
+    "description": "Expected values (transcribed by hand) of each sample capture, to measure OCR accuracy.",
     "language": "es",
-    "note": "Las capturas no son exactamente 1920x1080 (recortes de 1913x1076 a 1919x1079): el OCR debe usar coordenadas relativas o anclas, no píxeles fijos.",
-    "set": "Nombre del set según el icono, comprobado a ojo contra samples/sets/filter_*.png."
+    "note": "Captures are not exactly 1920x1080 (crops from 1913x1076 to 1919x1079): the OCR must use relative coordinates, not fixed pixels.",
+    "set": "Set name according to the icon, checked by eye."
   },
   "samples": [
     {

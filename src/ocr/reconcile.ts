@@ -1,12 +1,12 @@
-// Coherencia entre nombre, coste y set según el catálogo de echoes (O1 y O2).
+// Consistency of name, cost and set according to the echo catalog.
 //
-// De los tres datos, el icono del set es el más fiable y el título el menos (el arte
-// lo corta o le añade letras). Si no encajan, se corrige primero el nombre y, si no hay
-// otro echo que encaje, el set.
+// Of the three, the set icon is the most reliable and the title the least (the art
+// cuts it or adds letters). When they disagree, the name is fixed first and, if no
+// other echo fits, the set.
 
 import { englishEcho, englishSet } from "./english.ts";
 
-/** Los avisos van en inglés aunque el juego (y las plantillas de set) estén en español. */
+/** Warnings are in English even when the game (and the set templates) are in Spanish. */
 export interface CatalogEntry {
   name: string;
   cost: number;
@@ -21,9 +21,9 @@ export interface RankedSet {
 export interface ReconcileInput {
   name: string;
   cost: number | null;
-  /** Set leído del icono (el más parecido), o null si no se vio el icono */
+  /** Set read from the icon (closest match), or null when the icon was not seen */
   set: string | null;
-  /** Plantillas ordenadas de la más a la menos parecida (vacío si no hay) */
+  /** Templates sorted from most to least similar (empty if there are none) */
   ranked: RankedSet[];
   catalog: CatalogEntry[];
 }
@@ -31,14 +31,14 @@ export interface ReconcileInput {
 export interface ReconcileResult {
   name: string;
   set: string | null;
-  /** Avisos para el usuario; si hay alguno, el echo se marca como dudoso */
+  /** Warnings for the user; if there are any, the echo is marked as doubtful */
   issues: string[];
 }
 
-/** «Fantasma: Constructo Guardia» → «Constructo Guardia». */
+/** "Fantasma: Constructo Guardia" → "Constructo Guardia". */
 const baseEchoName = (name: string) => name.replace(/^(Fantasma|Pesadilla|Phantom|Nightmare):\s*/i, "");
 
-/** Otros echoes con el mismo nombre base y coste («X» frente a «Fantasma: X»). */
+/** Other echoes with the same base name and cost ("X" versus "Fantasma: X"). */
 function nameVariants(entry: CatalogEntry, catalog: CatalogEntry[]): CatalogEntry[] {
   const base = baseEchoName(entry.name);
   return catalog.filter((e) => e !== entry && e.name !== entry.name && e.cost === entry.cost && baseEchoName(e.name) === base);
@@ -53,12 +53,12 @@ export function reconcileNameAndSet(input: ReconcileInput): ReconcileResult {
   const entry = same.find((e) => input.cost === null || e.cost === input.cost) ?? same[0];
   if (!entry) return { name, set, issues };
 
-  /** Sets posibles que además tienen plantilla de icono (si no hay plantillas, todos). */
+  /** Possible sets that also have an icon template (all of them if there are no templates). */
   const options = (e: CatalogEntry) => (ranked.length ? e.sets.filter((s) => ranked.some((r) => r.name === s)) : e.sets);
   const distanceOf = (s: string) => ranked.find((r) => r.name === s)?.distance ?? Infinity;
 
   if (set === null) {
-    // Sin icono: si el echo solo puede tener un set, se deduce.
+    // No icon: if the echo can only have one set, assume it.
     if (entry.sets.length === 1) {
       set = entry.sets[0];
       issues.push(`Set icon not visible: assumed "${englishSet(set)}", the only one possible for ${englishEcho(name)}.`);
@@ -67,14 +67,14 @@ export function reconcileNameAndSet(input: ReconcileInput): ReconcileResult {
   }
   if (entry.sets.includes(set)) return { name, set, issues };
 
-  // O1: el nombre está mal (p. ej. «Fantasma:» de más o de menos) si otra variante encaja con el set.
+  // The name may be wrong (e.g. a missing or extra "Fantasma:") if another variant fits the set.
   const alt = nameVariants(entry, catalog).find((v) => v.sets.includes(set!));
   if (alt) {
     issues.push(`Name corrected from the set: "${englishEcho(name)}" → "${englishEcho(alt.name)}" (the ${englishSet(set)} set is not possible for "${englishEcho(name)}").`);
     return { name: alt.name, set, issues };
   }
 
-  // O2: el icono da un set imposible para este echo: se elige entre los posibles.
+  // The icon gives a set this echo cannot have: pick among the possible ones.
   const opts = options(entry);
   if (opts.length === 1) {
     issues.push(`Set corrected: the icon looked like "${englishSet(set)}", impossible for ${englishEcho(name)}; using "${englishSet(opts[0])}", the only possible one.`);

@@ -1,4 +1,4 @@
-// Juego en inglés, sobre una captura real (UID tapado; la franja superior, que venía recortada, va en negro).
+// English game, on a real capture (UID blacked out; the cut top strip is filled in black).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadSetIconMatcher } from "../../src/ocr/assets.ts";
@@ -9,8 +9,8 @@ import { loadNames } from "../../src/ocr/language.ts";
 import { isSectionTitle, parseEquipped } from "../../src/ocr/readEcho.ts";
 import { recognizeEcho } from "../../src/ocr/recognize.ts";
 
-describe("juego en inglés", () => {
-  it("entiende las etiquetas, el título de sección y «Equipped by»", () => {
+describe("game in English", () => {
+  it("understands the labels, the section title and \"Equipped by\"", () => {
     expect(matchLabel(">> Crit. DMG", "en")?.item.percent).toBe("CRIT_DAMAGE");
     expect(matchLabel("Glacio DMG Bonus", "en")?.item.element).toBe("GLACIO");
     expect(matchLabel("Resonance Liberation DMG Bonus", "en")?.item.percent).toBe("RESONANCE_LIBERATION_DMG_BONUS");
@@ -20,7 +20,7 @@ describe("juego en inglés", () => {
     expect(parseEquipped("Jiyan Equipped", "en")).toBe("Jiyan");
   });
 
-  it("lee la captura y devuelve los nombres en español, que es lo que importa la web", async () => {
+  it("reads the capture and returns Spanish names, which is what the website imports", async () => {
     const engine = await createTesseractEngine({ lang: "en" });
     const names = loadNames("en");
     const img = decodePng(readFileSync(new URL("../../samples/ocr-en/echo_cost4_pavilion_25.png", import.meta.url)));

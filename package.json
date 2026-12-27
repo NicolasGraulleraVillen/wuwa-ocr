@@ -3,14 +3,23 @@
   "private": true,
   "version": "0.8.0",
   "type": "module",
-  "description": "Lee los echoes de Wuthering Waves de la pantalla y los exporta a un fichero .json",
+  "description": "Reads your Wuthering Waves echoes from the game screen and exports them to a .json file",
   "author": "gravyy",
+  "homepage": "https://github.com/NicolasGraulleraVillen/wuwa-ocr#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NicolasGraulleraVillen/wuwa-ocr.git"
+  },
+  "bugs": "https://github.com/NicolasGraulleraVillen/wuwa-ocr/issues",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc",
     "build": "node ocr-app/build.mjs",
     "start": "node ocr-app/main.ts",
-    "accuracy": "node scripts/ocr/measure-accuracy.ts"
+    "accuracy": "node scripts/measure-accuracy.ts"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",

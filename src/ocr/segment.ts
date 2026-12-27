@@ -1,10 +1,10 @@
-// Segmentación por proyecciones: encuentra filas y columnas de píxeles claros
-// (texto o iconos claros sobre fondo oscuro).
+// Projection based segmentation: finds rows and columns of light pixels
+// (light text or icons on a dark background).
 import { luminance, type RgbaImage } from "./image.ts";
 
 export interface Band {
   start: number;
-  /** exclusivo */
+  /** exclusive */
   end: number;
 }
 
@@ -36,7 +36,7 @@ function bandsFromProfile(profile: number[], minCount: number, maxGap: number, m
   return merged.filter((b) => b.end - b.start >= minSize);
 }
 
-/** Bandas horizontales (filas de texto). */
+/** Horizontal bands (text rows). */
 export function rowBands(
   img: RgbaImage,
   opts: { minLum?: number; minCount?: number; maxGap?: number; minHeight?: number } = {},
@@ -52,7 +52,7 @@ export function rowBands(
   return bandsFromProfile(profile, minCount, maxGap, minHeight);
 }
 
-/** Bandas verticales (glifos o bloques separados por huecos). */
+/** Vertical bands (glyphs or blocks separated by gaps). */
 export function columnBands(
   img: RgbaImage,
   opts: { minLum?: number; minCount?: number; maxGap?: number; minWidth?: number } = {},

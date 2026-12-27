@@ -1,5 +1,5 @@
-// Punto de entrada del .exe (Node SEA): deja los recursos embebidos en una carpeta de caché
-// la primera vez (o al cambiar de versión) y ejecuta desde ahí el programa.
+// Entry point of the .exe (Node SEA): extracts the embedded resources to a cache folder
+// the first time (or when the version changes) and runs the program from there.
 const sea = require("node:sea");
 const fs = require("node:fs");
 const os = require("node:os");

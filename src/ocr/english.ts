@@ -1,5 +1,5 @@
-// Nombres en inglés para lo que se muestra en la consola y en los avisos.
-// Si el nombre ya está en inglés (o no se conoce), se devuelve tal cual.
+// English names for what is shown in the console and in warnings.
+// A name that is already English (or unknown) is returned as is.
 import echoList from "../data/game/echoes.json" with { type: "json" };
 import sonataSets from "../data/game/sonata-sets.json" with { type: "json" };
 

@@ -63,11 +63,13 @@ This is a fan project, not affiliated with or endorsed by Kuro Games. Automating
 
 ## Development
 
+Want to report a bug or send a pull request? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 You need Node.js 24.
 
 ```bash
 npm install
-npm test          # tests with sample screenshots (accuracy in docs/ocr/ACCURACY.md)
+npm test          # tests with sample screenshots (accuracy in docs/ACCURACY.md)
 npm run typecheck
 npm run build     # on Windows, creates dist-ocr/WuWa-OCR.zip
 ```

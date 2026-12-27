@@ -1,20 +1,20 @@
-// Traducción de las etiquetas del juego (cliente en español) a StatType, con
-// coincidencia aproximada para tolerar errores del OCR.
+// Maps the game's stat labels to StatType, with fuzzy matching to tolerate
+// OCR mistakes.
 import type { Element, StatType } from "../domain/models/stat.ts";
 
 import type { GameLang } from "./language.ts";
 
 export interface LabelDef {
-  /** Texto tal como lo muestra el juego */
+  /** Text exactly as the game shows it */
   text: string;
-  /** Stat si el valor es plano (sin %) */
+  /** Stat when the value is flat (no %) */
   flat?: StatType;
-  /** Stat si el valor lleva % */
+  /** Stat when the value has a % */
   percent?: StatType;
   element?: Element;
 }
 
-/** Nombres de elemento en el cliente español. "Gelio" se acepta como alias de Glacio. */
+/** Element names in the Spanish client. "Gelio" is accepted as an alias of Glacio. */
 const ELEMENTS: Array<[string, Element]> = [
   ["Aero", "AERO"],
   ["Electro", "ELECTRO"],
@@ -44,7 +44,7 @@ export const STAT_LABELS: LabelDef[] = [
   })),
 ];
 
-/** Etiquetas del cliente en inglés (Textmaps/en del datamine). */
+/** Labels of the English client (Textmaps/en of the datamine). */
 const STAT_LABELS_EN: LabelDef[] = [
   { text: "HP", flat: "HP", percent: "HP_PERCENT" },
   { text: "ATK", flat: "ATK", percent: "ATK_PERCENT" },
@@ -64,13 +64,13 @@ const STAT_LABELS_EN: LabelDef[] = [
   })),
 ];
 
-/** Primera palabra de cada etiqueta, para saltar la basura que deja el icono. */
+/** First word of each label, to skip the junk left by the icon. */
 const FIRST_WORDS: Record<GameLang, string[]> = {
   es: ["ps", "atq", "def", "prob", "dano", "regen", "bonif"],
   en: ["hp", "atk", "def", "crit", "energy", "healing", "basic", "heavy", "resonance", "aero", "electro", "fusion", "glacio", "havoc", "spectro"],
 };
 
-/** Minúsculas, sin acentos y sin nada que no sea letra o dígito. */
+/** Lowercase, no accents, nothing but letters and digits. */
 export function normalize(s: string): string {
   return s
     .normalize("NFD")
@@ -94,7 +94,7 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length];
 }
 
-/** Similitud 0..1 entre dos textos normalizados. */
+/** Similarity 0..1 of two normalised texts. */
 export function similarity(a: string, b: string): number {
   const na = normalize(a);
   const nb = normalize(b);
@@ -107,7 +107,7 @@ export interface Match<T> {
   score: number;
 }
 
-/** Mejor candidato por similitud. */
+/** Best candidate by similarity. */
 function bestMatch<T>(raw: string, items: T[], key: (t: T) => string): Match<T> | null {
   let best: Match<T> | null = null;
   for (const item of items) {
@@ -118,12 +118,12 @@ function bestMatch<T>(raw: string, items: T[], key: (t: T) => string): Match<T> 
 }
 
 /**
- * Quita basura que el OCR lee a partir del icono de la izquierda
- * (p. ej. ">> Daño CRIT" o "X ATQ").
+ * Removes junk the OCR reads from the icon on the left
+ * (e.g. ">> Daño CRIT" or "X ATQ").
  */
 function cleanLabel(raw: string, lang: GameLang): string {
   const s = raw.replace(/\s+/g, " ").trim();
-  // Si contiene una etiqueta conocida, empezar en su primera palabra.
+  // If it contains a known label, start at its first word.
   const words = s.split(" ");
   for (let i = 0; i < words.length; i++) {
     const w = normalize(words[i]);

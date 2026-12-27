@@ -1,4 +1,4 @@
-// A5: reconocimiento completo sobre las capturas guardadas en samples/ocr.
+// Full recognition of the captures stored in samples/ocr.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createTesseractEngine, type TextEngine } from "../../src/ocr/engine.ts";
 import { loadKnownNames, loadSetIconMatcher } from "../../src/ocr/assets.ts";
@@ -12,7 +12,7 @@ afterAll(async () => {
   await engine?.close();
 });
 
-describe("OCR sobre capturas reales (A2, A5)", () => {
+describe("OCR on real captures", () => {
   const known = loadKnownNames();
 const opts = { setMatcher: loadSetIconMatcher(), knownEchoNames: known.echoes, knownCharacters: known.characters };
   for (const s of loadExpected()) {
@@ -20,13 +20,13 @@ const opts = { setMatcher: loadSetIconMatcher(), knownEchoNames: known.echoes, k
       const r = await runSample(s, engine, opts);
       const wrong = r.fields.filter((f) => !f.ok);
       expect(wrong).toEqual([]);
-      // Las lecturas correctas pasan la validación (A4) sin marcarse como dudosas.
+      // Correct readings pass validation without being marked doubtful.
       expect(r.echo.issues).toEqual([]);
     }, 30_000);
   }
 });
 
-describe("OCR a otras resoluciones 16:9 (capturas reescaladas)", () => {
+describe("OCR at other 16:9 resolutions (rescaled captures)", () => {
   const known = loadKnownNames();
   const opts = { setMatcher: loadSetIconMatcher(), knownEchoNames: known.echoes, knownCharacters: known.characters };
   for (const size of [{ width: 1280, height: 720 }, { width: 2560, height: 1440 }]) {

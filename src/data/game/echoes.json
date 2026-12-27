@@ -4,8 +4,8 @@
     "sourceFiles": ["BinData/phantom/phantomitem.json","BinData/phantom/phantomrarity.json"],
     "retrieved": "2026-12-22",
     "gameVersion": "4.0.0",
-    "generatedBy": "scripts/data/extract.mjs",
-    "notes": "Echoes 5★ por nombre (las variantes con el mismo nombre se unen). sets = ids de sonata-sets.json en los que puede salir."
+    "generatedBy": "extraction script of the WuWa optimizer project (not part of this repository)",
+    "notes": "5★ echoes by name (variants with the same name are merged). sets = ids of sonata-sets.json it can drop with."
   },
   "echoes": [
     {

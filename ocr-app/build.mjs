@@ -1,5 +1,5 @@
-// Empaqueta el programa de OCR en un único WuWa-OCR.exe (Node SEA): esbuild → pack con los
-// recursos → inyección en una copia de node.exe. Salida: dist-ocr/WuWa-OCR.exe
+// Packs the OCR into a single WuWa-OCR.exe (Node SEA): esbuild → pack with the resources →
+// injection into a copy of node.exe. Output: dist-ocr/WuWa-OCR.exe
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -17,7 +17,7 @@ mkdirSync(stage, { recursive: true });
 
 const common = { bundle: true, platform: "node", target: "node24", format: "cjs", legalComments: "none", minify: true, logLevel: "warning" };
 
-// import.meta.url → ruta del fichero empaquetado (las plantillas y el .ps1 van a su lado).
+// import.meta.url → path of the bundled file (the templates and the .ps1 sit next to it).
 await build({
   ...common,
   entryPoints: ["ocr-app/main.ts"],
@@ -27,12 +27,12 @@ await build({
   loader: { ".json": "json" },
 });
 
-// Worker de Tesseract: solo el núcleo relaxedsimd (Node 24 lo soporta), sin empaquetar: va suelto junto al worker.
+// Tesseract worker: only the relaxedsimd core (supported by Node 24), not bundled: it sits next to the worker.
 const onlyOneCore = {
-  name: "un-solo-nucleo",
+  name: "single-core",
   setup(b) {
-    b.onResolve({ filter: /^tesseract\.js-core\/tesseract-core/ }, (a) => (a.path.endsWith("-relaxedsimd") ? { path: "./tesseract-core-relaxedsimd.js", external: true } : { path: a.path, namespace: "vacio" }));
-    b.onLoad({ filter: /.*/, namespace: "vacio" }, () => ({ contents: "module.exports = null;", loader: "js" }));
+    b.onResolve({ filter: /^tesseract\.js-core\/tesseract-core/ }, (a) => (a.path.endsWith("-relaxedsimd") ? { path: "./tesseract-core-relaxedsimd.js", external: true } : { path: a.path, namespace: "empty" }));
+    b.onLoad({ filter: /.*/, namespace: "empty" }, () => ({ contents: "module.exports = null;", loader: "js" }));
   },
 };
 await build({
@@ -71,8 +71,8 @@ const exe = join(out, "WuWa-OCR.exe");
 copyFileSync(process.execPath, exe);
 const postject = join("node_modules", "postject", "dist", "cli.js");
 execFileSync(process.execPath, [postject, exe, "NODE_SEA_BLOB", join(out, "sea.blob"), "--sentinel-fuse", "NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2"], { stdio: "inherit" });
-// El .exe lleva dentro Node (~90 MB): comprimido ocupa unos 39 MB, que es lo que se publica.
+// The .exe contains Node (~90 MB): zipped it is about 39 MB, which is what gets released.
 if (process.platform === "win32") {
   execFileSync("powershell.exe", ["-NoProfile", "-Command", `Compress-Archive -Path '${exe}' -DestinationPath '${join(out, "WuWa-OCR.zip")}' -CompressionLevel Optimal -Force`], { stdio: "inherit" });
 }
-console.log(`ok: ${exe} (${(readFileSync(exe).length / 1e6).toFixed(1)} MB), recursos ${(readFileSync(join(out, "pack.gz")).length / 1e6).toFixed(1)} MB`);
+console.log(`ok: ${exe} (${(readFileSync(exe).length / 1e6).toFixed(1)} MB), resources ${(readFileSync(join(out, "pack.gz")).length / 1e6).toFixed(1)} MB`);

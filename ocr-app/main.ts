@@ -1,5 +1,5 @@
-// Programa de consola «WuWa OCR»: lee los echoes del juego y guarda un .json para la web.
-// Uso: WuWa-OCR.exe [--all] [--out carpeta] [--help]. Todo lo que ve el usuario va en inglés.
+// "WuWa OCR" console program: reads the echoes from the game and saves a .json for the website.
+// Usage: WuWa-OCR.exe [--all] [--out folder] [--help].
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
@@ -15,7 +15,7 @@ import { englishEcho, englishSet } from "../src/ocr/english.ts";
 import { buildExport, exportFileName } from "./export.ts";
 
 const VERSION = process.env.WUWA_OCR_VERSION ?? "dev";
-const DIR = process.env.WUWA_OCR_DIR; // carpeta donde el cargador dejó los recursos (solo en el .exe)
+const DIR = process.env.WUWA_OCR_DIR; // folder where the loader extracted the resources (.exe only)
 
 const HELP = `WuWa OCR ${VERSION}
 Reads your echoes from the game and saves a .json file that you import on the website.
@@ -27,7 +27,7 @@ Reads your echoes from the game and saves a .json file that you import on the we
   --test <screenshot.png>      read one echo from a screenshot and print it (to check it works)
   --help                       show this help`;
 
-// Las opciones antiguas en español siguen funcionando.
+// The old Spanish option names still work.
 const ALIASES: Record<string, string> = { "--todos": "--all", "--idioma": "--game-lang", "--salida": "--out", "--probar": "--test", "--ayuda": "--help", "-h": "--help", "--sin-pausa": "--no-pause" };
 const args = process.argv.slice(2).map((a) => ALIASES[a] ?? a);
 if (args.includes("--help")) {

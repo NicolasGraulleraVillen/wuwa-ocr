@@ -1,4 +1,4 @@
-// Los iconos rojos oscuros casi no tienen luminancia: se pegan sobre una captura real, atenuados.
+// Dark red icons have almost no luminance: they are pasted, dimmed, on a real capture.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadSetIconMatcher } from "../../src/ocr/assets.ts";
@@ -9,7 +9,7 @@ import { splitLevelAndSet } from "../../src/ocr/readEcho.ts";
 const sprite = decodePng(readFileSync("src/ocr/data/set-icons.png"));
 const { names } = JSON.parse(readFileSync("src/ocr/data/set-icons.json", "utf8")) as { names: string[] };
 
-/** La plantilla recortada al contorno del anillo. */
+/** The template cropped to the outline of its ring. */
 function template(name: string): RgbaImage {
   const cell = crop(sprite, { x: names.indexOf(name) * sprite.height, y: 0, w: sprite.height, h: sprite.height });
   let x0 = cell.width, y0 = cell.height, x1 = 0, y1 = 0;
@@ -45,11 +45,11 @@ function withIcon(name: string, dim: number): RgbaImage {
   return img;
 }
 
-describe("iconos de set rojos", () => {
+describe("red set icons", () => {
   const matcher = loadSetIconMatcher();
   for (const name of ["Melodías perdurables", "Sombra de sueños rotos"]) {
     for (const dim of [1, 0.8, 0.65]) {
-      it(`${name} al ${dim * 100}% de brillo`, () => {
+      it(`${name} at ${dim * 100}% brightness`, () => {
         const { icon } = splitLevelAndSet(withIcon(name, dim));
         expect(icon && matcher.match(icon)?.name).toBe(name);
       });

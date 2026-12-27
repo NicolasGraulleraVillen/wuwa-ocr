@@ -1,15 +1,15 @@
-// Utilidades mínimas de imagen RGBA en JS puro (sin dependencias nativas),
-// para recortar, escalar y binarizar capturas antes del OCR.
+// Minimal RGBA image utilities in plain JS (no native dependencies),
+// to crop, scale and clean up captures before OCR.
 import { PNG } from "pngjs";
 
 export interface RgbaImage {
   width: number;
   height: number;
-  /** RGBA, 4 bytes por píxel, fila a fila */
+  /** RGBA, 4 bytes per pixel, row by row */
   data: Uint8Array;
 }
 
-/** Rectángulo en coordenadas relativas (0..1) respecto al tamaño de la captura. */
+/** Rectangle in relative coordinates (0..1) of the capture size. */
 export interface RelRect {
   x: number;
   y: number;
@@ -60,7 +60,7 @@ export function cropRel(img: RgbaImage, r: RelRect): RgbaImage {
   return crop(img, toPx(img, r));
 }
 
-/** Escalado bilineal. */
+/** Bilinear scaling. */
 export function resize(img: RgbaImage, w: number, h: number): RgbaImage {
   const out = new Uint8Array(w * h * 4);
   const sx = img.width / w;
@@ -93,16 +93,16 @@ export function luminance(r: number, g: number, b: number): number {
   return 0.299 * r + 0.587 * g + 0.114 * b;
 }
 
-/** Cuánto "parece texto" un píxel. Por defecto, su brillo. */
+/** How much a pixel "looks like text". By default, its brightness. */
 export type Textness = (r: number, g: number, b: number) => number;
 
-/** Para el texto dorado/amarillo del juego (nombre del echo, "En uso"): ignora el arte de fondo. */
+/** For the game's gold/yellow text (echo name, "Equipped by"): ignores the background art. */
 export const goldTextness: Textness = (r, g, b) => Math.max(0, Math.min(r, g) - b) * 2;
 
 /**
- * Prepara una línea de texto claro sobre fondo oscuro para Tesseract sin
- * binarizar: escala, y con contraste automático deja el fondo blanco y el
- * texto negro conservando el antialiasing (ayuda a distinguir 9/3 u 8/6).
+ * Prepares a line of light text on a dark background for Tesseract without
+ * binarising: it scales, and with automatic contrast makes the background white and the
+ * text black while keeping antialiasing (helps tell 9/3 or 8/6 apart).
  */
 export function prepareGray(img: RgbaImage, scale = 3, textness: Textness = luminance): RgbaImage {
   const big = scale === 1 ? img : resize(img, img.width * scale, img.height * scale);
@@ -122,7 +122,7 @@ export function prepareGray(img: RgbaImage, scale = 3, textness: Textness = lumi
   return { width: big.width, height: big.height, data: out };
 }
 
-/** Añade un margen de color uniforme (Tesseract lee peor el texto pegado al borde). */
+/** Adds a uniform margin (Tesseract struggles with text touching the edge). */
 export function pad(img: RgbaImage, px: number, value = 255): RgbaImage {
   const w = img.width + px * 2;
   const h = img.height + px * 2;
@@ -133,7 +133,7 @@ export function pad(img: RgbaImage, px: number, value = 255): RgbaImage {
   return { width: w, height: h, data: out };
 }
 
-/** Distancia media absoluta por canal RGB entre dos imágenes del mismo tamaño (0..255). */
+/** Mean absolute difference per RGB channel of two images of the same size (0..255). */
 export function meanAbsDiff(a: RgbaImage, b: RgbaImage): number {
   let sum = 0;
   let n = 0;
@@ -147,7 +147,7 @@ export function meanAbsDiff(a: RgbaImage, b: RgbaImage): number {
   return n ? sum / n : 0;
 }
 
-/** Recorta horizontalmente a la zona con contenido (columnas con algún píxel de "texto"). */
+/** Crops horizontally to the area with content (columns with at least one "text" pixel). */
 export function trimColumns(img: RgbaImage, textness: Textness = luminance, threshold = 170, margin = 6): RgbaImage {
   let x0 = -1;
   let x1 = -1;

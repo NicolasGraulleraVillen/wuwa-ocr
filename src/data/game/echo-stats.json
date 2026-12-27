@@ -4,9 +4,9 @@
     "sourceFiles": ["BinData/phantom/phantommainproperty.json","BinData/phantom/phantommainpropitem.json","BinData/phantom/phantomgrowth.json","BinData/phantom/phantomquality.json"],
     "retrieved": "2026-12-22",
     "gameVersion": "4.0.0",
-    "generatedBy": "scripts/data/extract.mjs",
+    "generatedBy": "extraction script of the WuWa optimizer project (not part of this repository)",
     "subStatsSource": ["https://wutheringwaves.kurogames.com/p/language_ko/product_info.html","https://www.prydwen.gg/wuthering-waves/guides/echo-stats"],
-    "notes": "Solo echoes 5★. Porcentajes como fracción (0.22 = 22 %). byLevel[n] = valor a +n. Verificado contra capturas del usuario (+0, +5 y +25)."
+    "notes": "5★ echoes only. Percentages as fractions (0.22 = 22%)."
   },
   "maxLevel": 25,
   "subStatUnlockLevels": [5,10,15,20,25],

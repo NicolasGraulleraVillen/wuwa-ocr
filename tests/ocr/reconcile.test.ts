@@ -1,4 +1,4 @@
-// O1/O2: coherencia entre nombre y set según el catálogo (fallos de la importación real del usuario).
+// Name and set must agree with the echo catalog.
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import echoList from "../../src/data/game/echoes.json" with { type: "json" };
@@ -17,34 +17,34 @@ const catalog = (echoList.echoes as Array<{ name: { es: string }; cost: number; 
   sets: e.sets.map((id) => setName.get(id) ?? String(id)),
 }));
 
-describe("O1: nombre corregido por el set (Fantasma:)", () => {
-  it("«Fantasma: Constructo Guardia» con Resolución helada es «Constructo Guardia»", () => {
+describe("name corrected from the set (Fantasma:)", () => {
+  it("\"Fantasma: Constructo Guardia\" with Resolución helada is \"Constructo Guardia\"", () => {
     const r = reconcileNameAndSet({ name: "Fantasma: Constructo Guardia", cost: 4, set: "Resolución helada", ranked: [], catalog });
     expect(r.name).toBe("Constructo Guardia");
     expect(r.set).toBe("Resolución helada");
     expect(r.issues[0]).toMatch(/^Name corrected from the set/);
   });
-  it("y al revés: «Constructo Guardia» con Trueno vacío es el Fantasma", () => {
+  it("and the other way round: \"Constructo Guardia\" with Trueno vacío is the Fantasma", () => {
     const r = reconcileNameAndSet({ name: "Constructo Guardia", cost: 4, set: "Trueno vacío", ranked: [], catalog });
     expect(r.name).toBe("Fantasma: Constructo Guardia");
   });
-  it("no toca un nombre cuyo set encaja", () => {
+  it("leaves a name whose set fits untouched", () => {
     const r = reconcileNameAndSet({ name: "Fantasma: Constructo Guardia", cost: 4, set: "Trueno vacío", ranked: [], catalog });
     expect(r).toEqual({ name: "Fantasma: Constructo Guardia", set: "Trueno vacío", issues: [] });
   });
 });
 
-describe("O2: set corregido por el catálogo", () => {
+describe("set corrected from the catalog", () => {
   const ranked = (...names: string[]) => names.map((name, i) => ({ name, distance: 10 + i * 5 }));
-  it("una sola opción compatible: se usa con aviso", () => {
+  it("a single compatible option: used, with a warning", () => {
     const only = catalog.find((e) => e.name === "Polilla de Vacío")!;
     expect(only.sets).toHaveLength(1);
     const r = reconcileNameAndSet({ name: only.name, cost: 3, set: "Grieta fundida", ranked: ranked("Grieta fundida", only.sets[0]), catalog });
     expect(r.set).toBe(only.sets[0]);
     expect(r.issues[0]).toMatch(/Set corrected.*only possible/);
   });
-  it("varias compatibles: la de menor distancia", () => {
-    // «Saurio Viridblaze» admite Grieta fundida y Nubes iluminadas; el icono se parece más a Nubes.
+  it("several compatible ones: the closest", () => {
+    // "Saurio Viridblaze" allows Grieta fundida and Nubes iluminadas; the icon looks more like Nubes.
     const r = reconcileNameAndSet({
       name: "Saurio Viridblaze",
       cost: 3,
@@ -55,18 +55,18 @@ describe("O2: set corregido por el catálogo", () => {
     expect(r.set).toBe("Nubes iluminadas");
     expect(r.issues[0]).toMatch(/closest among the possible/);
   });
-  it("sin icono y con un único set posible, se deduce con aviso", () => {
+  it("no icon and a single possible set: assumed, with a warning", () => {
     const only = catalog.find((e) => e.name === "Polilla de Vacío")!;
     const r = reconcileNameAndSet({ name: only.name, cost: 3, set: null, ranked: [], catalog });
     expect(r.set).toBe(only.sets[0]);
     expect(r.issues[0]).toMatch(/Set icon not visible/);
   });
-  it("sin icono y con varios sets posibles, se deja vacío", () => {
+  it("no icon and several possible sets: left empty", () => {
     expect(reconcileNameAndSet({ name: "Saurio Viridblaze", cost: 3, set: null, ranked: [], catalog }).set).toBeNull();
   });
 });
 
-describe("integración con capturas reales", () => {
+describe("integration with real captures", () => {
   let engine: TextEngine;
   beforeAll(async () => {
     engine = await createTesseractEngine();
@@ -80,7 +80,7 @@ describe("integración con capturas reales", () => {
   const NAME = "Pabellón de los Mil Títeres";
   const SET = "Canción de trazaplumas";
 
-  it("el nombre se corrige cuando solo su variante admite el set del icono", async () => {
+  it("the name is corrected when only its variant allows the icon's set", async () => {
     const cat = [
       { name: NAME, cost: 4, sets: ["Trueno vacío"] },
       { name: `Fantasma: ${NAME}`, cost: 4, sets: [SET] },
@@ -92,7 +92,7 @@ describe("integración con capturas reales", () => {
     expect(e.issues.some((i) => /Name corrected from the set/.test(i))).toBe(true);
   }, 30_000);
 
-  it("el set se corrige si el icono da uno imposible y no hay variante", async () => {
+  it("the set is corrected when the icon gives an impossible one and there is no variant", async () => {
     const cat = [{ name: NAME, cost: 4, sets: ["Trueno vacío", "Resolución helada"] }];
     const e = await recognizeEcho(img(), engine, { setMatcher, knownEchoNames: known.echoes, echoCatalog: cat });
     expect(e.name).toBe(NAME);
@@ -101,9 +101,9 @@ describe("integración con capturas reales", () => {
     expect(e.issues.some((i) => /Set corrected/.test(i))).toBe(true);
   }, 30_000);
 
-  it("un icono que no se encuentra se deduce del catálogo si solo hay un set posible", async () => {
+  it("an icon that is not found is deduced from the catalog if only one set is possible", async () => {
     const im = img();
-    // Borra la zona del icono del set (fondo negro).
+    // Erase the set icon area (black background).
     const s = im.height / 1080;
     for (let y = Math.round(188 * s); y < Math.round(236 * s); y++) {
       for (let x = Math.round(1386 * s); x < Math.round(1436 * s); x++) im.data.fill(0, (y * im.width + x) * 4, (y * im.width + x) * 4 + 3);

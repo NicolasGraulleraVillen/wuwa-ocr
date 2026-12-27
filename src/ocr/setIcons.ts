@@ -1,14 +1,14 @@
-// Reconocimiento del set de sonata por su icono (en el panel del echo el set
-// solo aparece como icono). Se compara con plantillas sacadas del filtro de
-// sonatas del juego (samples/sets/filter_*.png).
+// Recognises the sonata set from its icon (the echo panel only shows the set as an
+// icon). It is compared with templates taken from the game's sonata filter
+// (src/ocr/data/set-icons.png).
 import { crop, resize, type RgbaImage } from "./image.ts";
 
 const SIZE = 20;
 
-/** Píxel que forma parte del icono (anillo de color o dibujo claro). */
+/** Pixel that belongs to the icon (coloured ring or light drawing). */
 const isIconPixel = (r: number, g: number, b: number) => Math.max(r, g, b) >= 70;
 
-/** Recorta al contorno del icono y lo lleva a SIZE x SIZE. */
+/** Crops to the icon outline and scales it to SIZE x SIZE. */
 function normalizeIcon(img: RgbaImage): RgbaImage {
   let x0 = img.width, y0 = img.height, x1 = -1, y1 = -1;
   for (let y = 0; y < img.height; y++) {
@@ -27,8 +27,8 @@ function normalizeIcon(img: RgbaImage): RgbaImage {
 }
 
 /**
- * Iguala el brillo: el icono del panel puede verse más oscuro o más claro que la
- * plantilla según el fondo. Se escala para que sus píxeles más claros lleguen a 230.
+ * Evens out brightness: the icon in the panel may look darker or lighter than the
+ * template depending on the background. Scaled so its brightest pixels reach 230.
  */
 function normalizeBrightness(img: RgbaImage): RgbaImage {
   const peaks: number[] = [];
@@ -46,7 +46,7 @@ function normalizeBrightness(img: RgbaImage): RgbaImage {
   return { width: img.width, height: img.height, data };
 }
 
-/** Distancia media RGB dentro del círculo del icono (fuera puede haber fondo distinto). */
+/** Mean RGB distance inside the icon circle (the background outside may differ). */
 function iconDistance(a: RgbaImage, b: RgbaImage): number {
   const c = (SIZE - 1) / 2;
   const r2 = (SIZE / 2) * (SIZE / 2);
@@ -71,7 +71,7 @@ export interface SetTemplate {
 export interface SetMatch {
   name: string;
   distance: number;
-  /** Diferencia con el segundo candidato: si es pequeña, el resultado es dudoso */
+  /** Difference with the second candidate: if small, the result is doubtful */
   margin: number;
 }
 
@@ -81,7 +81,7 @@ export class SetIconMatcher {
     this.templates = templates.map((t) => ({ name: t.name, icon: normalizeIcon(t.icon) }));
   }
 
-  /** Todas las plantillas ordenadas de la más parecida a la menos. */
+  /** All templates sorted from most to least similar. */
   rank(icon: RgbaImage): Array<{ name: string; distance: number }> {
     const n = normalizeIcon(icon);
     return this.templates
@@ -97,8 +97,8 @@ export class SetIconMatcher {
 }
 
 /**
- * Las plantillas se guardan en una sola imagen (tira horizontal de celdas
- * cuadradas) más la lista de nombres en el mismo orden.
+ * Templates are stored in a single image (a horizontal strip of square cells)
+ * plus the list of names in the same order.
  */
 export function splitSprite(sprite: RgbaImage, names: string[]): SetTemplate[] {
   const cell = sprite.height;

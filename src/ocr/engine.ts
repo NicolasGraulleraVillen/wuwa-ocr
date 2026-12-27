@@ -1,6 +1,6 @@
-// Motor de reconocimiento de texto. La lógica del OCR depende solo de la
-// interfaz TextEngine, así que en los tests o en otra plataforma se puede
-// cambiar Tesseract por otro motor.
+// Text recognition engine. The OCR logic only depends on the TextEngine interface,
+// so tests or another platform can swap Tesseract for a different engine.
+//
 import { createRequire } from "node:module";
 import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
@@ -8,17 +8,17 @@ import { createWorker, PSM, type Worker } from "tesseract.js";
 import { encodePng, goldTextness, luminance, pad, prepareGray, trimColumns, type RgbaImage } from "./image.ts";
 
 export type TextKind =
-  /** Texto libre en el idioma del juego (nombres, etiquetas de estadísticas) */
+  /** Free text in the game's language (names, stat labels) */
   | "text"
-  /** Un número con decimales y % opcional, p. ej. "7.9%" o "2280" */
+  /** A number with optional decimals and %, e.g. "7.9%" or "2280" */
   | "number"
-  /** Texto en español de color dorado (nombre del echo, "En uso: ...") sobre arte de fondo */
+  /** Gold text (echo name, "Equipped by ...") over background art */
   | "gold"
-  /** Texto corto con dígitos y letras mayúsculas, p. ej. "+25" o "COST 4" */
+  /** Short text with digits and capital letters, e.g. "+25" or "COST 4" */
   | "short";
 
 export interface TextEngine {
-  /** Reconoce una sola línea de texto claro sobre fondo oscuro. */
+  /** Reads a single line of light text on a dark background. */
   readLine(img: RgbaImage, kind: TextKind): Promise<string>;
   close(): Promise<void>;
 }
@@ -29,18 +29,18 @@ function langDir(pkg: string): string {
 }
 
 export interface TesseractOptions {
-  /** Idioma del juego (por defecto, español) */
+  /** Game language (default: Spanish) */
   lang?: "es" | "en";
-  /** Carpetas con spa.traineddata.gz y eng.traineddata.gz (por defecto, las de node_modules) */
+  /** Folders with spa.traineddata.gz and eng.traineddata.gz (default: the ones in node_modules) */
   spaLangPath?: string;
   engLangPath?: string;
-  /** Script del worker de Tesseract (para el programa empaquetado, donde no está en node_modules) */
+  /** Tesseract worker script (for the packaged program, where it is not in node_modules) */
   workerPath?: string;
-  /** Workers de cada tipo (por defecto, según los núcleos del equipo) */
+  /** Workers of each kind (default: based on the number of cores) */
   workers?: number;
 }
 
-/** Reparte tareas entre varios workers: cada uno atiende una lectura a la vez. */
+/** Spreads tasks over several workers: each one handles one read at a time. */
 function pool<T>(items: T[]): <R>(task: (item: T) => Promise<R>) => Promise<R> {
   const free = [...items];
   const waiting: Array<(item: T) => void> = [];
@@ -56,13 +56,13 @@ function pool<T>(items: T[]): <R>(task: (item: T) => Promise<R>) => Promise<R> {
   };
 }
 
-/** Workers de cada tipo: se dejan núcleos libres para el juego, que está abierto a la vez. */
+/** Workers of each kind: some cores are left free for the game, which is running too. */
 export const defaultWorkers = (cores = availableParallelism()): number => Math.min(3, Math.max(1, Math.floor(cores / 3)));
 
 /**
- * Tesseract con dos grupos de workers: el idioma del juego para texto y inglés con lista
- * blanca de dígitos para números (el modelo inglés lee mejor los dígitos de esta fuente).
- * Las líneas de un echo se leen en paralelo.
+ * Tesseract with two groups of workers: the game's language for text, and English with a
+ * digit whitelist for numbers (the English model reads this font's digits better).
+ * The lines of an echo are read in parallel.
  */
 export async function createTesseractEngine(opts: TesseractOptions = {}): Promise<TextEngine> {
   const common = { gzip: true, cacheMethod: "none" as const, ...(opts.workerPath ? { workerPath: opts.workerPath } : {}) };
